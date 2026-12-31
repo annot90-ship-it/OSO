@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "EXP-024-001",
+  "project_version": "0.24.0",
+  "status": "passed",
+  "purpose": "Сравнить случайно перемешанный replay 12,5% с равномерным распределением тех же replay updates по всей последовательности при неизменном общем бюджете обучения.",
+  "created_utc": "2026-12-31T21:46:30Z",
+  "git_commit": "15a2cd8f046b8794762f130f8fcc3d2d26475266",
+  "baseline": {
+    "description": "Все три arm получили одинаковый warm-up 300 epochs и 320 основных updates; baseline regression 4/4 на каждом seed.",
+    "seeds": [
+      3,
+      7,
+      19
+    ],
+    "no_replay_after_training": "0/4 на каждом seed",
+    "replay_random_after_training": "seed 3: 1/4; seed 7: 0/4; seed 19: 1/4",
+    "replay_spread_after_training": "1/4 на каждом seed"
+  },
+  "configuration": {
+    "seeds": [
+      3,
+      7,
+      19
+    ],
+    "warmup_epochs": 300,
+    "total_main_updates_per_arm": 320,
+    "no_replay_curriculum_updates": 320,
+    "replay_curriculum_updates": 280,
+    "replay_updates": 40,
+    "replay_ratio": 0.125,
+    "replay_random_schedule": "seeded shuffle",
+    "replay_spread_schedule": "40 replay updates evenly distributed across 320 steps; one every 8 updates",
+    "hidden_size": 16,
+    "learning_rate": 0.08,
+    "paired_initialization_per_seed": true,
+    "same_warmup_for_all_arms": true,
+    "same_architecture": true,
+    "checkpoint_saved": false,
+    "trained_parameters_persisted": false
+  },
+  "metrics": {
+    "no_replay": {
+      "training": {
+        "byte_exact_accuracy_mean": 0.2916666667,
+        "mean_target_nll": 1.4672238773
+      },
+      "exam": {
+        "byte_exact_accuracy_mean": 0.1666666667,
+        "mean_target_nll": 2.9572190972
+      },
+      "transfer": {
+        "byte_exact_accuracy_mean": 0.0416666667,
+        "mean_target_nll": 4.2533440991
+      },
+      "regression": {
+        "byte_exact_accuracy_mean": 0,
+        "mean_target_nll": 6.9291980638
+      },
+      "retained_baseline_count": {
+        "mean": 0,
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "forgotten_count": {
+        "mean": 4,
+        "median": 4,
+        "minimum": 4,
+        "maximum": 4
+      }
+    },
+    "replay_random": {
+      "training": {
+        "byte_exact_accuracy_mean": 0.1666666667,
+        "mean_target_nll": 2.1608599173
+      },
+      "exam": {
+        "byte_exact_accuracy_mean": 0.1944444444,
+        "mean_target_nll": 2.422776327
+      },
+      "transfer": {
+        "byte_exact_accuracy_mean": 0.0416666667,
+        "mean_target_nll": 2.9932299148
+      },
+      "regression": {
+        "byte_exact_accuracy_mean": 0.1666666667,
+        "mean_target_nll": 2.895828572
+      },
+      "retained_baseline_count": {
+        "mean": 0.6666666667,
+        "median": 1,
+        "minimum": 0,
+        "maximum": 1
+      },
+      "forgotten_count": {
+        "mean": 3.3333333333,
+        "median": 3,
+        "minimum": 3,
+        "maximum": 4
+      }
+    },
+    "replay_spread": {
+      "training": {
+        "byte_exact_accuracy_mean": 0.2083333333,
+        "mean_target_nll": 1.9891630185
+      },
+      "exam": {
+        "byte_exact_accuracy_mean": 0.0833333333,
+        "mean_target_nll": 3.2235359351
+      },
+      "transfer": {
+        "byte_exact_accuracy_mean": 0,
+        "mean_target_nll": 3.1940123851
+      },
+      "regression": {
+        "byte_exact_accuracy_mean": 0.25,
+        "mean_target_nll": 2.4424127512
+      },
+      "retained_baseline_count": {
+        "mean": 1,
+        "median": 1,
+        "minimum": 1,
+        "maximum": 1
+      },
+      "forgotten_count": {
+        "mean": 3,
+        "median": 3,
+        "minimum": 3,
+        "maximum": 3
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "path": "Experiments/datasets/ru_learning_diverse_v3.json",
+      "sha256": "052bc3299c0bffa53f5cd78d85a54ff17b34570cd33097b60d97c6862a4e6224"
+    },
+    {
+      "path": "Experiments/datasets/ru_transfer_retention_v3.json",
+      "sha256": "4359a098aa021db367ac9c2da81587455404c65659849a064efe15ea3533d982"
+    },
+    {
+      "path": "Experiments/datasets/ru_retention_prerequisite_v1.json",
+      "sha256": "7dca7ef262ee32b740e31ad78da012394e2aa09cf9bd2e2e3f2f3aeeba52a91a"
+    }
+  ],
+  "result": {
+    "decision": "negative_generalization_tradeoff",
+    "summary": "Равномерный replay сохранил 1/4 baseline mappings на каждом seed (среднее 1/4) против 0,67/4 при случайном replay и 0/4 без replay. Однако exam exact-match снизился до 8,33% против 19,44% у случайного replay и 16,67% без replay; transfer exact-match составил 0% против 4,17% у двух других arm. Training exact-match 20,83% против 16,67% у случайного replay и 29,17% без replay. Небольшое улучшение retention не компенсирует потерю exam/transfer качества. Равномерный replay не принимать в production.",
+    "semantic_understanding": "not_evaluated",
+    "limitations": [
+      "только синтетические арифметические и sequence задачи",
+      "одно-байтовые ASCII targets; свободное понимание языка не проверялось",
+      "retention измеряет точные prompt-answer mappings, а не широкие навыки",
+      "три фиксированных seed не устанавливают широкую статистическую обобщаемость",
+      "GitHub-hosted runner не является целевым Android устройством",
+      "checkpoint и обученные параметры не сохранялись"
+    ]
+  },
+  "rollback": {
+    "baseline_commit": "4d08f0e3c2028369578e0eef1221eb3239955d80",
+    "production_objective_changed": false,
+    "checkpoint_saved": false,
+    "trained_parameters_persisted": false
+  }
+}
