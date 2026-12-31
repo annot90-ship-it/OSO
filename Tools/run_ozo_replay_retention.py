@@ -50,9 +50,28 @@ def make_schedule(training, replay, total_updates, replay_ratio, seed):
     return schedule
 
 
-def summarize(results):
+def make_spread_schedule(training, replay, total_updates, replay_ratio):
+    replay_updates = round(total_updates * replay_ratio)
+    curriculum_updates = total_updates - replay_updates
+    if not training or not replay or curriculum_updates < 1:
+        raise ValueError("training/replay must be non-empty and replay_ratio must leave curriculum updates")
+    schedule = []
+    curriculum_index = 0
+    replay_index = 0
+    for step in range(total_updates):
+        replay_due = ((step + 1) * replay_updates) // total_updates > (step * replay_updates) // total_updates
+        if replay_due:
+            schedule.append(("replay", replay[replay_index % len(replay)]))
+            replay_index += 1
+        else:
+            schedule.append(("curriculum", training[curriculum_index % len(training)]))
+            curriculum_index += 1
+    return schedule
+
+
+def summarize(results, arms):
     output = {}
-    for arm in ("no_replay", "replay"):
+    for arm in arms:
         output[arm] = {}
         for split in ("training", "exam", "transfer", "regression"):
             for metric in ("byte_exact_accuracy", "mean_target_nll"):
@@ -69,7 +88,10 @@ def summarize(results):
 
 def run_seed(seed, args, learning, evaluation, warmup, tokenizer):
     arms = {}
-    for arm in ("no_replay", "replay"):
+    arms_to_run = ["no_replay", "replay"]
+    if args.include_spread_arm:
+        arms_to_run.append("replay_spread")
+    for arm in arms_to_run:
         core = OzoCore(vocab_size=tokenizer.vocab_size, hidden_size=args.hidden_size,
                        learning_rate=args.learning_rate, seed=seed)
         warmup_updates = 0
@@ -81,13 +103,15 @@ def run_seed(seed, args, learning, evaluation, warmup, tokenizer):
             "regression": evaluate(core, tokenizer, evaluation["regression"]),
             "transfer": evaluate(core, tokenizer, evaluation["transfer"]),
         }
-        schedule = (
-            make_schedule(learning.training, warmup["training"], args.total_updates,
-                          args.replay_ratio, seed)
-            if arm == "replay"
-            else [("curriculum", learning.training[i % len(learning.training)])
-                  for i in range(args.total_updates)]
-        )
+        if arm == "replay":
+            schedule = make_schedule(learning.training, warmup["training"], args.total_updates,
+                                     args.replay_ratio, seed)
+        elif arm == "replay_spread":
+            schedule = make_spread_schedule(learning.training, warmup["training"],
+                                            args.total_updates, args.replay_ratio)
+        else:
+            schedule = [("curriculum", learning.training[i % len(learning.training)])
+                        for i in range(args.total_updates)]
         losses = []
         for _, item in schedule:
             losses.append(train_item(core, tokenizer, item))
@@ -131,6 +155,7 @@ def main():
     parser.add_argument("--warmup-epochs", type=int, default=300)
     parser.add_argument("--total-updates", type=int, default=320)
     parser.add_argument("--replay-ratio", type=float, default=0.25)
+    parser.add_argument("--include-spread-arm", action="store_true")
     parser.add_argument("--hidden-size", type=int, default=16)
     parser.add_argument("--learning-rate", type=float, default=0.08)
     parser.add_argument("--output", type=Path, default=Path("/tmp/ozo-0.22.0-replay-retention.json"))
@@ -174,8 +199,9 @@ def main():
             "warmup_file": warmup_path.name, "warmup_sha256": sha256(warmup_path),
             "provenance": "synthetic-authored",
         },
+        "arms_included": ["no_replay", "replay"] + (["replay_spread"] if args.include_spread_arm else []),
         "per_seed": results,
-        "metrics": summarize(results),
+        "metrics": summarize(results, ["no_replay", "replay"] + (["replay_spread"] if args.include_spread_arm else [])),
         "duration_seconds": time.perf_counter() - started,
         "artifacts": [],
         "result": {
