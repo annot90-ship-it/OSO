@@ -43,6 +43,7 @@ class OzoReplayRetentionTests(unittest.TestCase):
     def test_forgetting_profile_checkpoints_include_zero_and_final_update(self):
         self.assertEqual(checkpoint_positions(320, 40), list(range(0, 321, 40)))
         self.assertEqual(checkpoint_positions(95, 40), [0, 40, 80, 95])
+        self.assertEqual(checkpoint_positions(80, 5), list(range(0, 81, 5)))
 
     def test_forgetting_profile_rejects_invalid_checkpoint_settings(self):
         with self.assertRaises(ValueError):
