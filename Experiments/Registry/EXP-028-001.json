@@ -1,0 +1,298 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "EXP-028-001",
+  "project_version": "0.28.0",
+  "status": "passed",
+  "purpose": "Точно локализовать первые потери и восстановления четырёх baseline prompt-answer mappings при сравнении no-replay и seeded random replay 12,5% на коротком горизонте.",
+  "created_utc": "2026-12-31T22:39:07.942219+00:00",
+  "git_commit": "737fa7e9320b2f639fb9e243f386f4ee47e61955",
+  "baseline": {
+    "baseline_commit": "dc0c44d83ab57c927fe02508c2b57f23f9c66d16",
+    "seeds": [
+      3,
+      7,
+      19
+    ],
+    "warmup_epochs": 300,
+    "warmup_updates": 1200,
+    "hidden_size": 16,
+    "learning_rate": 0.08,
+    "learning_file_sha256": "052bc3299c0bffa53f5cd78d85a54ff17b34570cd33097b60d97c6862a4e6224",
+    "evaluation_file_sha256": "4359a098aa021db367ac9c2da81587455404c65659849a064efe15ea3533d982",
+    "warmup_file_sha256": "7dca7ef262ee32b740e31ad78da012394e2aa09cf9bd2e2e3f2f3aeeba52a91a"
+  },
+  "configuration": {
+    "seeds": [
+      3,
+      7,
+      19
+    ],
+    "warmup_epochs": 300,
+    "warmup_updates": 1200,
+    "total_main_updates_per_arm": 16,
+    "checkpoint_interval": 1,
+    "checkpoint_positions": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "replay_ratio": 0.125,
+    "replay_updates": 2,
+    "curriculum_updates": 14,
+    "hidden_size": 16,
+    "learning_rate": 0.08,
+    "same_seed_initialization": true,
+    "same_warmup": true,
+    "same_total_main_updates": true,
+    "same_architecture": true,
+    "production_objective_changed": false,
+    "checkpoint_saved": false,
+    "trained_parameters_persisted": false
+  },
+  "metrics": {
+    "first_forgetting_update": {
+      "no_replay": {
+        "seed_3": {
+          "reg3-add-001": 2,
+          "reg3-add-002": 2,
+          "reg3-sub-001": 1,
+          "reg3-sub-002": 1
+        },
+        "seed_7": {
+          "reg3-add-001": 2,
+          "reg3-add-002": 2,
+          "reg3-sub-001": 2,
+          "reg3-sub-002": 3
+        },
+        "seed_19": {
+          "reg3-add-001": 2,
+          "reg3-add-002": 3,
+          "reg3-sub-001": 2,
+          "reg3-sub-002": 2
+        }
+      },
+      "replay_random": {
+        "seed_3": {
+          "reg3-add-001": 2,
+          "reg3-add-002": 11,
+          "reg3-sub-001": 11,
+          "reg3-sub-002": 2
+        },
+        "seed_7": {
+          "reg3-add-001": 15,
+          "reg3-add-002": null,
+          "reg3-sub-001": 1,
+          "reg3-sub-002": 1
+        },
+        "seed_19": {
+          "reg3-add-001": 2,
+          "reg3-add-002": 2,
+          "reg3-sub-001": 2,
+          "reg3-sub-002": 2
+        }
+      }
+    },
+    "recovery_updates": {
+      "no_replay": {
+        "seed_3": {
+          "reg3-add-001": [
+            9
+          ],
+          "reg3-add-002": [
+            3,
+            9,
+            10,
+            15,
+            16
+          ],
+          "reg3-sub-001": [
+            2,
+            9,
+            10,
+            12,
+            15,
+            16
+          ],
+          "reg3-sub-002": []
+        },
+        "seed_7": {
+          "reg3-add-001": [
+            3
+          ],
+          "reg3-add-002": [],
+          "reg3-sub-001": [],
+          "reg3-sub-002": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            16
+          ]
+        },
+        "seed_19": {
+          "reg3-add-001": [
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            16
+          ],
+          "reg3-add-002": [],
+          "reg3-sub-001": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "reg3-sub-002": []
+        }
+      },
+      "replay_random": {
+        "seed_3": {
+          "reg3-add-001": [
+            11
+          ],
+          "reg3-add-002": [
+            12
+          ],
+          "reg3-sub-001": [
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "reg3-sub-002": []
+        },
+        "seed_7": {
+          "reg3-add-001": [
+            16
+          ],
+          "reg3-add-002": [],
+          "reg3-sub-001": [],
+          "reg3-sub-002": [
+            14,
+            15,
+            16
+          ]
+        },
+        "seed_19": {
+          "reg3-add-001": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "reg3-add-002": [
+            13,
+            14,
+            15
+          ],
+          "reg3-sub-001": [
+            13,
+            14,
+            15
+          ],
+          "reg3-sub-002": []
+        }
+      }
+    },
+    "final_retention": {
+      "no_replay": {
+        "seed_3": "2/4",
+        "seed_7": "1/4",
+        "seed_19": "2/4",
+        "total": "5/12"
+      },
+      "replay_random": {
+        "seed_3": "1/4",
+        "seed_7": "3/4",
+        "seed_19": "0/4",
+        "total": "4/12"
+      }
+    },
+    "final_metrics": {
+      "no_replay": {
+        "training_exact_accuracy_mean": 0.125,
+        "exam_exact_accuracy_mean": 0.13888888888888887,
+        "transfer_exact_accuracy_mean": 0.041666666666666664,
+        "regression_exact_accuracy_mean": 0.4166666666666667,
+        "regression_target_nll_mean": 3.17037029585367
+      },
+      "replay_random": {
+        "training_exact_accuracy_mean": 0.20833333333333334,
+        "exam_exact_accuracy_mean": 0.13888888888888887,
+        "transfer_exact_accuracy_mean": 0.041666666666666664,
+        "regression_exact_accuracy_mean": 0.3333333333333333,
+        "regression_target_nll_mean": 2.8763389376107327
+      }
+    },
+    "note": "Null означает, что mapping не был потерян в пределах 16 main updates. Recovery перечисляет каждый checkpoint после первой потери, где exact match снова стал правильным; это может включать повторные восстановления."
+  },
+  "artifacts": [],
+  "result": {
+    "decision": "not_promoted",
+    "summary": "Точная доля replay подтверждена: 2/16 updates (12,5%). No-replay: на каждом seed первые потери всех четырёх mappings произошли к update 3; итоговое сохранение 2/4, 1/4 и 2/4 (5/12 суммарно). Replay: seed 3 — первые потери на updates 2, 11, 11, 2; seed 7 — 15, mapping reg3-add-002 не терялся, 1, 1; seed 19 — все четыре на update 2. Итоговое сохранение 1/4, 3/4 и 0/4 (4/12 суммарно). В обоих arms были временные восстановления. Replay не дал устойчивого преимущества по итоговому retention и результаты сильно различаются между seed; в production не принимать.",
+    "semantic_understanding": "not_evaluated",
+    "limitations": [
+      "только четыре синтетических one-byte ASCII mappings",
+      "три фиксированных seed не доказывают широкую статистическую обобщаемость",
+      "измеряются exact prompt-answer mappings, а не понимание русского языка",
+      "checkpoint interval 1 показывает первый update потери, но не раскрывает причинный механизм",
+      "GitHub-hosted runner не является целевым Android устройством",
+      "checkpoint и обученные параметры не сохранялись"
+    ]
+  },
+  "rollback": {
+    "baseline_commit": "dc0c44d83ab57c927fe02508c2b57f23f9c66d16",
+    "production_objective_changed": false,
+    "checkpoint_saved": false,
+    "trained_parameters_persisted": false,
+    "ci_run": 53049312903,
+    "job_id": 164267506222
+  }
+}
