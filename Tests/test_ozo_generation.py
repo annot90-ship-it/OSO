@@ -2,9 +2,12 @@ import json
 import unittest
 from pathlib import Path
 
+from Core.ozo_adaptive_lesson import OzoAdaptiveLesson
 from Core.ozo_core import OzoCore
 from Core.ozo_evaluation import OzoEvaluationSuite
 from Core.ozo_generation import OzoGenerationProbe, OzoTextGenerator
+from Core.ozo_lesson import OzoLessonSession
+from Core.ozo_memory import OzoMemory
 from Core.ozo_tokenizer import OzoTokenizer
 
 
@@ -70,6 +73,31 @@ class OzoGenerationProbeTests(unittest.TestCase):
         self.assertEqual(len(responses), len(self.suite.regression))
         self.assertTrue(all("accepted_answers" not in value
                             for value in responses.values()))
+
+    def test_adaptive_gate_uses_generated_answers_and_rejects_zero_baseline(self):
+        memory = OzoMemory()
+        self.core.memory = memory
+        lessons = OzoLessonSession(memory)
+        lesson = {
+            "skill": "test",
+            "explanation": "Тестовый урок.",
+            "source": "explicit-user-confirmation",
+            "examples": [{"prompt": "пример", "answer": "ответ"}],
+            "practice": [{"id": "p1", "prompt": "проверка",
+                          "accepted_answers": ["готово"]}],
+        }
+        record_id = lessons.propose(lesson)
+        lessons.approve(record_id)
+        self.core.b_o[self.tokenizer.BYTE_OFFSET + ord("x")] = 20.0
+        adaptive = OzoAdaptiveLesson(self.core, lessons, self.suite)
+        original_fast = self.core.fast_bias[:]
+        result = adaptive.adapt(
+            record_id, [self.tokenizer.BYTE_OFFSET + ord("x")],
+            self.tokenizer.BYTE_OFFSET + ord("y"), self.probe,
+        )
+        self.assertFalse(result["accepted"])
+        self.assertEqual(result["reason"], "baseline_unusable")
+        self.assertEqual(self.core.fast_bias, original_fast)
 
 
 if __name__ == "__main__":
