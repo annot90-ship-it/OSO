@@ -42,6 +42,9 @@ class OzoCoreTests(unittest.TestCase):
         core = OzoCore(vocab_size=3, hidden_size=5)
         core.forward([0, 2], reset=True)
         core.adapt_verified([1], target_token=2)
+        memory_id = core.memory.observe("test memory", "fact", "unit-test",
+                                        key="checkpoint", confirmed=True)
+        core.memory.consolidate()
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "core.json"
             core.save_checkpoint(path)
@@ -49,6 +52,7 @@ class OzoCoreTests(unittest.TestCase):
         self.assertEqual(core.state, restored.state)
         self.assertEqual(core.fast_bias, restored.fast_bias)
         self.assertEqual(core.w_h, restored.w_h)
+        self.assertEqual(core.memory.recall(key="checkpoint")[0]["id"], memory_id)
 
     def test_invalid_token_is_rejected(self):
         core = OzoCore(vocab_size=3)
