@@ -77,10 +77,10 @@
     {
       "id": "trf3-seq-002",
       "skill": "sequence_reasoning",
-      "prompt": "Следующее число после девяти в счёте от нуля до девяти?",
+      "prompt": "Какое число идёт после восьми?",
       "evaluation_mode": "exact_match",
       "accepted_answers": [
-        "0"
+        "9"
       ],
       "source": "synthetic-heldout-transfer"
     }
