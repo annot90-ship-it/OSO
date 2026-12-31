@@ -62,3 +62,9 @@ jobs:
         run: |
           python Tools/run_ozo_objective_multiseed.py --epochs 20 --seeds 3 7 19 --hidden-size 16 --learning-rate 0.08 --output /tmp/ozo-0.20.0-multiseed-objective-ab.json
           cat /tmp/ozo-0.20.0-multiseed-objective-ab.json
+
+      - name: Run replay retention experiment (equal update budget)
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[run-ozo-replay-retention]')
+        run: |
+          python Tools/run_ozo_replay_retention.py --warmup-epochs 300 --total-updates 320 --replay-ratio 0.25 --seeds 3 7 19 --hidden-size 16 --learning-rate 0.08 --output /tmp/ozo-0.22.0-replay-retention.json
+          cat /tmp/ozo-0.22.0-replay-retention.json
