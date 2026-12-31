@@ -71,4 +71,4 @@
 
 | 0.17.0 | 2026-12-31 | c2481ac471dd3bff725574fd4f57f3c8c292fe28 | `Core/ozo_experiment.py`, 8 train/8 exam, 6 transfer/4 regression; 4 новых unit-теста; EXP-017-001: held-out loss улучшился на 7.73%, но training/exam/transfer exact-match = 0%; выводы записаны в Registry; checkpoint не сохранялся | Экспериментальная оценка переноса, не релиз модели |
 
-| 0.18.0 | 2026-12-31 | ca47f1f7e7888310a1b39f4c35a064f9393699e0 | `Core/ozo_diagnostics.py`, 5 unit-тестов, opt-in `Tools/run_ozo_byte_diagnostic.py` и GitHub Actions; экспериментальные результаты ожидают запуска; веса не сохраняются | Диагностическая исследовательская версия, не релиз модели |
+| 0.18.0 | 2026-12-31 | ca47f1f7e7888310a1b39f4c35a064f9393699e0 | `Core/ozo_diagnostics.py`, 5 unit-тестов, opt-in `Tools/run_ozo_byte_diagnostic.py` и GitHub Actions; EXP-017-002: CI 53031798292, 103/103 теста; toy ASCII target probability 0.00339→0.98545, rank 213→1; полный корпус 0/8, 0/8, 0/6; веса не сохраняются | Диагностическая исследовательская версия, не релиз модели |
