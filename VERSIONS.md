@@ -69,4 +69,4 @@
 
 | 0.16.0 | 2026-12-31 | bebaa28f2ac304adfb52e5cf8880dcdc95d01392 | Core/ozo_training.py: supervised next-byte BPTT по training split, held-out exam loss до/после, независимый reset prompt для каждого answer variant, rollback базовых параметров при ухудшении; fast_bias/state восстановлены; 6 новых unit-тестов; checkpoint не сохранялся; CI run 53029819022: 94/94 теста и проверка шаблона успешны | Экспериментальный учебный цикл, не релиз модели |
 
-| 0.17.0 | 2026-12-31 | Ожидает итогового commit | `Core/ozo_experiment.py`, 8 train/8 exam, 6 transfer/4 regression; 4 новых unit-теста; checkpoint не сохранялся; CI ожидает запуска | Экспериментальная оценка переноса, не релиз модели |
+| 0.17.0 | 2026-12-31 | c2481ac471dd3bff725574fd4f57f3c8c292fe28 | `Core/ozo_experiment.py`, 8 train/8 exam, 6 transfer/4 regression; 4 новых unit-теста; checkpoint не сохранялся; CI ожидает запуска | Экспериментальная оценка переноса, не релиз модели |
