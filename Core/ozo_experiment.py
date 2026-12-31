@@ -90,7 +90,14 @@ class OzoTrainingExperiment:
         training_score = self._grade_training(
             training_responses, self.learning_set.training
         )
-        exam_score = self.learning_set.grade_exam(exam_responses)
+        exam_grade = self.learning_set.grade_exam(exam_responses)
+        exam_score = {
+            **exam_grade,
+            "exact_match_total": exam_grade["total"],
+            "exact_match_correct": exam_grade["correct"],
+            "exact_match_score": exam_grade["score"],
+            "semantic_understanding": "not_evaluated",
+        }
         transfer_score = self.evaluation.grade("transfer", transfer_responses)
         regression_score = self.evaluation.compare_regression(
             regression_before, regression_after
