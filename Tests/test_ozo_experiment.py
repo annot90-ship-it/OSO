@@ -56,7 +56,7 @@ class OzoTrainingExperimentTests(unittest.TestCase):
         self.session.train = lambda epochs=1: {"accepted": True}
         with patch("Core.ozo_experiment.OzoTextGenerator.generate_text", side_effect=record):
             self.experiment.run()
-        self.assertEqual(len(seen), 4)
+        self.assertEqual(len(seen), 5)
         self.assertTrue(all(isinstance(prompt, str) for prompt in seen))
 
 
