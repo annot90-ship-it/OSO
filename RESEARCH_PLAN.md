@@ -244,4 +244,4 @@ CI run `53044660431`: success. Replay 12,5% — все четыре mappings в�
 - [ ] Не менять Core, архитектуру, objective, данные и production настройки; не сохранять checkpoint или параметры.
 - [ ] Не выбирать способ защиты от забывания до анализа результатов.
 
-Экспериментальный CI запускается commit message marker `[run-ozo-forgetting-fine-profile]`. Runner: `Tools/run_ozo_forgetting_profile.py`; Registry будет добавлен после завершения запуска. Baseline/rollback: `3689549b57e3fd224aa14507cfcb611ebd883efb`.
+Экспериментальный CI запускается commit message marker (запуск запланирован; ожидать результаты и не закрывать версию до проверки) `[run-ozo-forgetting-fine-profile]`. Runner: `Tools/run_ozo_forgetting_profile.py`; Registry будет добавлен после завершения запуска. Baseline/rollback: `3689549b57e3fd224aa14507cfcb611ebd883efb`.
