@@ -1,7 +1,8 @@
 """Transactional fast-state adaptation from explicitly approved lessons.
 
-Regression answers are supplied by an injected probe. The current OzoCore
-prototype does not yet generate natural-language answers for the evaluator.
+Regression answers may come from OzoGenerationProbe. The byte-level generator
+is an inference mechanism only; untrained weights do not establish language
+competence, and a zero-correct baseline is rejected.
 """
 from __future__ import annotations
 
