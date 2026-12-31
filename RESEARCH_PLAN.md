@@ -216,3 +216,6 @@ CI run `53040907839`: success, 116/116 unit-тестов. При replay 12,5% (2
 
 ### Результат EXP-024-001
 CI run `53042786581`: success; unit-тесты, template/registry validation и экспериментальный шаг прошли. При равном бюджете 320 main updates, warm-up 300 epochs, replay ratio 12,5% и seed 3/7/19 равномерный schedule сохранил 1/4 baseline mapping на каждом seed (среднее 1/4) против 0,67/4 у случайного replay и 0/4 без replay. Training exact-match: 20,83% у spread, 16,67% у random, 29,17% без replay. Exam: 8,33% / 19,44% / 16,67%; transfer: 0% / 4,17% / 4,17%. Равномерный replay улучшил retention незначительно, но ухудшил exam и transfer. Не принимать в production. Core и production objective не менялись; checkpoint/параметры не сохранялись. Отчёт: `Experiments/Registry/EXP-024-001.json`.
+
+
+<!-- EXP-025-001 opt-in execution trigger [run-ozo-forgetting-profile] -->
