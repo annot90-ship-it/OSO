@@ -178,3 +178,19 @@ EXP-021-001: target-only mask дал 29,17% training, 16,67% exam и 4,17% trans
 - Runner: `Tools/run_ozo_forgetting_profile.py`; marker: `[run-ozo-forgetting-first-updates]`.
 - Цель — определить точный первый update потери и recovery на коротком участке. Не менять Core, architecture, objective, данные и production settings; не сохранять веса/checkpoint.
 - После запуска извлечь результаты по каждому mapping/seed/arm, зарегистрировать результат, обновить HISTORY.md, VERSIONS.md, README.md и RESEARCH_PLAN.md.
+
+## Этап 0.27.0 — обязательный вывод EXP-027-001
+- CI run `53048486779`: success; checkpoints 0–10 с шагом 1.
+- No-replay: все 12 mapping/seed случаев впервые потеряны к update 3.
+- Replay arm: 8/12 потеряны; четыре mappings на seed 3 и 7 не потеряны за 10 updates; на seed 19 первые потери на updates 3, 3, 5, 6.
+- Наблюдались восстановления в обоих arms. Финальное retention: no-replay 5/12; replay 6/12.
+- Критическая оговорка: при 10 updates runner округлил 10×0,125 до 1 replay update, фактически 10%, не 12,5%. Не описывать EXP-027 как чистое A/B для 12,5%.
+- Core, architecture, production objective не менялись; checkpoint/параметры не сохранялись.
+- Registry: `Experiments/Registry/EXP-027-001.json`. Rollback: `bb55238c17a8d79d0227f856dbf5e8442741dbe9`.
+
+## Этап 0.28.0 — следующий opt-in эксперимент
+- EXP-028-001: первые 16 updates, checkpoint interval 1, no-replay vs seeded random replay 12,5%, seed 3/7/19.
+- При 16 updates должно быть ровно 2 replay updates и 14 curriculum updates. Unit-test защищает это соотношение.
+- Существующий runner: `Tools/run_ozo_forgetting_profile.py`; marker `[run-ozo-forgetting-exact-ratio]`.
+- 300 warm-up epochs, hidden 16, lr 0.08, прежние v3 datasets. Не менять OzoCore, architecture, objective, production settings; не сохранять веса/checkpoint.
+- После CI извлечь per-mapping first-loss/recovery, создать Registry, обновить HISTORY.md, VERSIONS.md, README.md и RESEARCH_PLAN.md.
