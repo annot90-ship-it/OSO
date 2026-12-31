@@ -581,5 +581,10 @@ Qwen3.5-0.8B — первый кандидат для проверки на сл
 - Добавлен `Tools/run_ozo_byte_diagnostic.py`: baseline/after диагностика training, exam и transfer, плюс контролируемый `2+2= -> 4` probe с 300 in-memory updates.
 - В workflow добавлен отдельный opt-in marker `[run-ozo-byte-diagnostic]`; обычный CI не выполняет обучение.
 - Архитектура, `OzoCore.train_sequence()`, `OzoTrainingSession`, генератор и формат checkpoint не изменялись. Checkpoint не записывается.
-- На момент этой записи диагностический workflow ещё не выполнен; численные результаты не заявляются. Следующий шаг — получить Actions run/logs и сохранить фактический отчёт EXP-017-002.
+- Фактический CI run `53031798292` — success: 103/103 unit-теста; opt-in diagnostic runner завершился успешно за 7.506 s на ubuntu-latest / Python 3.11.18.
+- ASCII mapping подтверждён: `9` → ID 61 / `0x39`; `4` → ID 56 / `0x34`. Ошибки byte offset не обнаружено.
+- После обучения корпуса 20 эпох byte exact-match: training 0/8, exam 0/8, transfer 0/6. Во всех 22 заданиях greedy prediction — ID 212 / `0xD0`; target rank находится в диапазоне 15–28. Held-out loss снизился 5.51268→5.08658, но top-1 правильным не стал.
+- Контролируемый `2+2= -> 4`, 300 updates: training loss 5.54958→0.01973; target probability 0.003391→0.985446; target rank 213→1; predicted byte `0x34` — верный.
+- Интерпретация: tokenizer mapping и raw-byte decode на ASCII-пробе работают; текущий core способен выучить простое next-byte соответствие. Наблюдение согласуется с гипотезой, что усреднение loss по всем prompt+target токенам слишком ослабляет target signal на длинных prompt. Это не доказательство; нужен A/B эксперимент с target-only loss mask. Архитектура и основной training code пока не менялись.
+- Полный отчёт с raw IDs/HEX, target rank/probability, top-5 и конфигурацией записан в `Experiments/Registry/EXP-017-002.json`. Checkpoint не сохранялся.
 - Кодовая точка версии: `ca47f1f7e7888310a1b39f4c35a064f9393699e0`; рабочая ветка `docs/project-charter-v0.1.0`; `main` не менялась.
