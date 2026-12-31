@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oso.invalid/schemas/device-profile.schema.json",
+  "title": "OSO device profile",
+  "type": "object",
+  "required": ["schema_version", "profile_id", "device_name", "os_version", "ram_total_mb", "ram_available_after_os_mb", "other_apps_reserve_mb", "storage_free_mb", "measurement_source", "measured_utc", "notes"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "profile_id": {"type": "string", "minLength": 1},
+    "device_name": {"type": "string", "minLength": 1},
+    "os_version": {"type": "string"},
+    "ram_total_mb": {"type": "integer", "minimum": 0},
+    "ram_available_after_os_mb": {"type": "integer", "minimum": 0},
+    "other_apps_reserve_mb": {"type": "integer", "minimum": 0},
+    "storage_free_mb": {"type": "integer", "minimum": 0},
+    "measurement_source": {"enum": ["android-device", "adb", "manual", "host-only"]},
+    "measured_utc": {"type": ["string", "null"]},
+    "notes": {"type": "string"}
+  },
+  "additionalProperties": false
+}
