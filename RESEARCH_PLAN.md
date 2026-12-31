@@ -139,6 +139,10 @@ CI run `53031798292`, 103/103 unit-теста. ASCII probe после 300 update
 - [x] Сохранить BPTT через все токены контекста при исключении prompt positions из loss.
 - [x] Добавить тест эквивалентности full-mask и текущего `train_sequence`.
 - [x] Подготовить парный A/B runner с одинаковыми seed, данными, порядком, архитектурой и количеством обновлений.
-- [ ] Выполнить EXP-019-001 и сохранить сырые метрики/предсказания в Registry.
-- [ ] По результатам решить, нужен ли отдельный target-only objective в основном training API; до этого основной цикл не менять.
+- [x] Выполнить EXP-019-001 и сохранить сырые метрики/предсказания в Registry.
+- [x] По результатам подтвердить, что target-only objective усиливает обучение целевым байтам; основной цикл не менять из-за 0/8 exam exact-match.
 - Ограничения: один seed, синтетические задачи с одно-byte target, без checkpoint и без Android benchmark.
+
+
+### Результат EXP-019-001
+CI run `53032971258`, 107/107 тестов. Full-sequence mean: training/exam/transfer 0/8, 0/8, 0/6; target-only mask: 5/8, 0/8, 1/6. Mean target NLL для target-only снизился относительно full objective: training 5.3025→0.9174, exam 5.0866→4.4267, transfer 5.2266→2.2257. Вывод: target-only loss помогает учить нужный байт, но generalization пока не подтверждена. Требуется несколько seed и более разнообразный корпус; production training loop пока не изменён.
