@@ -112,3 +112,7 @@
 - Во время первого запуска seed 3 обнаружилось, что старый diagnostic helper не обрабатывает special-token prediction IDs; runner получил локальный безопасный вывод PAD/BOS/EOS/UNK как специальных токенов, не байтов. Production diagnostics и ядро не менялись.
 - CI run `53033626724`: 112/112 unit-тестов и multi-seed experiment успешны. Отчёт `Experiments/Registry/EXP-020-001.json`. Веса/checkpoint не сохранялись.
 - Следующий этап: расширить синтетический корпус формулировок и целевых значений, а также подготовить retention задачи с ненулевым baseline. Только после этого повторно оценивать production objective.
+
+
+## Этап 0.21.0 — обязательный вывод для будущей работы
+EXP-021-001: target-only mask дал 29,17% training, 16,67% exam и 4,17% transfer exact-match. Но retention baseline был 4/4, после основного обучения обе стратегии дали 0/4 на каждом seed. Все заранее выученные точные prompt-answer mappings забыты. Не считать target-only objective решением и не переносить его в production. Следующий этап — контролируемое сравнение replay/mixed batches при одинаковом бюджете updates, с неизменными regression prompts, seeds и архитектурой. Exact-match не является доказательством семантического понимания.
