@@ -35,6 +35,8 @@ class OzoTrainingExperimentTests(unittest.TestCase):
         self.assertEqual(result["generalization_gap"], 0.0)
         self.assertEqual(result["regression"]["regression_count"], 0)
         self.assertEqual(result["semantic_understanding"], "not_evaluated")
+        self.assertEqual(result["predictions"]["exam"], {"ex": "7"})
+        self.assertEqual(result["predictions"]["transfer"], {"tf": "7"})
 
     def test_generation_restores_recurrent_state(self):
         self.core.state = [0.2] * self.core.hidden_size
