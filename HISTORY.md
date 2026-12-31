@@ -653,3 +653,28 @@ Qwen3.5-0.8B — первый кандидат для проверки на сл
 - Retention baseline 4/4 на каждом seed; после обучения обе стратегии 0/4 на каждом seed. Все четыре mapping забыты.
 - Вывод: target-only улучшает fit и частично transfer, но не защищает старые знания. Production objective не менялся; параметры/checkpoint не сохранялись. Semantic understanding не оценивалось.
 - Полный отчёт: `Experiments/Registry/EXP-021-001.json`; исходный экспериментальный commit `c5e5d6fc51c5b4b80b0d35fd02456c1f7dbd4f94`.
+
+
+## 2026-12-31 — версия 0.22.0 — equal-budget replay retention
+**Тип:** исследовательский эксперимент; не релиз модели.
+**Ветка:** docs/project-charter-v0.1.0.
+
+### Что добавлено
+- `Tools/run_ozo_replay_retention.py`: парное сравнение no-replay и replay на seed 3, 7, 19.
+- `Tests/test_ozo_replay_retention.py`: проверки расписания, детерминизма и некорректных параметров.
+- Workflow opt-in marker `[run-ozo-replay-retention]`; обязательная валидация `EXP-022-001.json`.
+- `Experiments/Registry/EXP-022-001.json`: параметры, dataset SHA-256, метрики, ограничения и rollback.
+
+### Результат
+- CI run `53038743382`: success; 116/116 unit-тестов; replay experiment завершён.
+- Оба arm получили одинаковый warm-up (300 epochs) и 320 основных updates. No-replay: 320 curriculum updates. Replay: 240 curriculum + 80 replay updates (25%).
+- Baseline regression: 4/4 на каждом seed. После no-replay: 0/4 на каждом seed. После replay: в среднем 2/4, медиана 3/4, диапазон 0–3/4.
+- Средний exact accuracy no-replay vs replay: training 29,17% vs 14,58%; exam 16,67% vs 11,11%; transfer 4,17% vs 4,17%.
+- Replay уменьшил среднее число забытых mapping с 4 до 2, но не сохранил весь baseline на всех seed и ухудшил training/exam exact-match.
+- Вывод: частичный положительный эффект retention с заметным компромиссом. Replay не переносить в production и не менять `OzoCore`/основной objective.
+
+### Ограничения и возврат
+- Только синтетические one-byte ASCII задачи; семантическое понимание и свободный русский диалог не оценивались.
+- Три фиксированных seed не доказывают широкую обобщаемость; GitHub runner не является Redmi Note 8T.
+- Checkpoint и обученные параметры не сохранялись.
+- Точка возврата до этапа: `5ae5a2aa4c47b92caf93e7b6a238e875638f5b55`. Запуск: `53038743382`. Registry: `Experiments/Registry/EXP-022-001.json`.
