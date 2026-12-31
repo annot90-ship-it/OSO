@@ -71,9 +71,13 @@ class OzoGenerationProbe:
     def __call__(self, core: OzoCore) -> dict[str, str]:
         if core is not self.generator.core:
             raise ValueError("probe core must match generator core")
-        return {
-            item["id"]: self.generator.generate_text(
-                item["prompt"], self.max_new_tokens, reset=True
-            )
-            for item in self.evaluation.regression
-        }
+        original_state = core.state[:]
+        try:
+            return {
+                item["id"]: self.generator.generate_text(
+                    item["prompt"], self.max_new_tokens, reset=True
+                )
+                for item in self.evaluation.regression
+            }
+        finally:
+            core.state = original_state
