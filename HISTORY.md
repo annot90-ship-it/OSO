@@ -678,3 +678,27 @@ Qwen3.5-0.8B — первый кандидат для проверки на сл
 - Три фиксированных seed не доказывают широкую обобщаемость; GitHub runner не является Redmi Note 8T.
 - Checkpoint и обученные параметры не сохранялись.
 - Точка возврата до этапа: `5ae5a2aa4c47b92caf93e7b6a238e875638f5b55`. Запуск: `53038743382`. Registry: `Experiments/Registry/EXP-022-001.json`.
+
+
+## 2026-12-31 — версия 0.23.0 — replay 12,5% при равном бюджете
+**Тип:** исследовательский эксперимент; не релиз модели.  
+**Ветка:** docs/project-charter-v0.1.0.
+
+### Что сделано
+- Параметризован существующий replay runner через experiment id, project version и baseline commit; добавлен тест расписания 12,5%.
+- Добавлен opt-in workflow marker `[run-ozo-replay-retention-low-ratio]`.
+- Добавлен `Experiments/Registry/EXP-023-001.json` с метриками, seed, dataset SHA-256, ограничениями и rollback.
+
+### Результат
+- CI run `53040907839`: success; 116/116 unit-тестов; эксперимент завершён.
+- При одинаковом warm-up 300 epochs и 320 main updates: no-replay — 320 curriculum updates; replay 12,5% — 280 curriculum + 40 replay updates.
+- Baseline был 4/4 на каждом seed. После no-replay — 0/4 на каждом seed. После replay: seed 3 — 1/4; seed 7 — 0/4; seed 19 — 1/4; среднее 0,67/4.
+- Training exact-match: 16,67% с replay против 29,17% без replay. Exam: 19,44% против 16,67%; transfer: 4,17% в обоих вариантах.
+- По сравнению с replay 25% (2/4 retention в среднем, exam 11,11%) вариант 12,5% улучшил exam, но заметно ослабил retention.
+- Вывод: компромисс не решён. Replay 12,5% не переносить в production; не менять `OzoCore` и production objective.
+
+### Ограничения и возврат
+- Только синтетические one-byte ASCII задачи; семантическое понимание не оценивалось.
+- Три фиксированных seed не доказывают широкую обобщаемость; GitHub runner не является Redmi Note 8T.
+- Checkpoint и обученные параметры не сохранялись.
+- Точка возврата до этапа: `f8a70c139f7c3b8947b6378ac1177882a7b683d9`. Запуск: `53040907839`. Registry: `Experiments/Registry/EXP-023-001.json`.
