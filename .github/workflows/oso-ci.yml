@@ -83,3 +83,9 @@ jobs:
         run: |
           python Tools/run_ozo_replay_retention.py --experiment-id EXP-024-001 --project-version 0.24.0 --baseline-commit 4d08f0e3c2028369578e0eef1221eb3239955d80 --warmup-epochs 300 --total-updates 320 --replay-ratio 0.125 --include-spread-arm --seeds 3 7 19 --hidden-size 16 --learning-rate 0.08 --output /tmp/ozo-0.24.0-replay-spread.json
           cat /tmp/ozo-0.24.0-replay-spread.json
+
+      - name: Run forgetting trajectory diagnostic
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[run-ozo-forgetting-profile]')
+        run: |
+          python Tools/run_ozo_forgetting_profile.py --experiment-id EXP-025-001 --project-version 0.25.0 --baseline-commit eb78452721ef88f6cb1a2424946a5b241f7ac889 --warmup-epochs 300 --total-updates 320 --replay-ratio 0.125 --checkpoint-interval 40 --seeds 3 7 19 --hidden-size 16 --learning-rate 0.08 --output /tmp/ozo-0.25.0-forgetting-profile.json
+          cat /tmp/ozo-0.25.0-forgetting-profile.json
