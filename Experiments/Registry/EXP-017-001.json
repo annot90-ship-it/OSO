@@ -13,10 +13,10 @@
     "learning_rate": 0.08,
     "baseline_validation_loss": 5.512684396217533,
     "regression_before": {
-      "reg2-add-001": "\\u0000",
+      "reg2-add-001": "\u0000",
       "reg2-sub-001": "\"",
       "reg2-mul-001": "�",
-      "reg2-seq-001": "\\u0000"
+      "reg2-seq-001": "\u0000"
     }
   },
   "configuration": {
@@ -73,7 +73,7 @@
     "baseline_validation_loss": 5.512684396217533,
     "after_validation_loss": 5.086575221500113,
     "validation_loss_delta": -0.4261091747174195,
-    "validation_loss_relative_improvement": 0.0773,
+    "validation_loss_relative_improvement": 0.07729613090308407,
     "regression": {
       "baseline_correct": 0,
       "after_correct": 0,
