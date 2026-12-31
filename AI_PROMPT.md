@@ -92,3 +92,12 @@
 - Не изменять `Core/ozo_core.py`, `Core/ozo_training.py`, архитектуру или checkpoint format в этом этапе.
 - Оценивать оба режима одинаковыми метриками: target-only NLL, byte exact accuracy на training/exam/transfer и regression observations. Один seed и синтетический корпус не доказывают обобщение; при положительном результате понадобится повтор на нескольких seed и более разнообразных данных.
 - Обучение только в RAM, checkpoint не сохраняется.
+
+
+### Результат EXP-019-001 (обязателен к учёту)
+- CI run `53032971258`: success, 107/107 unit-тестов; commit запуска `17ba059524861b59cee7599b4ee14e40036e6e0a`.
+- Одинаковые seed=7, hidden=16, lr=0.08, 20 эпох, 160 updates на каждую ветвь. Начальные параметры совпадали.
+- Arm A full-sequence mean: target byte accuracy training/exam/transfer = 0/8, 0/8, 0/6; target NLL = 5.3025 / 5.0866 / 5.2266.
+- Arm B target-only mask: training/exam/transfer = 5/8, 0/8, 1/6; target NLL = 0.9174 / 4.4267 / 2.2257. Regression = 1/4 против 0/4 у A, но исходный baseline также 0/4, поэтому сохранение навыков не доказано.
+- Вывод: prompt-loss dilution — подтверждённый фактор слабого обучения target byte; однако target-only objective пока переобучается на малом наборе и не проходит exam exact-match. Не менять основной training API по одному seed. Следующий шаг — повторить A/B на нескольких seed и расширенном разнообразном корпусе либо сначала диагностировать недостаток обобщения/представления задач.
+- Отчёт: `Experiments/Registry/EXP-019-001.json`. Веса и checkpoint не сохранялись.
