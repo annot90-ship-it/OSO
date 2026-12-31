@@ -76,3 +76,12 @@ Run: `python -m unittest discover -s Tests -v`.
 - Recurrent state and `fast_bias` are restored after the experiment. A successful run updates base parameters in memory only; no checkpoint is written automatically.
 - `generate_exam()` returns generated responses for student-visible exam prompts without exposing answer keys.
 - This stage is an algorithmic training-loop prototype, not a trained Russian model. The bundled dataset contains only four synthetic training examples; no meaningful language capability is claimed. Checkpoint persistence, independent corpus evaluation, and mobile measurements remain open.
+
+
+## Training/exam/transfer experiment report (0.17.0)
+- `Core/ozo_experiment.py` adds `OzoTrainingExperiment`, which trains only through the existing `OzoTrainingSession` and then generates answers for training, exam, transfer and regression prompts.
+- Generation receives prompt text only. Training targets and exam/transfer answer keys are read only by grading code after generation.
+- The report exposes exact-match scores, the training-minus-exam generalization gap, and regression changes before/after training.
+- Recurrent state is restored after each generated split. Base parameters remain in memory only; no checkpoint is written.
+- V2 datasets contain 8 training, 8 exam, 6 transfer and 4 regression examples. They are synthetic and intentionally use one-byte answer targets for a bounded next-byte probe.
+- This is an experiment harness, not semantic evaluation or a capable Russian language model.
