@@ -146,3 +146,17 @@ CI run `53031798292`, 103/103 unit-теста. ASCII probe после 300 update
 
 ### Результат EXP-019-001
 CI run `53032971258`, 107/107 тестов. Full-sequence mean: training/exam/transfer 0/8, 0/8, 0/6; target-only mask: 5/8, 0/8, 1/6. Mean target NLL для target-only снизился относительно full objective: training 5.3025→0.9174, exam 5.0866→4.4267, transfer 5.2266→2.2257. Вывод: target-only loss помогает учить нужный байт, но generalization пока не подтверждена. Требуется несколько seed и более разнообразный корпус; production training loop пока не изменён.
+
+
+## Этап 5A — устойчивость objective и обобщение
+- [x] Повторить парный full-sequence vs target-only A/B на трёх seed при одинаковых начальных параметрах внутри каждой пары.
+- [x] Сохранить per-seed training/exam/transfer/regression accuracy и target NLL, средние/медианные значения и paired deltas.
+- [x] Проверить обработку специальных token IDs в диагностике экспериментального runner без изменения production ядра.
+- [x] Зафиксировать EXP-020-001 в Registry и добавить его в обязательную CI-валидацию.
+- [ ] Создать отдельный более разнообразный корпус с новыми формулировками, порядком слов и большим набором целевых значений; не заменять существующие v2 datasets.
+- [ ] Создать regression baseline, где хотя бы часть старых навыков уже решается до обучения, чтобы retention был измерим.
+- [ ] Повторить сравнение на расширенном корпусе и проверить свободную генерацию более одного байта.
+- [ ] Не переносить target-only objective в production training loop, пока exam/generalization и retention не подтверждены.
+
+### Результат EXP-020-001
+CI run `53033626724`, 112/112 unit-тестов. Seed 3/7/19: target-only training exact 5/8, 5/8, 4/8; exam 0/8 на всех seed; transfer 1/6 на всех seed. Средний exam target NLL 4.2907 против 5.1947 у full-sequence. Регрессия 1/4 против 0/4, но исходный baseline 0/4 — вывод о retention невозможен. Цель эксперимента частично не достигнута: воспроизводимость есть, обобщение нет. Production objective не изменён.
