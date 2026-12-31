@@ -84,6 +84,22 @@ class OzoTrainingSessionTests(unittest.TestCase):
         self.assertTrue(all(isinstance(value, str) for value in responses.values()))
         self.assertNotIn("accepted_answers", str(responses))
 
+    def test_validation_resets_prompt_context_for_each_answer_variant(self):
+        variants = OzoLearningSet(
+            training=self.learning_set.training,
+            exams=[{
+                "id": "exam-variants", "skill": "byte-continuation",
+                "prompt": "a", "accepted_answers": ["b", "c"],
+                "source": "heldout-test",
+            }],
+        )
+        session = OzoTrainingSession(self.core, variants, self.tokenizer)
+        self.core.state = [0.2] * self.core.hidden_size
+        original_state = self.core.state[:]
+        loss = session._validation_loss()
+        self.assertGreaterEqual(loss, 0.0)
+        self.assertEqual(self.core.state, original_state)
+
     def test_invalid_training_arguments_are_rejected(self):
         for epochs, tolerance in [(0, 0.0), (True, 0.0), (1, -0.1), (1, float("nan"))]:
             with self.subTest(epochs=epochs, tolerance=tolerance):
