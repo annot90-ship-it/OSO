@@ -194,3 +194,13 @@ EXP-021-001: target-only mask дал 29,17% training, 16,67% exam и 4,17% trans
 - Существующий runner: `Tools/run_ozo_forgetting_profile.py`; marker `[run-ozo-forgetting-exact-ratio]`.
 - 300 warm-up epochs, hidden 16, lr 0.08, прежние v3 datasets. Не менять OzoCore, architecture, objective, production settings; не сохранять веса/checkpoint.
 - После CI извлечь per-mapping first-loss/recovery, создать Registry, обновить HISTORY.md, VERSIONS.md, README.md и RESEARCH_PLAN.md.
+
+
+## Этап 0.28.0 — обязательный вывод EXP-028-001
+- CI run `53049312903`: success; 17 checkpoint positions от 0 до 16 с шагом 1.
+- Точный replay ratio: 2/16 = 12,5%; curriculum updates: 14.
+- No-replay: все 12 mapping/seed случаев впервые потеряны к update 3; финальный retention 5/12.
+- Replay: финальный retention 4/12; seed 3 — 1/4, seed 7 — 3/4, seed 19 — 0/4. Наблюдались временные восстановления.
+- Не утверждать, что replay 12,5% устраняет забывание: устойчивого преимущества по итоговому retention нет, результаты зависят от seed. Не переносить в production.
+- Архитектура, Core, production objective и datasets не менялись; checkpoint/параметры не сохранялись. Семантическое понимание не оценивалось.
+- Registry: `Experiments/Registry/EXP-028-001.json`. Rollback: `dc0c44d83ab57c927fe02508c2b57f23f9c66d16`.
