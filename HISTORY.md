@@ -797,3 +797,28 @@ EXP-027-001: проверить первые 10 updates с checkpoint interval 1
 
 ### Следующий этап
 EXP-028-001 использует 16 updates, что даёт ровно 2 replay updates из 16 (12,5%); контрольная точка после каждого update. Marker: `[run-ozo-forgetting-exact-ratio]`.
+
+
+## 2027-01-01 — версия 0.28.0 — точная проверка replay 12,5%
+
+**Тип:** исследовательский эксперимент; не релиз модели.  
+**Ветка:** docs/project-charter-v0.1.0.  
+**CI run:** 53049312903 — success; job 164267506222.  
+**Baseline / rollback:** `dc0c44d83ab57c927fe02508c2b57f23f9c66d16`.
+
+### Что сделано
+- Выполнен forgetting-profile на 16 main updates с checkpoint после каждого update; seed 3/7/19.
+- Подтверждено ровно 2 replay updates из 16 (12,5%) и 14 curriculum updates.
+- Сохранены first-loss и recovery по каждому mapping, seed и arm в Registry.
+- Добавлена проверка Registry EXP-028-001 в обычный CI.
+
+### Результат
+- No-replay: все 12 mapping/seed случаев впервые потеряны к update 3; финальное сохранение по seed 3/7/19: 2/4, 1/4, 2/4 (5/12).
+- Replay 12,5%: seed 3 — первые потери на updates 2, 11, 11, 2; seed 7 — 15, mapping reg3-add-002 не терялся, 1, 1; seed 19 — все четыре на update 2. Финальное сохранение: 1/4, 3/4, 0/4 (4/12).
+- В обоих arms наблюдались временные восстановления. Replay не обеспечил устойчивого преимущества по итоговому retention; результат не переносить в production.
+- Архитектура, OzoCore, production objective и datasets не менялись; checkpoint и обученные параметры не сохранялись.
+
+### Ограничения и возврат
+- Только четыре синтетических one-byte ASCII mappings и три фиксированных seed; понимание русского языка не оценивалось.
+- GitHub runner не является целевым Android-устройством.
+- Полный отчёт: `Experiments/Registry/EXP-028-001.json`. Rollback: `dc0c44d83ab57c927fe02508c2b57f23f9c66d16`.
