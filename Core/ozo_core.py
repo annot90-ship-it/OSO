@@ -104,6 +104,17 @@ class OzoCore:
             updated = self.fast_bias[index] - rate * gradient
             self.fast_bias[index] = max(-max_abs, min(max_abs, updated))
 
+    def adapt_from_confirmed_memory(self, record_id: str,
+                                    token_ids: Iterable[int], target_token: int,
+                                    rate: float = 0.05, max_abs: float = 1.0) -> None:
+        """Adapt fast state only when the linked memory record is confirmed."""
+        record = self.memory.records.get(record_id)
+        if record is None:
+            raise KeyError(record_id)
+        if record["status"] != "confirmed":
+            raise ValueError("only confirmed memory records can drive adaptation")
+        self.adapt_verified(token_ids, target_token, rate=rate, max_abs=max_abs)
+
     def train_sequence(self, sequence: Iterable[int]) -> float:
         """Train base parameters on one next-token sequence using full BPTT."""
         tokens = self._validate_tokens(sequence)
