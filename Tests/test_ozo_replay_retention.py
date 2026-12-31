@@ -21,6 +21,14 @@ class OzoReplayRetentionTests(unittest.TestCase):
         self.assertEqual(sum(kind == "replay" for kind, _ in schedule), 40)
         self.assertEqual(sum(kind == "curriculum" for kind, _ in schedule), 280)
 
+    def test_short_forgetting_profile_uses_exact_replay_ratio(self):
+        training = [{"id": f"t{i}"} for i in range(4)]
+        replay = [{"id": f"r{i}"} for i in range(2)]
+        schedule = make_schedule(training, replay, 16, 0.125, 3)
+        self.assertEqual(len(schedule), 16)
+        self.assertEqual(sum(kind == "replay" for kind, _ in schedule), 2)
+        self.assertEqual(sum(kind == "curriculum" for kind, _ in schedule), 14)
+
     def test_spread_schedule_distributes_replay_across_full_budget(self):
         training = [{"id": f"t{i}"} for i in range(4)]
         replay = [{"id": f"r{i}"} for i in range(2)]
