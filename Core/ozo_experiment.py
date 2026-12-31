@@ -116,6 +116,13 @@ class OzoTrainingExperiment:
                 else None
             ),
             "training_result": training_result,
+            "predictions": {
+                "training": training_responses,
+                "exam": exam_responses,
+                "transfer": transfer_responses,
+                "regression_before": regression_before,
+                "regression_after": regression_after,
+            },
             "semantic_understanding": "not_evaluated",
             "checkpoint_saved": False,
         }
