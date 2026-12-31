@@ -57,8 +57,10 @@ class OzoAdaptiveLesson:
             )
             after = self._probe(regression_probe)
             comparison = self.evaluation.compare_regression(before, after)
+            baseline_unusable = comparison["baseline_correct"] == 0
             rejected = (
-                comparison["regression_count"] > 0
+                baseline_unusable
+                or comparison["regression_count"] > 0
                 or comparison["after_correct"] < comparison["baseline_correct"]
             )
             if rejected:
@@ -66,7 +68,11 @@ class OzoAdaptiveLesson:
                 self.core.state = original_state
             return {
                 "accepted": not rejected,
-                "reason": "regression_detected" if rejected else "regression_gate_passed",
+                "reason": (
+                    "baseline_unusable" if baseline_unusable
+                    else "regression_detected" if rejected
+                    else "regression_gate_passed"
+                ),
                 "baseline_correct": comparison["baseline_correct"],
                 "after_correct": comparison["after_correct"],
                 "regression_count": comparison["regression_count"],
