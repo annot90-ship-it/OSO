@@ -154,3 +154,12 @@ EXP-021-001: target-only mask дал 29,17% training, 16,67% exam и 4,17% trans
 - Не принимать replay в production. Не менять OzoCore, production objective, архитектуру или checkpoint format; параметры/checkpoint не сохранялись.
 - Следующий шаг исследования: уточнить момент первой потери с более частыми контрольными точками (например, каждые 5 updates в диапазоне 0–80), не меняя данные, архитектуру, objective и общий бюджет. Сначала измерить, не пытаться сразу исправлять.
 - Полный отчёт: `Experiments/Registry/EXP-025-001.json`. Rollback: `eb78452721ef88f6cb1a2424946a5b241f7ac889`.
+
+## Этап 0.26.0 — текущая задача EXP-026-001
+- Продолжить только в репозитории `annot90-ship-it/OSO`, ветка `docs/project-charter-v0.1.0`; `main` не менять.
+- Запустить fine-grained forgetting profile: no-replay против seeded random replay 12,5%; seeds 3/7/19; warm-up 300 epochs; всего 80 main updates; snapshots каждые 5 updates.
+- Использовать существующий runner `Tools/run_ozo_forgetting_profile.py`, существующие данные и модельные настройки. Изменение только описания разрешения checkpoint и теста/CI orchestration.
+- Не менять OzoCore, архитектуру, objective, датасеты и production настройки; не сохранять параметры или checkpoint.
+- Не считать результат доказательством понимания языка: измеряются четыре синтетических exact mappings.
+- После CI извлечь все индивидуальные snapshots, определить earliest loss и recovery по mapping, seed и arm. Затем добавить Registry, HISTORY, VERSIONS и обновить README/RESEARCH_PLAN.
+- Baseline/rollback: `3689549b57e3fd224aa14507cfcb611ebd883efb`.
