@@ -125,6 +125,9 @@ def run_seed(seed, args, learning, evaluation, warmup, tokenizer):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seeds", type=int, nargs="+", default=[3, 7, 19])
+    parser.add_argument("--experiment-id", default="EXP-022-001")
+    parser.add_argument("--project-version", default="0.22.0")
+    parser.add_argument("--baseline-commit", default="5ae5a2aa4c47b92caf93e7b6a238e875638f5b55")
     parser.add_argument("--warmup-epochs", type=int, default=300)
     parser.add_argument("--total-updates", type=int, default=320)
     parser.add_argument("--replay-ratio", type=float, default=0.25)
@@ -146,8 +149,8 @@ def main():
     tokenizer = OzoTokenizer()
     results = [run_seed(seed, args, learning, evaluation, warmup, tokenizer) for seed in args.seeds]
     report = {
-        "experiment_id": "EXP-022-001",
-        "project_version": "0.22.0",
+        "experiment_id": args.experiment_id,
+        "project_version": args.project_version,
         "status": "running",
         "created_utc": datetime.now(timezone.utc).isoformat(),
         "git_commit": os.environ.get("GITHUB_SHA"),
@@ -188,7 +191,7 @@ def main():
             ],
         },
         "rollback": {
-            "baseline_commit": "5ae5a2aa4c47b92caf93e7b6a238e875638f5b55",
+            "baseline_commit": args.baseline_commit,
             "production_objective_changed": False,
             "checkpoint_saved": False,
             "trained_parameters_persisted": False,
