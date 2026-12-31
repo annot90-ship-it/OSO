@@ -18,12 +18,14 @@ This directory contains a small recurrent neural-core experiment and its provena
 - keyed contradictions are surfaced as conflicts instead of silently replacing prior knowledge;
 - selective forget/restore without physically erasing the record;
 - pending index that protects confirmed records from working-queue eviction;
+- `Core/ozo_tokenizer.py`: deterministic, reversible UTF-8 byte-token baseline (260 fixed IDs), including Russian text and arbitrary Unicode;
 - memory included in core checkpoint save/restore.
 
 ## Important limits
 - This is not a useful Russian language model and does not infer semantic facts from arbitrary text.
 - Memory is a provenance-aware record store, not a learned semantic memory network.
-- No audio/video path, tokenizer, external dataset, pretrained weights or phone benchmark is included.
+- The tokenizer is byte-level only: it preserves text exactly but does not perform word/subword segmentation or provide semantic understanding.
+- No audio/video path, external dataset, pretrained weights or phone benchmark is included.
 - The memory component does not update neural parameters.
 - No persistent training run or trained-weight artifact is produced by the tests.
 
