@@ -548,3 +548,28 @@ Qwen3.5-0.8B — первый кандидат для проверки на сл
 - Добавлен `Tools/run_ozo_experiment.py`: фиксирует seed, конфигурацию, версии Python, SHA-256 датасетов, длительность, метрики и ответы. Checkpoint не сохраняется.
 - В `.github/workflows/oso-ci.yml` добавлен opt-in запуск только для push-коммита с маркером `[run-ozo-experiment]`; обычные проверки остаются лёгкими.
 - Следующее действие: выполнить один ограниченный прогон (20 эпох, seed 7, hidden size 16, learning rate 0.08, один генерируемый байт) на GitHub-hosted CPU runner. Это не целевое Android-измерение.
+
+
+### Результат фактического запуска EXP-017-001
+**GitHub Actions:** run [53031099963](https://github.com/annot90-ship-it/OSO/actions/runs/53031099963), success; unit tests 98/98; opt-in experiment completed.
+**Commit запуска:** e83c36b2faf28a6309fbf7f76263a3a49104f0f5.
+**Время:** 4.966 s на GitHub-hosted ubuntu-latest, Python 3.11.18; модель устройства runner не зафиксирована.
+**Конфигурация:** seed=7, epochs=20, hidden_size=16, learning_rate=0.08, max_new_tokens=1. Checkpoint не записывался.
+
+| Метрика | Результат |
+|---|---:|
+| Training loss, epoch 1 → 20 | 5.51161 → 3.22841 |
+| Held-out validation loss | 5.51268 → 5.08658 (улучшение 7.73%) |
+| Training exact match | 0/8 (0%) |
+| Exam exact match | 0/8 (0%) |
+| Transfer exact match | 0/6 (0%) |
+| Generalization gap | 0 п.п. (обе оценки нулевые) |
+| Regression baseline / after | 0/4 → 0/4 |
+| Detected regressions | 0 (неинформативно: baseline не имел правильных ответов) |
+
+**Наблюдение:** генератор выдал символ замены Unicode U+FFFD на всех 8 training, 8 exam и 6 transfer заданиях. При лимите одного байта ядро выбирает некорректный одиночный UTF-8 байт вместо ожидаемой ASCII-цифры. Учебный цикл прошёл held-out loss gate, но практическая генерация не стала правильной. Это важное отрицательное наблюдение: снижение teacher-forced loss не означает успешную генерацию.
+
+Все параметры после завершения runner утрачены; checkpoint не создан. Полный отчёт с predictions, SHA-256 корпусов и метриками сохранён в `Experiments/Registry/EXP-017-001.json`.
+
+### Вывод и следующий исследовательский шаг
+Не увеличивать число эпох вслепую. Сначала проверить сырые ID/hex генерируемых байтов и целевой next-byte accuracy отдельно от декодирования; затем проверить, способен ли текущий recurrent core выучить один ASCII-символ на простом минимальном контролируемом наборе. Не менять архитектуру, пока не локализована причина расхождения между снижением loss и генерацией.
