@@ -65,4 +65,4 @@
 
 | 0.14.0 | 2026-12-31 | 36e5fd9a774268ae3d5384e70e283c195b223f48 | Core/ozo_adaptive_lesson.py: адаптация fast_bias только по подтверждённому уроку, обязательный полный regression-probe, откат fast_bias/state при регрессии или ошибке probe; 8 новых unit-тестов; CI run 53028201425: 77/77 тестов и проверка шаблона успешны; базовые веса и формат checkpoint неизменны | Экспериментальный адаптивный контур, не релиз модели |
 
-| 0.15.0 | 2026-12-31 | PENDING_CI | Core/ozo_generation.py: greedy autoregressive UTF-8 byte generation, OzoGenerationProbe без доступа к ключам; адаптация запрещена при нулевом baseline; 8 тестов генерации и 1 тест baseline gate; CI ожидается | Экспериментальный декодер, не релиз модели |
+| 0.15.0 | 2026-12-31 | 4a4a42703f02583e270e0621571d586f0c5393fc | Core/ozo_generation.py: greedy autoregressive UTF-8 byte generation, OzoGenerationProbe без доступа к ключам; адаптация запрещена при нулевом baseline; 9 новых тестов генерации/probe и 1 тест baseline gate; CI run 53029046971: 87/87 тестов и проверка шаблона успешны | Экспериментальный декодер, не релиз модели |
