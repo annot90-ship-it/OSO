@@ -258,3 +258,5 @@ CI run `53047464945`: success; fine-grained runner завершился успе
 - [ ] Не вводить защитный механизм до анализа точного момента потери.
 
 Гипотеза: большая часть наблюдавшихся потерь возникает в самом начале обучения; контрольные точки через 5 updates пока скрывают точный момент. EXP-027-001 использует 10 main updates и checkpoint interval 1. Это диагностический эксперимент, а не попытка улучшить обучение. Opt-in marker: `[run-ozo-forgetting-first-updates]`. Baseline/rollback: `bb55238c17a8d79d0227f856dbf5e8442741dbe9`.
+
+<!-- EXP-027-001 opt-in execution trigger [run-ozo-forgetting-first-updates] -->
