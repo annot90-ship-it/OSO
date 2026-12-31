@@ -6,8 +6,8 @@
 ## Текущее состояние
 | Поле | Значение |
 |---|---|
-| Версия проекта | 0.22.0 |
-| Статус | EXP-022-001: CI success, 116/116 тестов; replay сохранил в среднем 2/4 baseline mappings против 0/4 без replay; exam снизился 16,67%→11,11%; production objective не менялся |
+| Версия проекта | 0.23.0 |
+| Статус | EXP-023-001: CI success, 116/116 тестов; replay 12,5% сохранил в среднем 0,67/4 baseline mappings; exam 19,44%; production objective не менялся |
 | Версия модели | Нет |
 | Базовые веса | Не выбраны |
 | Адаптеры | Нет |
@@ -85,3 +85,8 @@
 | 0.22.0 | 2026-12-31 | b3ed15e65d18e0d34200a58b519c1b8cdeb4d020 | EXP-022-001: equal-budget replay 25%, три seed; retention 2/4 в среднем против 0/4 без replay; training/exam exact-match ниже; replay не принят в production | Исследовательская версия, частичный положительный retention с компромиссом |
 
 **Точка возврата до 0.22.0:** `5ae5a2aa4c47b92caf93e7b6a238e875638f5b55`. **Экспериментальный CI:** `53038743382` (success). **Registry commit:** `b3ed15e65d18e0d34200a58b519c1b8cdeb4d020`.
+
+
+| 0.23.0 | 2026-12-31 | fc10ce829a57e8343956d40202c24b25467acbe3 | EXP-023-001: equal-budget replay 12,5%, три seed; retention 0,67/4 в среднем против 0/4 без replay; exam 19,44% против 16,67% без replay; production objective не менялся | Исследовательская версия, retention недостаточен |
+
+**Точка возврата до 0.23.0:** `f8a70c139f7c3b8947b6378ac1177882a7b683d9`. **Экспериментальный CI:** `53040907839` (success, 116/116 тестов). **Registry commit:** `8f8918946e3af7d99a1635d4f8e18ed608d8d17f`.
