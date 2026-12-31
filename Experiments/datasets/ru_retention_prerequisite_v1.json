@@ -1,0 +1,36 @@
+{
+  "format_version": 1,
+  "dataset_id": "oso-ru-retention-prerequisite-v1",
+  "language": "ru",
+  "provenance": "Авторский синтетический warm-up корпус. Совпадает с отдельными regression prompts намеренно: сначала формируется измеримый non-zero baseline, затем проверяется забывание после обучения на другом curriculum.",
+  "training": [
+    {
+      "id": "warm-reg3-add-001",
+      "skill": "arithmetic_addition",
+      "prompt": "Сложи 2 и 2.",
+      "target": "4",
+      "source": "synthetic-retention-warmup"
+    },
+    {
+      "id": "warm-reg3-add-002",
+      "skill": "arithmetic_addition",
+      "prompt": "Сколько будет три плюс три?",
+      "target": "6",
+      "source": "synthetic-retention-warmup"
+    },
+    {
+      "id": "warm-reg3-sub-001",
+      "skill": "arithmetic_subtraction",
+      "prompt": "Из восьми вычти два.",
+      "target": "6",
+      "source": "synthetic-retention-warmup"
+    },
+    {
+      "id": "warm-reg3-sub-002",
+      "skill": "arithmetic_subtraction",
+      "prompt": "Вычти четыре из девяти.",
+      "target": "5",
+      "source": "synthetic-retention-warmup"
+    }
+  ]
+}
