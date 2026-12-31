@@ -126,3 +126,12 @@ EXP-021-001: target-only mask дал 29,17% training, 16,67% exam и 4,17% trans
 - Не менять `Core/ozo_core.py`, `Core/ozo_training.py`, production objective или checkpoint format. Параметры не сохранялись.
 - Следующий этап должен разбирать компромисс retention/generalization: проверить меньший replay ratio или иной способ балансировки только в отдельном opt-in эксперименте, при равном бюджете updates, тех же контрольных наборах и нескольких seed. Не переходить к сохранению параметров или внешним весам.
 - Полный отчёт: `Experiments/Registry/EXP-022-001.json`. Rollback: `5ae5a2aa4c47b92caf93e7b6a238e875638f5b55`.
+
+
+## Этап 0.23.0 — обязательный вывод для будущей работы
+- EXP-023-001 завершён: CI run `53040907839`, 116/116 тестов.
+- При 320 main updates replay 12,5% = 280 curriculum + 40 replay. Baseline 4/4 на каждом seed; после replay: seed 3 — 1/4, seed 7 — 0/4, seed 19 — 1/4 (среднее 0,67/4); no-replay — 0/4 на каждом seed.
+- Training exact: 16,67% с replay против 29,17% без replay; exam 19,44% против 16,67%; transfer 4,17% в обоих вариантах. Replay 12,5% улучшает exam относительно no-replay, но retention слишком слабый. Против replay 25% retention упал с 2/4 до 0,67/4, exam вырос с 11,11% до 19,44%.
+- Не выбирать 12,5% или 25% для production. Не менять `Core/ozo_core.py`, `Core/ozo_training.py`, production objective или checkpoint format. Параметры/checkpoint не сохранялись.
+- Следующий эксперимент должен проверять не просто долю replay, а способ его распределения/выборки: сравнить равномерно перемешанный replay с replay, распределённым равномерно по всей последовательности updates, сохраняя одинаковые 320 updates, seed и наборы. Не менять архитектуру и не сохранять параметры.
+- Полный отчёт: `Experiments/Registry/EXP-023-001.json`. Rollback: `f8a70c139f7c3b8947b6378ac1177882a7b683d9`.
