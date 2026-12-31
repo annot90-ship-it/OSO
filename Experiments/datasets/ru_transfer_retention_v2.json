@@ -1,0 +1,110 @@
+{
+  "format_version": 1,
+  "dataset_id": "oso-ru-transfer-retention-v2",
+  "language": "ru",
+  "provenance": "Авторские синтетические задания OSO. Значения и формулировки transfer не повторяют учебные пары. Regression фиксирует навыки для сравнения до и после обучения. Не является независимым человеческим семантическим эталоном.",
+  "transfer": [
+    {
+      "id": "trf2-add-001",
+      "skill": "arithmetic_addition",
+      "prompt": "Прибавь три к шести.",
+      "evaluation_mode": "exact_match",
+      "accepted_answers": [
+        "9"
+      ],
+      "source": "synthetic-heldout-transfer"
+    },
+    {
+      "id": "trf2-sub-001",
+      "skill": "arithmetic_subtraction",
+      "prompt": "Отними два от восьми.",
+      "evaluation_mode": "exact_match",
+      "accepted_answers": [
+        "6"
+      ],
+      "source": "synthetic-heldout-transfer"
+    },
+    {
+      "id": "trf2-mul-001",
+      "skill": "arithmetic_multiplication",
+      "prompt": "Дважды возьми по два. Сколько всего?",
+      "evaluation_mode": "exact_match",
+      "accepted_answers": [
+        "4"
+      ],
+      "source": "synthetic-heldout-transfer"
+    },
+    {
+      "id": "trf2-mul-002",
+      "skill": "arithmetic_multiplication",
+      "prompt": "Найди результат умножения трёх на два.",
+      "evaluation_mode": "exact_match",
+      "accepted_answers": [
+        "6"
+      ],
+      "source": "synthetic-heldout-transfer"
+    },
+    {
+      "id": "trf2-seq-001",
+      "skill": "sequence_reasoning",
+      "prompt": "Продолжи чётный ряд: 0, 2, 4, 6.",
+      "evaluation_mode": "exact_match",
+      "accepted_answers": [
+        "8"
+      ],
+      "source": "synthetic-heldout-transfer"
+    },
+    {
+      "id": "trf2-seq-002",
+      "skill": "sequence_reasoning",
+      "prompt": "Какое число будет следующим: 3, 4, 5?",
+      "evaluation_mode": "exact_match",
+      "accepted_answers": [
+        "6"
+      ],
+      "source": "synthetic-heldout-transfer"
+    }
+  ],
+  "regression": [
+    {
+      "id": "reg2-add-001",
+      "skill": "arithmetic_addition",
+      "prompt": "Сложи 2 и 5.",
+      "evaluation_mode": "exact_match",
+      "accepted_answers": [
+        "7"
+      ],
+      "source": "synthetic-heldout-regression"
+    },
+    {
+      "id": "reg2-sub-001",
+      "skill": "arithmetic_subtraction",
+      "prompt": "Вычти 1 из 8.",
+      "evaluation_mode": "exact_match",
+      "accepted_answers": [
+        "7"
+      ],
+      "source": "synthetic-heldout-regression"
+    },
+    {
+      "id": "reg2-mul-001",
+      "skill": "arithmetic_multiplication",
+      "prompt": "Вычисли: три умножить на три.",
+      "evaluation_mode": "exact_match",
+      "accepted_answers": [
+        "9"
+      ],
+      "source": "synthetic-heldout-regression"
+    },
+    {
+      "id": "reg2-seq-001",
+      "skill": "sequence_reasoning",
+      "prompt": "Продолжи ряд: 2, 3, 4, 5.",
+      "evaluation_mode": "exact_match",
+      "accepted_answers": [
+        "6"
+      ],
+      "source": "synthetic-heldout-regression"
+    }
+  ]
+}
