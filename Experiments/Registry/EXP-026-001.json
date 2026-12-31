@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "EXP-026-001",
+  "project_version": "0.26.0",
+  "status": "passed",
+  "purpose": "Локализовать раннее забывание четырёх исходных prompt-answer mappings с шагом 5 updates: no-replay против seeded random replay 12,5%.",
+  "created_utc": "2026-12-31T22:23:25Z",
+  "git_commit": "bb55238c17a8d79d0227f856dbf5e8442741dbe9",
+  "baseline": {
+    "description": "Одинаковые seed initialization, warm-up 300 epochs, архитектура, hidden size 16, learning rate 0.08 и 80 main updates на arm. Baseline regression 4/4 на каждом seed.",
+    "baseline_commit": "3689549b57e3fd224aa14507cfcb611ebd883efb",
+    "seeds": [
+      3,
+      7,
+      19
+    ],
+    "learning_file_sha256": "052bc3299c0bffa53f5cd78d85a54ff17b34570cd33097b60d97c6862a4e6224",
+    "evaluation_file_sha256": "4359a098aa021db367ac9c2da81587455404c65659849a064efe15ea3533d982",
+    "warmup_file_sha256": "7dca7ef262ee32b740e31ad78da012394e2aa09cf9bd2e2e3f2f3aeeba52a91a"
+  },
+  "configuration": {
+    "seeds": [
+      3,
+      7,
+      19
+    ],
+    "warmup_epochs": 300,
+    "warmup_updates": 1200,
+    "total_main_updates_per_arm": 80,
+    "checkpoint_interval": 5,
+    "checkpoint_positions": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80
+    ],
+    "replay_ratio": 0.125,
+    "replay_updates": 10,
+    "hidden_size": 16,
+    "learning_rate": 0.08,
+    "same_seed_initialization": true,
+    "same_warmup": true,
+    "same_total_main_updates": true,
+    "same_architecture": true,
+    "production_objective_changed": false,
+    "checkpoint_saved": false,
+    "trained_parameters_persisted": false
+  },
+  "metrics": {
+    "first_forgetting_checkpoint": {
+      "no_replay": {
+        "seed_3": {
+          "reg3-add-001": 5,
+          "reg3-add-002": 5,
+          "reg3-sub-001": 5,
+          "reg3-sub-002": 5
+        },
+        "seed_7": {
+          "reg3-add-001": 15,
+          "reg3-add-002": 5,
+          "reg3-sub-001": 5,
+          "reg3-sub-002": 5
+        },
+        "seed_19": {
+          "reg3-add-001": 5,
+          "reg3-add-002": 5,
+          "reg3-sub-001": 5,
+          "reg3-sub-002": 20
+        }
+      },
+      "replay_random": {
+        "seed_3": {
+          "reg3-add-001": 5,
+          "reg3-add-002": 10,
+          "reg3-sub-001": 65,
+          "reg3-sub-002": 5
+        },
+        "seed_7": {
+          "reg3-add-001": 15,
+          "reg3-add-002": 5,
+          "reg3-sub-001": 30,
+          "reg3-sub-002": 5
+        },
+        "seed_19": {
+          "reg3-add-001": 5,
+          "reg3-add-002": 15,
+          "reg3-sub-001": 5,
+          "reg3-sub-002": 5
+        }
+      }
+    },
+    "note": "Контрольная точка показывает интервал первой потери, а не точный update внутри интервала. Recovery checkpoints recorded in CI output; траектории немонотонны."
+  },
+  "artifacts": [],
+  "result": {
+    "decision": "not_promoted",
+    "summary": "В большинстве запусков первые потери видны уже на checkpoint 5. No-replay: 10 из 12 mappings впервые потеряны на checkpoint 5, остальные на 15 и 20. Replay 12,5%: 7 из 12 на checkpoint 5; остальные на 10, 15 (два), 30 и 65. Временные восстановления наблюдались. Replay не предотвращает раннее забывание; защитный механизм не выбран.",
+    "semantic_understanding": "not_evaluated",
+    "limitations": [
+      "только четыре синтетических one-byte ASCII mappings",
+      "checkpoint interval 5 не определяет точный update внутри интервала",
+      "три фиксированных seed не доказывают широкую статистическую обобщаемость",
+      "GitHub runner не является целевым Android устройством",
+      "checkpoint и обученные параметры не сохранялись"
+    ]
+  },
+  "rollback": {
+    "baseline_commit": "3689549b57e3fd224aa14507cfcb611ebd883efb",
+    "production_objective_changed": false,
+    "checkpoint_saved": false,
+    "trained_parameters_persisted": false,
+    "ci_run": 53047464945
+  }
+}
