@@ -233,3 +233,15 @@ CI run `53044660431`: success. Replay 12,5% — все четыре mappings в�
 
 ## Следующий диагностический этап
 Уточнить точку первого забывания с контрольными точками каждые 5 updates на интервале 0–80. Сохранить те же данные, seed, инициализацию, warm-up, architecture и objective. Не вносить защитный механизм до локализации момента и устойчивости потери.
+
+<!-- EXP-026-001 opt-in execution trigger [run-ozo-forgetting-fine-profile] -->
+
+## Этап 5E — точная локализация раннего забывания (0.26.0)
+- [ ] Повторить сравнение no-replay и seeded random replay 12,5% на seed 3/7/19.
+- [ ] Использовать те же три датасета, 300 warm-up epochs, hidden size 16 и learning rate 0.08.
+- [ ] Ограничить основной участок первыми 80 updates; снимать контрольные точки каждые 5 updates (0, 5, ..., 80).
+- [ ] Сравнить первый шаг потери каждого из четырёх старых mappings между arm и seed; отдельно отметить временные восстановления.
+- [ ] Не менять Core, архитектуру, objective, данные и production настройки; не сохранять checkpoint или параметры.
+- [ ] Не выбирать способ защиты от забывания до анализа результатов.
+
+Экспериментальный CI запускается commit message marker `[run-ozo-forgetting-fine-profile]`. Runner: `Tools/run_ozo_forgetting_profile.py`; Registry будет добавлен после завершения запуска. Baseline/rollback: `3689549b57e3fd224aa14507cfcb611ebd883efb`.
