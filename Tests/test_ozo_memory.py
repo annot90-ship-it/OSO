@@ -58,6 +58,17 @@ class OzoMemoryTests(unittest.TestCase):
         self.assertNotIn(first, memory.records)
         self.assertEqual(len(memory.working_ids), 2)
 
+    def test_confirmed_pending_record_survives_working_queue_eviction(self):
+        memory = OzoMemory(working_limit=1)
+        record_id = memory.observe("Keep this confirmed fact", "fact", "test",
+                                   key="durable", confirmed=True)
+        memory.observe("temporary one", "episode", "test")
+        memory.observe("temporary two", "episode", "test")
+        self.assertIn(record_id, memory.pending_ids)
+        result = memory.consolidate()
+        self.assertEqual(result["promoted"], [record_id])
+        self.assertEqual(memory.recall(key="durable")[0]["id"], record_id)
+
     def test_save_load_round_trip(self):
         memory = OzoMemory()
         record_id = memory.observe("Сохранённое знание", "fact", "test",
