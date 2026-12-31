@@ -145,3 +145,12 @@ EXP-021-001: target-only mask дал 29,17% training, 16,67% exam и 4,17% trans
 - Вывод: равномерное расписание слегка улучшает retention, но заметно ухудшает exam и обнуляет transfer. Не принимать spread replay в production; не менять `Core/ozo_core.py`, production objective или checkpoint format.
 - Параметры и checkpoint не сохранялись. Семантическое понимание не оценивалось. Ограничения синтетического one-byte корпуса остаются.
 - Полный отчёт: `Experiments/Registry/EXP-024-001.json`. Rollback: `4d08f0e3c2028369578e0eef1221eb3239955d80`.
+
+## Этап 0.25.0 — обязательный вывод EXP-025-001
+- CI run `53044660431`: success; 120/120 unit-тестов; экспериментальный runner завершился успешно.
+- Не упрощать вывод: replay 12,5% не сохранил mappings на всех seed и не предотвратил первоначальную потерю. В replay-arm все четыре mappings впервые потеряны к 40 updates на каждом seed. В no-replay на seed 3 и 19 — к 40, на seed 7 — три к 40 и последнее к 80.
+- Траектория не монотонна: отдельные mappings временно восстанавливались. На шаге 320 no-replay retention 0/4 на всех seed; replay retention 1/4, 0/4, 1/4 (среднее 0,67/4).
+- Финальные training/exam/transfer exact-match: no-replay 29,17% / 16,67% / 4,17%; replay 16,67% / 19,44% / 4,17%.
+- Не принимать replay в production. Не менять OzoCore, production objective, архитектуру или checkpoint format; параметры/checkpoint не сохранялись.
+- Следующий шаг исследования: уточнить момент первой потери с более частыми контрольными точками (например, каждые 5 updates в диапазоне 0–80), не меняя данные, архитектуру, objective и общий бюджет. Сначала измерить, не пытаться сразу исправлять.
+- Полный отчёт: `Experiments/Registry/EXP-025-001.json`. Rollback: `eb78452721ef88f6cb1a2424946a5b241f7ac889`.
