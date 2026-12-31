@@ -36,6 +36,7 @@ jobs:
           python Tools/oso_lab.py validate-experiment Experiments/Registry/EXP-023-001.json
           python Tools/oso_lab.py validate-experiment Experiments/Registry/EXP-024-001.json
           python Tools/oso_lab.py validate-experiment Experiments/Registry/EXP-025-001.json
+          python Tools/oso_lab.py validate-experiment Experiments/Registry/EXP-026-001.json
 
       - name: Run bounded synthetic training experiment
         if: github.event_name == 'push' && contains(github.event.head_commit.message, '[run-ozo-experiment]')
@@ -95,3 +96,9 @@ jobs:
         run: |
           python Tools/run_ozo_forgetting_profile.py --experiment-id EXP-026-001 --project-version 0.26.0 --baseline-commit 3689549b57e3fd224aa14507cfcb611ebd883efb --warmup-epochs 300 --total-updates 80 --replay-ratio 0.125 --checkpoint-interval 5 --seeds 3 7 19 --hidden-size 16 --learning-rate 0.08 --output /tmp/ozo-0.26.0-forgetting-fine-profile.json
           cat /tmp/ozo-0.26.0-forgetting-fine-profile.json
+
+      - name: Run first-update forgetting diagnostic
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[run-ozo-forgetting-first-updates]')
+        run: |
+          python Tools/run_ozo_forgetting_profile.py --experiment-id EXP-027-001 --project-version 0.27.0 --baseline-commit bb55238c17a8d79d0227f856dbf5e8442741dbe9 --warmup-epochs 300 --total-updates 10 --replay-ratio 0.125 --checkpoint-interval 1 --seeds 3 7 19 --hidden-size 16 --learning-rate 0.08 --output /tmp/ozo-0.27.0-first-updates.json
+          cat /tmp/ozo-0.27.0-first-updates.json
