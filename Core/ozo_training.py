@@ -55,11 +55,10 @@ class OzoTrainingSession:
         try:
             for item in self.learning_set.exams:
                 prompt_ids = self.tokenizer.encode(item["prompt"])
-                probabilities = self.core.forward(prompt_ids, reset=True)[-1]
                 answer_losses = []
                 for answer in item["accepted_answers"]:
+                    current = self.core.forward(prompt_ids, reset=True)[-1]
                     answer_ids = self.tokenizer.encode(answer)
-                    current = probabilities
                     loss = 0.0
                     for index, token_id in enumerate(answer_ids):
                         loss -= math.log(max(current[token_id], 1e-12))
