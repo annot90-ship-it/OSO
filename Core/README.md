@@ -63,7 +63,7 @@ Run: `python -m unittest discover -s Tests -v`.
 ## Autoregressive text generation (0.15.0)
 - `Core/ozo_generation.py` adds greedy autoregressive decoding over the fixed 260-ID UTF-8 byte vocabulary.
 - `OzoTextGenerator` feeds prompt bytes through OzoCore and repeatedly selects the highest-probability next byte token. Output is bounded by `max_new_tokens`; invalid/incomplete UTF-8 is replaced during display decoding.
-- `OzoGenerationProbe` creates a response for every regression prompt using the core itself and does not read accepted-answer keys.
+- `OzoGenerationProbe` creates a response for every regression prompt using the core itself and does not read accepted-answer keys. It restores the recurrent state after each complete probe so evaluation does not leak state into adaptation.
 - The adaptive lesson gate now rejects an experiment when the generated baseline has zero exact-match correct answers. A zero-score baseline cannot demonstrate retention of an already acquired skill.
 - This is a generation mechanism, not evidence of language ability. The current random/untrained weights are not expected to produce meaningful Russian answers. There is no EOS token, semantic decoding, beam search, or learned Russian vocabulary.
 - The generator requires `OzoCore.vocab_size == OzoTokenizer.vocab_size` (260). Base weights, tokenizer IDs, checkpoint format, and model architecture are unchanged.
