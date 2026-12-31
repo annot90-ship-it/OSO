@@ -775,3 +775,25 @@ Qwen3.5-0.8B — первый кандидат для проверки на сл
 
 ### Следующий этап
 EXP-027-001: проверить первые 10 updates с checkpoint interval 1, чтобы точно локализовать первое забывание. Opt-in marker `[run-ozo-forgetting-first-updates]`. Registry: `Experiments/Registry/EXP-026-001.json`.
+
+## 2027-01-01 — версия 0.27.0 — точная локализация первой потери
+
+**Тип:** исследовательский эксперимент; не релиз модели.  
+**Ветка:** docs/project-charter-v0.1.0.  
+**CI run:** 53048486779 — success; job 164264827136.  
+**Baseline / rollback:** `bb55238c17a8d79d0227f856dbf5e8442741dbe9`.
+
+### Что сделано
+- Запущен существующий forgetting-profile runner на 10 updates с checkpoint после каждого update.
+- Добавлен Registry `Experiments/Registry/EXP-027-001.json` с first-loss/recovery по каждому mapping, seed и arm.
+- CI дополнен проверкой Registry и opt-in запуском следующего этапа.
+
+### Результат
+- No-replay: все 12 mapping/seed случаев впервые потеряны к update 3; первые потери на updates 1–3.
+- Replay arm: потеряны 8/12; четыре mappings на seed 3/7 не терялись за 10 updates; на seed 19 потери произошли на updates 3, 3, 5 и 6.
+- В обоих arms были восстановления. На update 10 retention: no-replay 5/12, replay 6/12.
+- Важная методологическая поправка: запрошенные 12,5% на 10 updates округлились runner до одного replay update (10%). Не считать EXP-027 чистой проверкой 12,5%.
+- Ограничения: четыре синтетических one-byte ASCII mappings, три seed; понимание языка не тестировалось. Core/objective не менялись; checkpoint и параметры не сохранялись.
+
+### Следующий этап
+EXP-028-001 использует 16 updates, что даёт ровно 2 replay updates из 16 (12,5%); контрольная точка после каждого update. Marker: `[run-ozo-forgetting-exact-ratio]`.
