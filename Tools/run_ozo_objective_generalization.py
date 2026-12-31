@@ -39,7 +39,7 @@ def run_seed(seed, args, learning, evaluation, warmup, tokenizer):
             seed=seed,
         )
         warmup_losses = train_arm(
-            core, tokenizer, warmup.training, args.warmup_epochs,
+            core, tokenizer, warmup["training"], args.warmup_epochs,
             "target_only_mask",
         )
         baseline = {
@@ -65,7 +65,7 @@ def run_seed(seed, args, learning, evaluation, warmup, tokenizer):
         }
         arms[objective] = {
             "warmup_objective": "target_only_mask",
-            "warmup_updates": args.warmup_epochs * len(warmup.training),
+            "warmup_updates": args.warmup_epochs * len(warmup["training"]),
             "warmup_epoch_loss": warmup_losses,
             "main_objective": objective,
             "main_updates": args.epochs * len(learning.training),
@@ -121,7 +121,7 @@ def main():
     evaluation_path = ROOT / "Experiments/datasets/ru_transfer_retention_v3.json"
     warmup_path = ROOT / "Experiments/datasets/ru_retention_prerequisite_v1.json"
     learning = OzoLearningSet.from_dict(read_json(learning_path))
-    warmup = OzoLearningSet.from_dict(read_json(warmup_path))
+    warmup = read_json(warmup_path)
     evaluation = read_json(evaluation_path)
     tokenizer = OzoTokenizer()
     results = [
