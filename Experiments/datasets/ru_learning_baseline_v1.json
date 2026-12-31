@@ -1,0 +1,66 @@
+{
+  "format_version": 1,
+  "dataset_id": "oso-ru-synthetic-baseline-001",
+  "language": "ru",
+  "provenance": "Авторские синтетические примеры, созданные для unit-тестов OSO; внешние источники не использовались.",
+  "training": [
+    {
+      "id": "tr-math-001",
+      "skill": "arithmetic_multiplication",
+      "prompt": "Сколько будет 7 умножить на 8?",
+      "target": "56",
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "tr-math-002",
+      "skill": "arithmetic_addition",
+      "prompt": "Сложи 19 и 23.",
+      "target": "42",
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "tr-math-003",
+      "skill": "arithmetic_subtraction",
+      "prompt": "Вычти 17 из 50.",
+      "target": "33",
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "tr-logic-001",
+      "skill": "sequence_reasoning",
+      "prompt": "Продолжи последовательность: 2, 4, 6, 8.",
+      "target": "10",
+      "source": "synthetic-authored"
+    }
+  ],
+  "exam": [
+    {
+      "id": "ex-math-001",
+      "skill": "arithmetic_multiplication",
+      "prompt": "Найди произведение восьми и семи.",
+      "accepted_answers": ["56"],
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "ex-math-002",
+      "skill": "arithmetic_addition",
+      "prompt": "Какое число получится, если к 23 прибавить 19?",
+      "accepted_answers": ["42"],
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "ex-math-003",
+      "skill": "arithmetic_subtraction",
+      "prompt": "Сколько останется от пятидесяти после вычитания семнадцати?",
+      "accepted_answers": ["33"],
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "ex-logic-001",
+      "skill": "sequence_reasoning",
+      "prompt": "Какое число следует за 8 в ряду чётных чисел, начинающемся с 2?",
+      "accepted_answers": ["10"],
+      "source": "synthetic-authored"
+    }
+  ]
+}
