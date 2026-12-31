@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "EXP-REPLACE-ME",
+  "project_version": "0.6.0",
+  "status": "planned",
+  "purpose": "Describe one measurable hypothesis.",
+  "created_utc": "REPLACE-WITH-UTC-TIMESTAMP",
+  "git_commit": null,
+  "baseline": {},
+  "configuration": {},
+  "metrics": {},
+  "artifacts": [],
+  "result": {},
+  "rollback": {}
+}
