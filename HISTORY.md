@@ -600,3 +600,14 @@ Qwen3.5-0.8B — первый кандидат для проверки на сл
 - Точка возврата до этапа: `e91ffdfcd8a64880194eba6aa87cf85e4ee47abc`; ветка `docs/project-charter-v0.1.0`; `main` не изменялась.
 
 - Инициирован opt-in запуск EXP-019-001 commit-маркером `[run-ozo-objective-ab]`; численные результаты будут добавлены после получения логов.
+
+
+### Фактический результат EXP-019-001
+- GitHub Actions run [53032971258](https://github.com/annot90-ship-it/OSO/actions/runs/53032971258) — success; 107/107 unit-тестов; runner завершился за 12.951 s на ubuntu-latest / Python 3.11.
+- Обе ветви имели одинаковые начальные параметры (seed 7), 16 hidden units, lr 0.08, одинаковый порядок 8 учебных примеров и 160 updates на каждую ветвь.
+- Arm A `full_sequence_mean`: training loss 5.51161→3.22841; mean target NLL training 5.30252, exam 5.08658, transfer 5.22658; byte exact-match training 0/8, exam 0/8, transfer 0/6, regression 0/4.
+- Arm B `target_only_mask`: objective loss 5.46868→1.19110; mean target NLL training 0.91740, exam 4.42669, transfer 2.22575; byte exact-match training 5/8, exam 0/8, transfer 1/6, regression 1/4.
+- Baseline mean target NLL до обучения был одинаков для обеих ветвей: training 5.52150, exam 5.51268, transfer 5.60334.
+- Вывод: исключение prompt positions из loss существенно усилило обучение целевым байтам и улучшило transfer NLL, однако экзамен exact-match остался 0/8. На учебных данных есть выраженная подгонка; target-only objective нельзя без дополнительных проверок переносить в основной `OzoTrainingSession`.
+- Полный отчёт с предсказаниями, target ranks/probabilities/top-5, параметрами и ограничениями: `Experiments/Registry/EXP-019-001.json`.
+- После записи Registry workflow дополнен обязательной проверкой этого отчёта в обычном CI. Кодовый запуск: `17ba059524861b59cee7599b4ee14e40036e6e0a`; `main` не менялась; checkpoint не сохранялся.
