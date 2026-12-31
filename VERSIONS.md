@@ -6,8 +6,8 @@
 ## Текущее состояние
 | Поле | Значение |
 |---|---|
-| Версия проекта | 0.16.0 |
-| Статус | Добавлен контролируемый in-memory supervised next-byte цикл с held-out loss gate и rollback; сохранённые обученные веса отсутствуют |
+| Версия проекта | 0.17.0 |
+| Статус | Добавлены учебный корпус v2 и отчёт генерации training/exam/transfer/regression; CI ожидает проверки; сохранённые обученные веса отсутствуют |
 | Версия модели | Нет |
 | Базовые веса | Не выбраны |
 | Адаптеры | Нет |
@@ -68,3 +68,5 @@
 | 0.15.0 | 2026-12-31 | 347cf24d294c8abd25454f12ad272cb366e4cdee | Core/ozo_generation.py: greedy autoregressive UTF-8 byte generation, OzoGenerationProbe без доступа к ключам и с восстановлением recurrent state; адаптация запрещена при нулевом baseline; 10 новых тестов генерации/probe и baseline gate; CI run 53029187420: 88/88 тестов и проверка шаблона успешны | Экспериментальный декодер, не релиз модели |
 
 | 0.16.0 | 2026-12-31 | bebaa28f2ac304adfb52e5cf8880dcdc95d01392 | Core/ozo_training.py: supervised next-byte BPTT по training split, held-out exam loss до/после, независимый reset prompt для каждого answer variant, rollback базовых параметров при ухудшении; fast_bias/state восстановлены; 6 новых unit-тестов; checkpoint не сохранялся; CI run 53029819022: 94/94 теста и проверка шаблона успешны | Экспериментальный учебный цикл, не релиз модели |
+
+| 0.17.0 | 2026-12-31 | Ожидает итогового commit | `Core/ozo_experiment.py`, 8 train/8 exam, 6 transfer/4 regression; 4 новых unit-теста; checkpoint не сохранялся; CI ожидает запуска | Экспериментальная оценка переноса, не релиз модели |
