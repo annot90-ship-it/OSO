@@ -27,6 +27,7 @@ class OzoMemory:
         self.records: dict[str, dict[str, Any]] = {}
         self.working_ids: deque[str] = deque()
         self.long_term_ids: list[str] = []
+        self.pending_ids: list[str] = []
 
     @staticmethod
     def _timestamp() -> str:
@@ -36,7 +37,10 @@ class OzoMemory:
         while len(self.working_ids) > self.working_limit:
             oldest = self.working_ids.popleft()
             record = self.records.get(oldest)
-            if record and record["status"] == "working":
+            if record and record["status"] in {"confirmed", "conflict"}:
+                if oldest not in self.pending_ids:
+                    self.pending_ids.append(oldest)
+            elif record and record["status"] == "working":
                 del self.records[oldest]
 
     def observe(self, content: str, kind: str, source: str,
@@ -82,7 +86,8 @@ class OzoMemory:
     def consolidate(self) -> dict[str, list[str]]:
         promoted: list[str] = []
         conflicts: list[str] = []
-        for record_id in list(self.working_ids):
+        candidate_ids = list(dict.fromkeys(list(self.working_ids) + self.pending_ids))
+        for record_id in candidate_ids:
             record = self.records.get(record_id)
             if record is None:
                 continue
@@ -106,8 +111,12 @@ class OzoMemory:
                 promoted.append(record_id)
         self.working_ids = deque(
             record_id for record_id in self.working_ids
-            if self.records.get(record_id, {}).get("status") in {"working", "conflict"}
+            if self.records.get(record_id, {}).get("status") == "working"
         )
+        self.pending_ids = [
+            record_id for record_id in candidate_ids
+            if self.records.get(record_id, {}).get("status") == "conflict"
+        ]
         self._trim_working()
         return {"promoted": promoted, "conflicts": conflicts}
 
@@ -117,7 +126,9 @@ class OzoMemory:
             raise ValueError("query must be a string or null")
         if key is not None and not isinstance(key, str):
             raise ValueError("key must be a string or null")
-        selected_ids = list(dict.fromkeys(self.long_term_ids + list(self.working_ids)))
+        selected_ids = list(dict.fromkeys(
+            self.long_term_ids + list(self.working_ids) + self.pending_ids
+        ))
         matches = []
         needle = query.casefold().strip() if query else None
         for record_id in selected_ids:
@@ -153,6 +164,10 @@ class OzoMemory:
         if record["status"] == "working" and record_id not in self.working_ids:
             self.working_ids.append(record_id)
             self._trim_working()
+        elif (record["status"] in {"confirmed", "conflict"}
+              and record_id not in self.long_term_ids
+              and record_id not in self.pending_ids):
+            self.pending_ids.append(record_id)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -161,6 +176,7 @@ class OzoMemory:
             "records": self.records,
             "working_ids": list(self.working_ids),
             "long_term_ids": self.long_term_ids,
+            "pending_ids": self.pending_ids,
         }
 
     @classmethod
@@ -173,9 +189,11 @@ class OzoMemory:
             raise ValueError("memory records must be an object")
         working_ids = payload.get("working_ids")
         long_term_ids = payload.get("long_term_ids")
-        if not isinstance(working_ids, list) or not isinstance(long_term_ids, list):
+        pending_ids = payload.get("pending_ids", [])
+        if (not isinstance(working_ids, list) or not isinstance(long_term_ids, list)
+                or not isinstance(pending_ids, list)):
             raise ValueError("memory indexes must be arrays")
-        if any(record_id not in records for record_id in working_ids + long_term_ids):
+        if any(record_id not in records for record_id in working_ids + long_term_ids + pending_ids):
             raise ValueError("memory index references a missing record")
         for record_id, record in records.items():
             if not isinstance(record, dict) or record.get("id") != record_id:
@@ -185,6 +203,7 @@ class OzoMemory:
         memory.records = records
         memory.working_ids = deque(working_ids)
         memory.long_term_ids = list(long_term_ids)
+        memory.pending_ids = list(pending_ids)
         memory._trim_working()
         return memory
 
