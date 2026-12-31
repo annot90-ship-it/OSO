@@ -25,6 +25,8 @@ jobs:
         run: python -m unittest discover -s Tests -v
       - name: Validate experiment template
         run: python Tools/oso_lab.py validate-experiment Experiments/templates/experiment.template.json
+      - name: Validate recorded experiment
+        run: python Tools/oso_lab.py validate-experiment Experiments/Registry/EXP-017-001.json
 
       - name: Run bounded synthetic training experiment
         if: github.event_name == 'push' && contains(github.event.head_commit.message, '[run-ozo-experiment]')
