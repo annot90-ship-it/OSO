@@ -73,5 +73,5 @@ jobs:
       - name: Run lower replay ratio retention experiment
         if: github.event_name == 'push' && contains(github.event.head_commit.message, '[run-ozo-replay-retention-low-ratio]')
         run: |
-          python Tools/run_ozo_replay_retention.py --experiment-id EXP-023-001 --project-version 0.23.0 --baseline-commit ${GITHUB_SHA} --warmup-epochs 300 --total-updates 320 --replay-ratio 0.125 --seeds 3 7 19 --hidden-size 16 --learning-rate 0.08 --output /tmp/ozo-0.23.0-replay-retention-low-ratio.json
+          python Tools/run_ozo_replay_retention.py --experiment-id EXP-023-001 --project-version 0.23.0 --baseline-commit f8a70c139f7c3b8947b6378ac1177882a7b683d9 --warmup-epochs 300 --total-updates 320 --replay-ratio 0.125 --seeds 3 7 19 --hidden-size 16 --learning-rate 0.08 --output /tmp/ozo-0.23.0-replay-retention-low-ratio.json
           cat /tmp/ozo-0.23.0-replay-retention-low-ratio.json
