@@ -274,3 +274,5 @@ CI run `53048486779`: success; 11 checkpoints (0–10), шаг 1; 6 paired runs 
 - [ ] Не менять Core, архитектуру, objective, datasets или production settings; не сохранять checkpoint/параметры.
 
 Цель EXP-028-001 — устранить методологическое несоответствие EXP-027 (10% фактически против 12,5% заявленных) и проверить, сохраняется ли наблюдение о раннем забывании при точной доле replay. Opt-in marker: `[run-ozo-forgetting-exact-ratio]`. Baseline/rollback: `dc0c44d83ab57c927fe02508c2b57f23f9c66d16`.
+
+<!-- EXP-028-001 opt-in execution trigger [run-ozo-forgetting-exact-ratio] -->
