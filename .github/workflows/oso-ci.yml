@@ -41,3 +41,9 @@ jobs:
         run: |
           python Tools/run_ozo_byte_diagnostic.py --epochs 20 --toy-updates 300 --seed 7 --output /tmp/ozo-0.18.0-byte-diagnostic.json
           cat /tmp/ozo-0.18.0-byte-diagnostic.json
+
+      - name: Run paired objective A/B experiment
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[run-ozo-objective-ab]')
+        run: |
+          python Tools/run_ozo_objective_ab.py --epochs 20 --seed 7 --hidden-size 16 --learning-rate 0.08 --output /tmp/ozo-0.19.0-objective-ab.json
+          cat /tmp/ozo-0.19.0-objective-ab.json
