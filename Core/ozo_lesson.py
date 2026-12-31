@@ -23,7 +23,7 @@ class OzoLessonSession:
     def _validate_lesson(cls, lesson: dict[str, Any]) -> dict[str, Any]:
         if not isinstance(lesson, dict):
             raise ValueError("lesson must be an object")
-        required = ("skill", "explanation", "source", "examples", "practice")
+        required = ("skill", "explanation", "source")
         if any(not isinstance(lesson.get(key), str) or not lesson[key].strip()
                for key in required):
             raise ValueError("lesson is missing required text fields")
