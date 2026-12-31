@@ -253,7 +253,7 @@ def main():
                 "synthetic arithmetic and sequence tasks only",
                 "one-byte ASCII targets only; no free-form language understanding tested",
                 "retention is measured on four exact prompt-answer mappings",
-                "checkpoint resolution is 40 updates, so the exact forgetting update is not identified",
+                f"checkpoint resolution is {args.checkpoint_interval} updates, so the exact forgetting update within that interval is not identified",
                 "three fixed seeds do not establish broad statistical generalization",
                 "GitHub-hosted runner is not the target Android device",
                 "no checkpoint or trained parameters persisted",
