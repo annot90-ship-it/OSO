@@ -477,6 +477,6 @@ Qwen3.5-0.8B — первый кандидат для проверки на сл
 - Redmi Note 8T не тестировался; производительность и RAM не измерялись.
 
 ### Проверки
-- GitHub Actions run `53029046971`, code/test commit `4a4a42703f02583e270e0621571d586f0c5393fc`: success.
-- Пройдено 87 unit-тестов, включая 9 новых тестов генератора/probe и 1 новый тест запрета адаптации при нулевом baseline; проверка шаблона эксперимента успешна.
+- GitHub Actions run `53029187420`, code/test commit `347cf24d294c8abd25454f12ad272cb366e4cdee`: success.
+- Пройдено 88 unit-тестов, включая 10 новых тестов генератора/probe и baseline gate; проверка шаблона эксперимента успешна.
 - Среда: GitHub-hosted Ubuntu runner, Python 3.11.18; это не тест Redmi Note 8T.
