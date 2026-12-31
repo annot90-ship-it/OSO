@@ -1,0 +1,90 @@
+{
+  "format_version": 1,
+  "dataset_id": "oso-ru-transfer-retention-v1",
+  "language": "ru",
+  "provenance": "Авторские синтетические задания OSO; внешние данные не использовались. Regression split предназначен для повторного запуска до и после эксперимента и не является доказательством уже освоенного навыка.",
+  "transfer": [
+    {
+      "id": "trf-math-mul-001",
+      "skill": "arithmetic_multiplication",
+      "prompt": "Вычисли произведение девяти и шести.",
+      "evaluation_mode": "exact_match",
+      "accepted_answers": ["54"],
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "trf-math-mul-002",
+      "skill": "arithmetic_multiplication",
+      "prompt": "Сколько получится, если 12 взять семь раз?",
+      "evaluation_mode": "exact_match",
+      "accepted_answers": ["84"],
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "trf-math-add-001",
+      "skill": "arithmetic_addition",
+      "prompt": "К 37 прибавь 28.",
+      "evaluation_mode": "exact_match",
+      "accepted_answers": ["65"],
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "trf-math-sub-001",
+      "skill": "arithmetic_subtraction",
+      "prompt": "Из 91 вычти 46.",
+      "evaluation_mode": "exact_match",
+      "accepted_answers": ["45"],
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "trf-sequence-001",
+      "skill": "sequence_reasoning",
+      "prompt": "Продолжи ряд: 5, 10, 15, 20.",
+      "evaluation_mode": "exact_match",
+      "accepted_answers": ["25"],
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "trf-explain-001",
+      "skill": "arithmetic_explanation",
+      "prompt": "Объясни своими словами, почему умножение 9 на 6 даёт тот же результат, что и сложение шести девять раз.",
+      "evaluation_mode": "manual_review",
+      "rubric": "Проверить, что объяснение связывает умножение с повторным сложением, не противоречит примеру и не ограничивается повторением ответа 54. Автоматическая семантическая оценка отсутствует.",
+      "source": "synthetic-authored"
+    }
+  ],
+  "regression": [
+    {
+      "id": "reg-math-mul-001",
+      "skill": "arithmetic_multiplication",
+      "prompt": "Найди результат: семь умножить на восемь.",
+      "evaluation_mode": "exact_match",
+      "accepted_answers": ["56"],
+      "source": "synthetic-authored-heldout"
+    },
+    {
+      "id": "reg-math-add-001",
+      "skill": "arithmetic_addition",
+      "prompt": "Сложи числа 19 и 23.",
+      "evaluation_mode": "exact_match",
+      "accepted_answers": ["42"],
+      "source": "synthetic-authored-heldout"
+    },
+    {
+      "id": "reg-math-sub-001",
+      "skill": "arithmetic_subtraction",
+      "prompt": "Вычти 17 из пятидесяти.",
+      "evaluation_mode": "exact_match",
+      "accepted_answers": ["33"],
+      "source": "synthetic-authored-heldout"
+    },
+    {
+      "id": "reg-sequence-001",
+      "skill": "sequence_reasoning",
+      "prompt": "Какое число будет следующим: 2, 4, 6, 8?",
+      "evaluation_mode": "exact_match",
+      "accepted_answers": ["10"],
+      "source": "synthetic-authored-heldout"
+    }
+  ]
+}
