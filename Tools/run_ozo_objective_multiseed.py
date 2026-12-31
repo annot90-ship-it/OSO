@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import platform
 import statistics
@@ -19,7 +20,91 @@ if str(ROOT) not in sys.path:
 from Core.ozo_core import OzoCore
 from Core.ozo_learning import OzoLearningSet
 from Core.ozo_tokenizer import OzoTokenizer
-from Tools.run_ozo_objective_ab import evaluate, read_json, sha256, train_arm
+from Tools.run_ozo_objective_ab import read_json, sha256, train_arm
+
+
+def describe_token(token_id: int, tokenizer: OzoTokenizer) -> dict:
+    if token_id < tokenizer.BYTE_OFFSET:
+        names = {
+            tokenizer.PAD_ID: "PAD",
+            tokenizer.BOS_ID: "BOS",
+            tokenizer.EOS_ID: "EOS",
+            tokenizer.UNK_ID: "UNK",
+        }
+        return {
+            "token_id": token_id,
+            "token_type": "special",
+            "token_label": names.get(token_id, "SPECIAL"),
+            "byte_hex": None,
+        }
+    byte_value = token_id - tokenizer.BYTE_OFFSET
+    return {
+        "token_id": token_id,
+        "token_type": "byte",
+        "token_label": None,
+        "byte_hex": f"0x{byte_value:02X}",
+    }
+
+
+def evaluate(core, tokenizer, items):
+    results = []
+    total_nll = 0.0
+    for item in items:
+        target = item.get("target")
+        if target is None:
+            answers = item.get("accepted_answers", [])
+            target = answers[0] if answers else ""
+        target_ids = tokenizer.encode(target)
+        if len(target_ids) != 1:
+            raise ValueError(f"{item['id']}: target must encode to one byte")
+        original_state = core.state[:]
+        try:
+            probabilities = core.forward(
+                tokenizer.encode(item["prompt"]), reset=True
+            )[-1]
+        finally:
+            core.state = original_state
+        ranked_ids = sorted(
+            range(core.vocab_size),
+            key=probabilities.__getitem__,
+            reverse=True,
+        )
+        predicted_id = ranked_ids[0]
+        target_id = target_ids[0]
+        target_nll = -math.log(max(probabilities[target_id], 1e-12))
+        predicted = describe_token(predicted_id, tokenizer)
+        target_info = describe_token(target_id, tokenizer)
+        results.append({
+            "id": item["id"],
+            "prompt": item["prompt"],
+            "target": target,
+            "target_token_id": target_id,
+            "target_byte_hex": target_info["byte_hex"],
+            "target_probability": probabilities[target_id],
+            "target_nll": target_nll,
+            "predicted_token_id": predicted_id,
+            "predicted_byte_hex": predicted["byte_hex"],
+            "predicted_token_type": predicted["token_type"],
+            "predicted_token_label": predicted["token_label"],
+            "byte_exact_match": predicted_id == target_id,
+            "target_rank": ranked_ids.index(target_id) + 1,
+            "top_k": [
+                {
+                    **describe_token(token_id, tokenizer),
+                    "probability": probabilities[token_id],
+                }
+                for token_id in ranked_ids[:5]
+            ],
+        })
+        total_nll += target_nll
+    correct = sum(item["byte_exact_match"] for item in results)
+    return {
+        "items": results,
+        "byte_exact_correct": correct,
+        "total": len(results),
+        "byte_exact_accuracy": correct / len(results) if results else None,
+        "mean_target_nll": total_nll / len(results) if results else None,
+    }
 
 
 def aggregate(values: list[float]) -> dict[str, float | int]:
