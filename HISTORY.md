@@ -588,3 +588,13 @@ Qwen3.5-0.8B — первый кандидат для проверки на сл
 - Интерпретация: tokenizer mapping и raw-byte decode на ASCII-пробе работают; текущий core способен выучить простое next-byte соответствие. Наблюдение согласуется с гипотезой, что усреднение loss по всем prompt+target токенам слишком ослабляет target signal на длинных prompt. Это не доказательство; нужен A/B эксперимент с target-only loss mask. Архитектура и основной training code пока не менялись.
 - Полный отчёт с raw IDs/HEX, target rank/probability, top-5 и конфигурацией записан в `Experiments/Registry/EXP-017-002.json`. Checkpoint не сохранялся.
 - Кодовая точка версии: `ca47f1f7e7888310a1b39f4c35a064f9393699e0`; рабочая ветка `docs/project-charter-v0.1.0`; `main` не менялась.
+
+
+## 2026-12-31 — версия 0.19.0 — подготовка A/B сравнения objective
+- Добавлен отдельный `Core/ozo_objective_probe.py`: target-only masked loss при сохранении recurrent context и полного BPTT через prompt. Существующий `OzoCore.train_sequence()` не менялся.
+- Добавлены 4 unit-теста: эквивалентность полного mask исходному `train_sequence`, обновление через context, проверка диапазона маски и исключение prompt loss.
+- Добавлен `Tools/run_ozo_objective_ab.py`: парные arms A/B с теми же seed=7, hidden=16, lr=0.08, 20 эпохами, 8 training примерами и одинаковым порядком updates; отчёт target-only NLL и byte accuracy на training/exam/transfer плюс regression наблюдения.
+- В GitHub Actions добавлен opt-in marker `[run-ozo-objective-ab]`; обычный CI не запускает обучение.
+- Ни `Core/ozo_core.py`, ни `Core/ozo_training.py`, ни генератор не менялись. Checkpoint не сохраняется.
+- На момент записи A/B run ещё не выполнен; результаты и выводы не заявляются.
+- Точка возврата до этапа: `e91ffdfcd8a64880194eba6aa87cf85e4ee47abc`; ветка `docs/project-charter-v0.1.0`; `main` не изменялась.
