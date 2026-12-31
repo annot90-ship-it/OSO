@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "EXP-023-001",
+  "project_version": "0.23.0",
+  "status": "passed",
+  "purpose": "Проверить, улучшает ли replay ratio 12,5% компромисс между удержанием ранее выученных prompt-answer mappings и обучением нового корпуса при равном бюджете обновлений.",
+  "created_utc": "2026-12-31T21:26:15Z",
+  "git_commit": "fc10ce829a57e8343956d40202c24b25467acbe3",
+  "baseline": {
+    "description": "Оба arm получили одинаковый warm-up 300 epochs и 320 основных updates; baseline regression 4/4 на каждом seed.",
+    "seeds": [3, 7, 19],
+    "no_replay_after_training": "0/4 на каждом seed",
+    "replay_after_training": "seed 3: 1/4; seed 7: 0/4; seed 19: 1/4"
+  },
+  "configuration": {
+    "seeds": [3, 7, 19],
+    "warmup_epochs": 300,
+    "total_main_updates_per_arm": 320,
+    "no_replay_curriculum_updates": 320,
+    "replay_curriculum_updates": 280,
+    "replay_updates": 40,
+    "replay_ratio": 0.125,
+    "hidden_size": 16,
+    "learning_rate": 0.08,
+    "paired_initialization_per_seed": true,
+    "same_warmup_for_both_arms": true,
+    "same_architecture": true,
+    "checkpoint_saved": false,
+    "trained_parameters_persisted": false
+  },
+  "metrics": {
+    "no_replay": {
+      "training": {"byte_exact_accuracy_mean": 0.2916666667, "mean_target_nll": 1.4672238773},
+      "exam": {"byte_exact_accuracy_mean": 0.1666666667, "mean_target_nll": 2.9572190972},
+      "transfer": {"byte_exact_accuracy_mean": 0.0416666667, "mean_target_nll": 4.2533440991},
+      "regression": {"byte_exact_accuracy_mean": 0.0, "mean_target_nll": 6.9291980638},
+      "retained_baseline_count": {"mean": 0.0, "median": 0, "minimum": 0, "maximum": 0},
+      "forgotten_count": {"mean": 4.0, "median": 4, "minimum": 4, "maximum": 4}
+    },
+    "replay": {
+      "training": {"byte_exact_accuracy_mean": 0.1666666667, "mean_target_nll": 2.1608599173},
+      "exam": {"byte_exact_accuracy_mean": 0.1944444444, "mean_target_nll": 2.4227763270},
+      "transfer": {"byte_exact_accuracy_mean": 0.0416666667, "mean_target_nll": 2.9932299148},
+      "regression": {"byte_exact_accuracy_mean": 0.1666666667, "mean_target_nll": 2.8958285720},
+      "retained_baseline_count": {"mean": 0.6666666667, "median": 1, "minimum": 0, "maximum": 1},
+      "forgotten_count": {"mean": 3.3333333333, "median": 3, "minimum": 3, "maximum": 4}
+    }
+  },
+  "artifacts": [
+    {"path": "Experiments/datasets/ru_learning_diverse_v3.json", "sha256": "052bc3299c0bffa53f5cd78d85a54ff17b34570cd33097b60d97c6862a4e6224"},
+    {"path": "Experiments/datasets/ru_transfer_retention_v3.json", "sha256": "4359a098aa021db367ac9c2da81587455404c65659849a064efe15ea3533d982"},
+    {"path": "Experiments/datasets/ru_retention_prerequisite_v1.json", "sha256": "7dca7ef262ee32b740e31ad78da012394e2aa09cf9bd2e2e3f2f3aeeba52a91a"}
+  ],
+  "result": {
+    "decision": "negative_retention_tradeoff",
+    "summary": "Replay 12,5% сохранил в среднем 0,67/4 baseline mappings (seed 3: 1/4; seed 7: 0/4; seed 19: 1/4) против 0/4 без replay. Exam exact-match составил 19,44% против 16,67% без replay и 11,11% при replay 25%; training exact-match составил 16,67% против 29,17% без replay и 14,58% при replay 25%. Transfer остался 4,17%. Уменьшение forgetting относительно no-replay мало; 12,5% не обеспечивает приемлемого удержания.",
+    "semantic_understanding": "not_evaluated",
+    "limitations": [
+      "только синтетические арифметические и sequence задачи",
+      "одно-байтовые ASCII targets; свободное понимание языка не проверялось",
+      "retention измеряет точные prompt-answer mappings, а не широкие навыки",
+      "три фиксированных seed не доказывают широкую статистическую обобщаемость",
+      "GitHub-hosted runner не является целевым Android устройством",
+      "checkpoint и обученные параметры не сохранялись"
+    ]
+  },
+  "rollback": {
+    "baseline_commit": "f8a70c139f7c3b8947b6378ac1177882a7b683d9",
+    "production_objective_changed": false,
+    "checkpoint_saved": false,
+    "trained_parameters_persisted": false
+  }
+}
