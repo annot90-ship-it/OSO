@@ -1,6 +1,7 @@
 import unittest
 
 from Tools.run_ozo_replay_retention import make_schedule, make_spread_schedule
+from Tools.run_ozo_forgetting_profile import checkpoint_positions
 
 
 class OzoReplayRetentionTests(unittest.TestCase):
@@ -38,6 +39,16 @@ class OzoReplayRetentionTests(unittest.TestCase):
         first = make_schedule(training, replay, 12, 0.25, 19)
         second = make_schedule(training, replay, 12, 0.25, 19)
         self.assertEqual(first, second)
+
+    def test_forgetting_profile_checkpoints_include_zero_and_final_update(self):
+        self.assertEqual(checkpoint_positions(320, 40), list(range(0, 321, 40)))
+        self.assertEqual(checkpoint_positions(95, 40), [0, 40, 80, 95])
+
+    def test_forgetting_profile_rejects_invalid_checkpoint_settings(self):
+        with self.assertRaises(ValueError):
+            checkpoint_positions(0, 40)
+        with self.assertRaises(ValueError):
+            checkpoint_positions(100, 0)
 
     def test_replay_schedule_rejects_invalid_inputs(self):
         with self.assertRaises(ValueError):
