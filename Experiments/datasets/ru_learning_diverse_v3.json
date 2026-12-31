@@ -63,8 +63,8 @@
     {
       "id": "tr3-mul-001",
       "skill": "arithmetic_multiplication",
-      "prompt": "Перемножь два и пять.",
-      "target": "0",
+      "prompt": "Умножь два на четыре.",
+      "target": "8",
       "source": "synthetic-authored"
     },
     {
@@ -98,8 +98,8 @@
     {
       "id": "tr3-seq-002",
       "skill": "sequence_reasoning",
-      "prompt": "Назови следующее чётное число после восьми.",
-      "target": "0",
+      "prompt": "Назови следующее чётное число после шести.",
+      "target": "8",
       "source": "synthetic-authored"
     },
     {
