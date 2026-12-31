@@ -1,0 +1,230 @@
+{
+  "format_version": 1,
+  "dataset_id": "oso-ru-diverse-curriculum-v3",
+  "language": "ru",
+  "provenance": "Авторский синтетический корпус OSO. Внешние данные не использовались. Формулировки, порядок слов, навыки и целевые цифры расширены относительно v2; все цели остаются однобайтовыми для совместимости с текущим probe.",
+  "training": [
+    {
+      "id": "tr3-add-001",
+      "skill": "arithmetic_addition",
+      "prompt": "К семи прибавь два.",
+      "target": "9",
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "tr3-add-002",
+      "skill": "arithmetic_addition",
+      "prompt": "Сколько получится, если к трём добавить четыре?",
+      "target": "7",
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "tr3-add-003",
+      "skill": "arithmetic_addition",
+      "prompt": "Найди сумму: один и шесть.",
+      "target": "7",
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "tr3-add-004",
+      "skill": "arithmetic_addition",
+      "prompt": "Десять увеличить на ноль — сколько будет?",
+      "target": "0",
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "tr3-sub-001",
+      "skill": "arithmetic_subtraction",
+      "prompt": "Из девяти вычти два.",
+      "target": "7",
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "tr3-sub-002",
+      "skill": "arithmetic_subtraction",
+      "prompt": "Какова разность: восемь минус пять?",
+      "target": "3",
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "tr3-sub-003",
+      "skill": "arithmetic_subtraction",
+      "prompt": "Уменьши шесть на один.",
+      "target": "5",
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "tr3-sub-004",
+      "skill": "arithmetic_subtraction",
+      "prompt": "Сколько останется от четырёх, если убрать четыре?",
+      "target": "0",
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "tr3-mul-001",
+      "skill": "arithmetic_multiplication",
+      "prompt": "Перемножь два и пять.",
+      "target": "0",
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "tr3-mul-002",
+      "skill": "arithmetic_multiplication",
+      "prompt": "Три группы по три предмета. Сколько всего?",
+      "target": "9",
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "tr3-mul-003",
+      "skill": "arithmetic_multiplication",
+      "prompt": "Чему равно произведение четырёх и двух?",
+      "target": "8",
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "tr3-mul-004",
+      "skill": "arithmetic_multiplication",
+      "prompt": "Умножение семи на один даёт какое число?",
+      "target": "7",
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "tr3-seq-001",
+      "skill": "sequence_reasoning",
+      "prompt": "Продолжи ряд: 4, 5, 6.",
+      "target": "7",
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "tr3-seq-002",
+      "skill": "sequence_reasoning",
+      "prompt": "Назови следующее чётное число после восьми.",
+      "target": "0",
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "tr3-seq-003",
+      "skill": "sequence_reasoning",
+      "prompt": "Ряд нечётных чисел: 3, 5, 7. Что дальше?",
+      "target": "9",
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "tr3-seq-004",
+      "skill": "sequence_reasoning",
+      "prompt": "Какое число следует за двумя в последовательности 0, 1, 2?",
+      "target": "3",
+      "source": "synthetic-authored"
+    }
+  ],
+  "exam": [
+    {
+      "id": "ex3-add-001",
+      "skill": "arithmetic_addition",
+      "prompt": "Сосчитай вместе: два плюс шесть.",
+      "accepted_answers": [
+        "8"
+      ],
+      "source": "synthetic-heldout"
+    },
+    {
+      "id": "ex3-add-002",
+      "skill": "arithmetic_addition",
+      "prompt": "К пяти добавили три. Какой итог?",
+      "accepted_answers": [
+        "8"
+      ],
+      "source": "synthetic-heldout"
+    },
+    {
+      "id": "ex3-add-003",
+      "skill": "arithmetic_addition",
+      "prompt": "Сколько составят четыре и пять?",
+      "accepted_answers": [
+        "9"
+      ],
+      "source": "synthetic-heldout"
+    },
+    {
+      "id": "ex3-sub-001",
+      "skill": "arithmetic_subtraction",
+      "prompt": "От десяти отними три.",
+      "accepted_answers": [
+        "7"
+      ],
+      "source": "synthetic-heldout"
+    },
+    {
+      "id": "ex3-sub-002",
+      "skill": "arithmetic_subtraction",
+      "prompt": "Раздели разность: девять и четыре. Какой ответ?",
+      "accepted_answers": [
+        "5"
+      ],
+      "source": "synthetic-heldout"
+    },
+    {
+      "id": "ex3-sub-003",
+      "skill": "arithmetic_subtraction",
+      "prompt": "Из семи убрали семь. Что осталось?",
+      "accepted_answers": [
+        "0"
+      ],
+      "source": "synthetic-heldout"
+    },
+    {
+      "id": "ex3-mul-001",
+      "skill": "arithmetic_multiplication",
+      "prompt": "Сколько будет дважды четыре?",
+      "accepted_answers": [
+        "8"
+      ],
+      "source": "synthetic-heldout"
+    },
+    {
+      "id": "ex3-mul-002",
+      "skill": "arithmetic_multiplication",
+      "prompt": "Пять повторить два раза — сколько всего?",
+      "accepted_answers": [
+        "0"
+      ],
+      "source": "synthetic-heldout"
+    },
+    {
+      "id": "ex3-mul-003",
+      "skill": "arithmetic_multiplication",
+      "prompt": "Найди результат: три, умноженное на три.",
+      "accepted_answers": [
+        "9"
+      ],
+      "source": "synthetic-heldout"
+    },
+    {
+      "id": "ex3-seq-001",
+      "skill": "sequence_reasoning",
+      "prompt": "Продолжи счёт: 5, 6, 7.",
+      "accepted_answers": [
+        "8"
+      ],
+      "source": "synthetic-heldout"
+    },
+    {
+      "id": "ex3-seq-002",
+      "skill": "sequence_reasoning",
+      "prompt": "Какое нечётное число идёт после пяти?",
+      "accepted_answers": [
+        "7"
+      ],
+      "source": "synthetic-heldout"
+    },
+    {
+      "id": "ex3-seq-003",
+      "skill": "sequence_reasoning",
+      "prompt": "Продолжи последовательность: 0, 2, 4.",
+      "accepted_answers": [
+        "6"
+      ],
+      "source": "synthetic-heldout"
+    }
+  ]
+}
