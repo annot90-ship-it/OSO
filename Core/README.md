@@ -1,8 +1,8 @@
-# Ozo Core — experimental prototype 0.1
+# Ozo Core — experimental prototype 0.2
 
-This directory contains the first executable neural-core experiment. It is a small recurrent neural network with a shared latent state and a next-token output head. It is intentionally inspectable and dependency-free.
+This directory contains a small recurrent neural-core experiment and its provenance-aware memory component. It is intentionally inspectable and dependency-free.
 
-## What it demonstrates
+## Neural core
 - recurrent state across an input sequence;
 - next-token prediction;
 - backpropagation through a short sequence for controlled offline toy training;
@@ -10,14 +10,19 @@ This directory contains the first executable neural-core experiment. It is a sma
 - decay/reset of fast state;
 - checkpoint save/restore.
 
-## What it does not demonstrate
-- useful Russian language competence;
-- speech recognition or speech generation;
-- multi-speaker separation;
-- real-time learning safety at production scale;
-- performance or memory fit on Redmi Note 8T;
-- a final choice of RNN/SSM/Transformer architecture.
+## Memory component
+- bounded working-memory queue;
+- explicit confirmation before consolidation into long-term memory;
+- source, confidence, type and optional key retained with each record;
+- keyed contradictions are surfaced as conflicts instead of silently replacing prior knowledge;
+- selective forget/restore without physically erasing the record;
+- memory included in core checkpoint save/restore.
 
-No external model, tokenizer, dataset, or pretrained weights are used. Tests use synthetic token sequences only. The future audio/image/video sensor interface remains a design requirement and is not implemented in this prototype.
+## Important limits
+- This is not a useful Russian language model and does not infer semantic facts from arbitrary text.
+- Memory is a provenance-aware record store, not a learned semantic memory network.
+- No audio/video path, tokenizer, external dataset, pretrained weights or phone benchmark is included.
+- The memory component does not update neural parameters.
+- No persistent training run or trained-weight artifact is produced by the tests.
 
 Run: `python -m unittest discover -s Tests -v`.
