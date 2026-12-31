@@ -163,3 +163,18 @@ EXP-021-001: target-only mask дал 29,17% training, 16,67% exam и 4,17% trans
 - Не считать результат доказательством понимания языка: измеряются четыре синтетических exact mappings.
 - После CI извлечь все индивидуальные snapshots, определить earliest loss и recovery по mapping, seed и arm. Затем добавить Registry, HISTORY, VERSIONS и обновить README/RESEARCH_PLAN.
 - Baseline/rollback: `3689549b57e3fd224aa14507cfcb611ebd883efb`.
+
+## Этап 0.26.0 — обязательный вывод EXP-026-001
+- CI run `53047464945`: success; 17 checkpoint positions от 0 до 80 с шагом 5.
+- No-replay: первые потери — checkpoint 5 для 10/12 mappings; оставшиеся — checkpoint 15 и 20.
+- Replay 12,5%: checkpoint 5 для 7/12; остальные — 10, 15 (два), 30 и 65. Есть временные восстановления.
+- Не путать checkpoint с точным update: потеря произошла где-то после предыдущей успешной проверки и не позже указанной.
+- Replay не предотвращает раннее забывание. Не менять OzoCore/production objective; параметры и checkpoint не сохранялись.
+- Registry: `Experiments/Registry/EXP-026-001.json`. Rollback: `3689549b57e3fd224aa14507cfcb611ebd883efb`.
+
+## Этап 0.27.0 — следующий opt-in эксперимент
+- EXP-027-001 проверяет первые 10 updates с checkpoint interval 1.
+- Сравнить no-replay и seeded random replay 12,5%, seed 3/7/19, warm-up 300 epochs, hidden 16, lr 0.08, прежние v3 datasets.
+- Runner: `Tools/run_ozo_forgetting_profile.py`; marker: `[run-ozo-forgetting-first-updates]`.
+- Цель — определить точный первый update потери и recovery на коротком участке. Не менять Core, architecture, objective, данные и production settings; не сохранять веса/checkpoint.
+- После запуска извлечь результаты по каждому mapping/seed/arm, зарегистрировать результат, обновить HISTORY.md, VERSIONS.md, README.md и RESEARCH_PLAN.md.
