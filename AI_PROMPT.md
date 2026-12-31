@@ -135,3 +135,13 @@ EXP-021-001: target-only mask дал 29,17% training, 16,67% exam и 4,17% trans
 - Не выбирать 12,5% или 25% для production. Не менять `Core/ozo_core.py`, `Core/ozo_training.py`, production objective или checkpoint format. Параметры/checkpoint не сохранялись.
 - Следующий эксперимент должен проверять не просто долю replay, а способ его распределения/выборки: сравнить равномерно перемешанный replay с replay, распределённым равномерно по всей последовательности updates, сохраняя одинаковые 320 updates, seed и наборы. Не менять архитектуру и не сохранять параметры.
 - Полный отчёт: `Experiments/Registry/EXP-023-001.json`. Rollback: `f8a70c139f7c3b8947b6378ac1177882a7b683d9`.
+
+
+## Этап 0.24.0 — обязательный вывод EXP-024-001
+- CI run `53042786581` завершился success; unit-тесты, template/registry validation и экспериментальный шаг прошли.
+- Сравнивались no-replay, seeded random replay 12,5% и evenly spread replay 12,5%; seed 3/7/19, warm-up 300 epochs, 320 main updates, hidden 16, lr 0.08. Все arm имели baseline 4/4 на каждом seed.
+- Evenly spread schedule разместил 40 replay updates равномерно: один replay update каждые 8 шагов. Retention составил 1/4 на каждом seed (среднее 1/4), против 0,67/4 у random replay и 0/4 у no-replay.
+- Цена: spread training/exam/transfer exact-match 20,83% / 8,33% / 0%; random replay — 16,67% / 19,44% / 4,17%; no-replay — 29,17% / 16,67% / 4,17%.
+- Вывод: равномерное расписание слегка улучшает retention, но заметно ухудшает exam и обнуляет transfer. Не принимать spread replay в production; не менять `Core/ozo_core.py`, production objective или checkpoint format.
+- Параметры и checkpoint не сохранялись. Семантическое понимание не оценивалось. Ограничения синтетического one-byte корпуса остаются.
+- Полный отчёт: `Experiments/Registry/EXP-024-001.json`. Rollback: `4d08f0e3c2028369578e0eef1221eb3239955d80`.
