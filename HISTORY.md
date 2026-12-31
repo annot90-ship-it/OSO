@@ -702,3 +702,27 @@ Qwen3.5-0.8B — первый кандидат для проверки на сл
 - Три фиксированных seed не доказывают широкую обобщаемость; GitHub runner не является Redmi Note 8T.
 - Checkpoint и обученные параметры не сохранялись.
 - Точка возврата до этапа: `f8a70c139f7c3b8947b6378ac1177882a7b683d9`. Запуск: `53040907839`. Registry: `Experiments/Registry/EXP-023-001.json`.
+
+
+## 2026-12-31 — версия 0.24.0 — равномерное распределение replay
+**Тип:** исследовательский эксперимент; не релиз модели.
+**Ветка:** docs/project-charter-v0.1.0.
+
+### Что сделано
+- В экспериментальном runner добавлен opt-in arm `replay_spread`: 40 replay updates равномерно размещаются по 320 основным updates (каждый восьмой update); существующие no-replay и seeded-random arms сохранены.
+- Добавлен unit-тест равномерного расписания и opt-in CI marker `[run-ozo-replay-retention-spread]`.
+- Создан `Experiments/Registry/EXP-024-001.json` с агрегированными метриками, конфигурацией, dataset SHA-256 и rollback.
+
+### Результат
+- CI run `53042786581`: success; unit-тесты и проверки registry/template прошли; эксперимент завершён.
+- При 300 warm-up epochs и 320 main updates на seed 3/7/19 baseline был 4/4 на каждом seed.
+- No-replay: retention 0/4 на каждом seed; training/exam/transfer exact-match 29,17% / 16,67% / 4,17%.
+- Seeded random replay 12,5%: retention seed 3/7/19 = 1/4, 0/4, 1/4 (среднее 0,67/4); training/exam/transfer = 16,67% / 19,44% / 4,17%.
+- Evenly spread replay 12,5%: retention 1/4 на каждом seed (среднее 1/4); training/exam/transfer = 20,83% / 8,33% / 0%.
+- Равномерное распределение улучшило retention относительно random replay лишь на 0,33 mapping в среднем, но ухудшило exam и transfer. Решение: не принимать spread replay в production.
+
+### Ограничения и возврат
+- Только синтетические one-byte ASCII задачи; свободное понимание русского языка не проверялось.
+- Три фиксированных seed не доказывают широкую обобщаемость; GitHub runner не является Redmi Note 8T.
+- Checkpoint и обученные параметры не сохранялись; production objective и OzoCore не менялись.
+- Точка возврата до этапа: `4d08f0e3c2028369578e0eef1221eb3239955d80`. Запуск: `53042786581`. Registry: `Experiments/Registry/EXP-024-001.json`.
