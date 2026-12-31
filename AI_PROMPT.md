@@ -84,3 +84,11 @@
 - Контролируемый `2+2= -> 4` после 300 updates: target probability 0.003391 -> 0.985446, rank 213 -> 1; greedy output стал правильным `0x34`. Значит, один байт ядро выучить способно.
 - Рабочая гипотеза: усреднение loss по всем токенам concatenated prompt+target разбавляет вклад target-байтов. Это ещё не доказанная причина; следующий этап — A/B сравнение текущего objective с loss mask только на target, сохранив те же данные, seed, архитектуру и число updates. Не менять архитектуру.
 - Отчёт: `Experiments/Registry/EXP-017-002.json`. Checkpoint не сохранялся.
+
+
+## Этап 0.19.0 — A/B сравнение функции потерь
+- `Core/ozo_objective_probe.py` содержит отдельный экспериментальный masked-loss update. Он исключает prompt prediction positions из objective, но сохраняет вычисление recurrent context и backpropagation через prompt.
+- `Tools/run_ozo_objective_ab.py` сравнивает arm A (`OzoCore.train_sequence`, full-sequence mean) и arm B (`target_only_mask`) с одинаковыми seed, hidden size, learning rate, training data/order и числом updates.
+- Не изменять `Core/ozo_core.py`, `Core/ozo_training.py`, архитектуру или checkpoint format в этом этапе.
+- Оценивать оба режима одинаковыми метриками: target-only NLL, byte exact accuracy на training/exam/transfer и regression observations. Один seed и синтетический корпус не доказывают обобщение; при положительном результате понадобится повтор на нескольких seed и более разнообразных данных.
+- Обучение только в RAM, checkpoint не сохраняется.
