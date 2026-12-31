@@ -137,6 +137,27 @@ class OzoAdaptiveLessonTests(unittest.TestCase):
                 OzoCore(vocab_size=4), OzoLessonSession(OzoMemory()), self.suite
             )
 
+    def test_zero_correct_baseline_rejects_adaptation(self):
+        original_fast = self.core.fast_bias[:]
+        original_state = self.core.state[:]
+
+        def empty_baseline(core):
+            return {
+                "reg-math-mul-001": "",
+                "reg-math-add-001": "",
+                "reg-math-sub-001": "",
+                "reg-sequence-001": "",
+            }
+
+        result = self.adaptive.adapt(
+            self.record_id, [0, 1], 2, empty_baseline
+        )
+        self.assertFalse(result["accepted"])
+        self.assertEqual(result["reason"], "baseline_unusable")
+        self.assertEqual(result["baseline_correct"], 0)
+        self.assertEqual(self.core.fast_bias, original_fast)
+        self.assertEqual(self.core.state, original_state)
+
     def test_semantic_understanding_is_not_claimed(self):
         result = self.adaptive.adapt(
             self.record_id, [0, 1], 2,
