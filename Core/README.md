@@ -19,12 +19,15 @@ This directory contains a small recurrent neural-core experiment and its provena
 - selective forget/restore without physically erasing the record;
 - pending index that protects confirmed records from working-queue eviction;
 - `Core/ozo_tokenizer.py`: deterministic, reversible UTF-8 byte-token baseline (260 fixed IDs), including Russian text and arbitrary Unicode;
+- `Core/ozo_learning.py`: split-isolated learning/exam dataset reader, student views without answer keys, and exact normalized-answer grading;
 - memory included in core checkpoint save/restore.
 
 ## Important limits
 - This is not a useful Russian language model and does not infer semantic facts from arbitrary text.
 - Memory is a provenance-aware record store, not a learned semantic memory network.
 - The tokenizer is byte-level only: it preserves text exactly but does not perform word/subword segmentation or provide semantic understanding.
+- The baseline dataset in `Experiments/datasets/ru_learning_baseline_v1.json` is synthetic and tiny; it tests the experiment contract, not language competence.
+- Exam grading currently checks exact answers after case/whitespace normalization; it is not semantic evaluation.
 - No audio/video path, external dataset, pretrained weights or phone benchmark is included.
 - The memory component does not update neural parameters.
 - No persistent training run or trained-weight artifact is produced by the tests.
