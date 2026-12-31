@@ -64,6 +64,12 @@ class OzoGenerationProbeTests(unittest.TestCase):
         self.assertEqual(set(responses), expected_ids)
         self.assertTrue(all(isinstance(value, str) for value in responses.values()))
 
+    def test_probe_restores_recurrent_state_after_evaluation(self):
+        self.core.state = [0.25] * self.core.hidden_size
+        original_state = self.core.state[:]
+        self.probe(self.core)
+        self.assertEqual(self.core.state, original_state)
+
     def test_probe_rejects_different_core(self):
         with self.assertRaises(ValueError):
             self.probe(OzoCore(vocab_size=self.tokenizer.vocab_size))
