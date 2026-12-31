@@ -173,3 +173,14 @@ CI run `53035419774`, 113/113 unit-тестов. Target-only exact-match: traini
 - [ ] Проверить уменьшение forgetting без дополнительных updates.
 - [ ] Не менять `OzoCore` и production objective до улучшения retention на всех seed.
 - [ ] Не сохранять параметры/checkpoint.
+
+
+## Этап 5B — защита ранее выученных навыков (0.22.0)
+- [x] Добавлен отдельный runner `Tools/run_ozo_replay_retention.py` и тесты расписания replay.
+- [x] Подготовлен opt-in CI запуск с тремя seed и неизменными v3 корпусами.
+- [ ] Проверить baseline и сравнить replay/no-replay при одинаковых 320 main updates; replay ratio 25%.
+- [ ] Проверить training, exam, transfer и regression exact-match/NLL.
+- [ ] Зафиксировать per-seed результаты в `Experiments/Registry/EXP-022-001.json`.
+- [ ] Не менять production objective и не сохранять параметры/checkpoint.
+
+Гипотеза: replay 25% warm-up примеров в фиксированном бюджете обновлений уменьшит забывание старых prompt-answer mappings. Контроль no-replay получает тот же общий бюджет updates, полностью из нового curriculum. Replay arm получает 240 curriculum + 80 replay updates. Тест не доказывает семантическое понимание.
