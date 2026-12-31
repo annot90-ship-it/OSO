@@ -75,3 +75,9 @@ Ozo проектируется как одна согласованно обуч
 
 ## Этап 0.20.0 — multi-seed проверка objective
 EXP-020-001 повторил парный A/B тест на seed 3, 7 и 19 при 20 эпохах, hidden_size=16, learning_rate=0.08 и 160 updates на arm/seed. В каждой паре начальные параметры совпадали; данные, порядок, архитектура и число обновлений были одинаковыми. Target-only mask дал 5/8, 5/8 и 4/8 training exact-match, 0/8 exam на всех seed и 1/6 transfer на всех seed. Средний exam target NLL: 5.1947→4.2907 относительно full-sequence objective; точный экзаменационный ответ не появился. Regression exact-match target-only 1/4, но baseline был 0/4, поэтому сохранение старых навыков не доказано. Вывод: преимущество objective воспроизводится на узкой синтетической задаче, но обобщение не подтверждено. Production API не менялся, checkpoint и параметры не сохранялись. Полный отчёт: `Experiments/Registry/EXP-020-001.json`. CI run: 53033626724.
+
+
+## Этап 0.21.0 — расширенное обобщение и забывание
+EXP-021-001: target-only objective достиг 29,17% training, 16,67% exam и 4,17% transfer exact-match. Однако retention baseline 4/4 превратился в 0/4 после обучения на каждом seed у обеих стратегий. Target-only не переносится в production. Результаты ограничены синтетическими однобайтовыми задачами; семантическое понимание не оценивалось. Полный отчёт: `Experiments/Registry/EXP-021-001.json`.
+
+Следующий этап 5B — проверить replay/mixed batches как способ уменьшить забывание при одинаковом бюджете обновлений. Архитектура и production objective остаются неизменными.
