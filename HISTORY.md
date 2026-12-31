@@ -503,6 +503,6 @@ Qwen3.5-0.8B — первый кандидат для проверки на сл
 - Формат checkpoint, токенизатор и архитектура OzoCore не менялись.
 
 ### Проверки
-- - GitHub Actions run `53029819022`, code/test commit `bebaa28f2ac304adfb52e5cf8880dcdc95d01392`: success.
+- GitHub Actions run `53029819022`, code/test commit `bebaa28f2ac304adfb52e5cf8880dcdc95d01392`: success.
 - Пройдено 94 unit-теста, включая 6 новых тестов обучения; проверка шаблона эксперимента успешна.
 - Среда: GitHub-hosted Ubuntu runner, Python 3.11.18; это не тест Redmi Note 8T.
