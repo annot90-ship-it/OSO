@@ -67,4 +67,4 @@
 
 | 0.15.0 | 2026-12-31 | 347cf24d294c8abd25454f12ad272cb366e4cdee | Core/ozo_generation.py: greedy autoregressive UTF-8 byte generation, OzoGenerationProbe без доступа к ключам и с восстановлением recurrent state; адаптация запрещена при нулевом baseline; 10 новых тестов генерации/probe и baseline gate; CI run 53029187420: 88/88 тестов и проверка шаблона успешны | Экспериментальный декодер, не релиз модели |
 
-| 0.16.0 | 2026-12-31 | PENDING_CI | Core/ozo_training.py: supervised next-byte BPTT по training split, held-out exam loss до/после, rollback базовых параметров при ухудшении; fast_bias/state восстановлены; 5 новых unit-тестов; checkpoint не сохранялся; CI ожидается | Экспериментальный учебный цикл, не релиз модели |
+| 0.16.0 | 2026-12-31 | 73155248edb412a7c9a27acad80df717b233e62d | Core/ozo_training.py: supervised next-byte BPTT по training split, held-out exam loss до/после, rollback базовых параметров при ухудшении; fast_bias/state восстановлены; 5 новых unit-тестов; checkpoint не сохранялся; CI run 53029606742: 93/93 теста и проверка шаблона успешны | Экспериментальный учебный цикл, не релиз модели |
