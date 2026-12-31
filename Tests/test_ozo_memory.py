@@ -12,8 +12,9 @@ class OzoMemoryTests(unittest.TestCase):
                                    "preference", "dialogue", key="style")
         result = memory.consolidate()
         self.assertEqual(result["promoted"], [])
-        self.assertEqual(memory.recall(key="style"), [])
+        self.assertEqual(memory.long_term_ids, [])
         self.assertEqual(memory.records[record_id]["status"], "working")
+        self.assertEqual(memory.recall(key="style")[0]["id"], record_id)
 
     def test_confirmed_observation_is_promoted_with_provenance(self):
         memory = OzoMemory()
