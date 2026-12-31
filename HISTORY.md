@@ -611,3 +611,35 @@ Qwen3.5-0.8B — первый кандидат для проверки на сл
 - Вывод: исключение prompt positions из loss существенно усилило обучение целевым байтам и улучшило transfer NLL, однако экзамен exact-match остался 0/8. На учебных данных есть выраженная подгонка; target-only objective нельзя без дополнительных проверок переносить в основной `OzoTrainingSession`.
 - Полный отчёт с предсказаниями, target ranks/probabilities/top-5, параметрами и ограничениями: `Experiments/Registry/EXP-019-001.json`.
 - После записи Registry workflow дополнен обязательной проверкой этого отчёта в обычном CI. Кодовый запуск: `17ba059524861b59cee7599b4ee14e40036e6e0a`; `main` не менялась; checkpoint не сохранялся.
+
+
+## 2026-12-31 — версия 0.20.0 — multi-seed проверка objective
+**Тип:** исследовательский эксперимент и инструмент отчётности; не релиз модели.
+**Ветка:** docs/project-charter-v0.1.0.
+
+### Цель
+Проверить, воспроизводится ли преимущество target-only masked loss над full-sequence mean на нескольких seed, и проверить, появляется ли точное обобщение на exam/transfer.
+
+### Что добавлено
+- `Tools/run_ozo_objective_multiseed.py`: парный A/B запуск на seed 3, 7, 19 с одинаковыми параметрами внутри каждой пары, фиксированными данными, порядком, архитектурой и числом обновлений. Отчёт содержит per-seed метрики, target NLL, target rank/top-5, summary mean/median/range и paired deltas.
+- `Tests/test_ozo_objective_multiseed.py`: тесты агрегирования и корректного отображения byte/special token IDs.
+- Workflow: opt-in marker `[run-ozo-objective-multiseed]`; обычный CI валидирует `EXP-020-001.json`.
+- `Experiments/Registry/EXP-020-001.json`: полный отчёт эксперимента, конфигурация, baseline, per-seed predictions, ограничения и rollback.
+
+### Результат
+- CI run `53033626724`: success; 112/112 unit-тестов; experiment завершён за 33.10 s.
+- Full-sequence mean на каждом seed: training 0/8, exam 0/8, transfer 0/6.
+- Target-only mask: training 5/8, 5/8, 4/8; exam 0/8 на каждом seed; transfer 1/6 на каждом seed.
+- Средний target NLL target-only vs full-sequence: training 0.9871 vs 5.2914; exam 4.2907 vs 5.1947; transfer 2.2131 vs 5.2317; regression 4.8918 vs 5.6969.
+- Regression exact-match после обучения target-only 1/4, full objective 0/4, но исходный baseline 0/4 — сохранение старых навыков не доказано.
+- Вывод: эффект обучения target byte воспроизводится, однако точный exam exact-match остаётся 0/8. Target-only objective не переносить в production API.
+
+### Ошибка и исправление
+Первый opt-in run `53033514124` завершился ошибкой: `inspect_next_byte()` пытался декодировать special-token ID как byte и получил `ValueError: bytes must be in range(0, 256)`. Исправление локализовано в экспериментальном runner: special IDs теперь записываются как PAD/BOS/EOS/UNK, byte IDs — как HEX. Core и production diagnostics не менялись. Повторный run успешен.
+
+### Ограничения и возврат
+- Набор синтетический, малый, все targets — один байт; свободная генерация не проверялась.
+- Exact-match и NLL не доказывают семантическое понимание.
+- Regression baseline 0/4, поэтому retention не оценивается.
+- Checkpoint и обученные параметры не сохранялись; обучение только в RAM CI runner.
+- Точка возврата до этапа: `b84887295d9585c332324baca5e9e49a13124ef1`. Кодовый этап/runner: `a4d266787725068f976a2f0a4433b0a435266fc7`. `main` не менялась.
