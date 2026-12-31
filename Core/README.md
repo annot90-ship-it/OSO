@@ -17,6 +17,7 @@ This directory contains a small recurrent neural-core experiment and its provena
 - source, confidence, type and optional key retained with each record;
 - keyed contradictions are surfaced as conflicts instead of silently replacing prior knowledge;
 - selective forget/restore without physically erasing the record;
+- pending index that protects confirmed records from working-queue eviction;
 - memory included in core checkpoint save/restore.
 
 ## Important limits
