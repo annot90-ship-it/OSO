@@ -116,3 +116,13 @@
 
 ## Этап 0.21.0 — обязательный вывод для будущей работы
 EXP-021-001: target-only mask дал 29,17% training, 16,67% exam и 4,17% transfer exact-match. Но retention baseline был 4/4, после основного обучения обе стратегии дали 0/4 на каждом seed. Все заранее выученные точные prompt-answer mappings забыты. Не считать target-only objective решением и не переносить его в production. Следующий этап — контролируемое сравнение replay/mixed batches при одинаковом бюджете updates, с неизменными regression prompts, seeds и архитектурой. Exact-match не является доказательством семантического понимания.
+
+
+## Этап 0.22.0 — обязательный вывод для будущей работы
+- EXP-022-001 завершён: CI run `53038743382`, 116/116 тестов.
+- Сравнение при одинаковых 320 main updates, seed 3/7/19: no-replay получил 320 curriculum updates; replay получил 240 curriculum + 80 replay (25%). Warm-up одинаковый, baseline 4/4 на каждом seed.
+- После no-replay сохранено 0/4 на каждом seed; replay сохранил в среднем 2/4 (медиана 3/4, диапазон 0–3/4). Это уменьшение забывания, но не полная защита.
+- Цена: training exact 29,17%→14,58%; exam 16,67%→11,11%; transfer остался 4,17%. Не считать replay готовым решением и не включать в production.
+- Не менять `Core/ozo_core.py`, `Core/ozo_training.py`, production objective или checkpoint format. Параметры не сохранялись.
+- Следующий этап должен разбирать компромисс retention/generalization: проверить меньший replay ratio или иной способ балансировки только в отдельном opt-in эксперименте, при равном бюджете updates, тех же контрольных наборах и нескольких seed. Не переходить к сохранению параметров или внешним весам.
+- Полный отчёт: `Experiments/Registry/EXP-022-001.json`. Rollback: `5ae5a2aa4c47b92caf93e7b6a238e875638f5b55`.
