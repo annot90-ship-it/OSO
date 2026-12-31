@@ -643,3 +643,13 @@ Qwen3.5-0.8B — первый кандидат для проверки на сл
 - Regression baseline 0/4, поэтому retention не оценивается.
 - Checkpoint и обученные параметры не сохранялись; обучение только в RAM CI runner.
 - Точка возврата до этапа: `b84887295d9585c332324baca5e9e49a13124ef1`. Кодовый этап/runner: `a4d266787725068f976a2f0a4433b0a435266fc7`. `main` не менялась.
+
+
+## 2026-12-31 — версия 0.21.0 — расширенное обобщение и retention
+- Добавлены корпуса v3 (16 training/12 exam, 8 transfer/4 regression) и prerequisite warm-up; добавлены runner и unit-тест.
+- Исправлены ошибки загрузки warm-up training split и подсчёта warm-up updates.
+- CI run `53035419774`: success, 113/113 unit-тестов. Seed 3/7/19, 300 warm-up epochs, 20 main epochs, hidden 16, lr 0.08.
+- Target-only mean exact accuracy: training 29,17%, exam 16,67%, transfer 4,17%; full-sequence mean — 0% на всех трёх наборах. Средний target NLL target-only: 1.4672 / 2.9572 / 4.2533; full-sequence: 6.0405 / 6.5288 / 6.3786.
+- Retention baseline 4/4 на каждом seed; после обучения обе стратегии 0/4 на каждом seed. Все четыре mapping забыты.
+- Вывод: target-only улучшает fit и частично transfer, но не защищает старые знания. Production objective не менялся; параметры/checkpoint не сохранялись. Semantic understanding не оценивалось.
+- Полный отчёт: `Experiments/Registry/EXP-021-001.json`; исходный экспериментальный commit `c5e5d6fc51c5b4b80b0d35fd02456c1f7dbd4f94`.
