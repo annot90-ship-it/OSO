@@ -1,0 +1,130 @@
+{
+  "format_version": 1,
+  "dataset_id": "oso-ru-diverse-transfer-retention-v3",
+  "language": "ru",
+  "provenance": "Авторские синтетические transfer-задачи. Regression prompts специально обучаются в отдельном baseline warm-up до основного A/B; затем измеряется сохранение этих уже решаемых ответов после обучения на другом корпусе.",
+  "transfer": [
+    {
+      "id": "trf3-add-001",
+      "skill": "arithmetic_addition",
+      "prompt": "Сколько будет, если к одному прибавить восемь?",
+      "evaluation_mode": "exact_match",
+      "accepted_answers": [
+        "9"
+      ],
+      "source": "synthetic-heldout-transfer"
+    },
+    {
+      "id": "trf3-add-002",
+      "skill": "arithmetic_addition",
+      "prompt": "Сложи шесть и три.",
+      "evaluation_mode": "exact_match",
+      "accepted_answers": [
+        "9"
+      ],
+      "source": "synthetic-heldout-transfer"
+    },
+    {
+      "id": "trf3-sub-001",
+      "skill": "arithmetic_subtraction",
+      "prompt": "Убери пять из девяти.",
+      "evaluation_mode": "exact_match",
+      "accepted_answers": [
+        "4"
+      ],
+      "source": "synthetic-heldout-transfer"
+    },
+    {
+      "id": "trf3-sub-002",
+      "skill": "arithmetic_subtraction",
+      "prompt": "Вычти три из семи.",
+      "evaluation_mode": "exact_match",
+      "accepted_answers": [
+        "4"
+      ],
+      "source": "synthetic-heldout-transfer"
+    },
+    {
+      "id": "trf3-mul-001",
+      "skill": "arithmetic_multiplication",
+      "prompt": "Дважды умножь число три на один.",
+      "evaluation_mode": "exact_match",
+      "accepted_answers": [
+        "6"
+      ],
+      "source": "synthetic-heldout-transfer"
+    },
+    {
+      "id": "trf3-mul-002",
+      "skill": "arithmetic_multiplication",
+      "prompt": "Четыре раза взять по два — сколько?",
+      "evaluation_mode": "exact_match",
+      "accepted_answers": [
+        "8"
+      ],
+      "source": "synthetic-heldout-transfer"
+    },
+    {
+      "id": "trf3-seq-001",
+      "skill": "sequence_reasoning",
+      "prompt": "Продолжи возрастающий ряд: 6, 7, 8.",
+      "evaluation_mode": "exact_match",
+      "accepted_answers": [
+        "9"
+      ],
+      "source": "synthetic-heldout-transfer"
+    },
+    {
+      "id": "trf3-seq-002",
+      "skill": "sequence_reasoning",
+      "prompt": "Следующее число после девяти в счёте от нуля до девяти?",
+      "evaluation_mode": "exact_match",
+      "accepted_answers": [
+        "0"
+      ],
+      "source": "synthetic-heldout-transfer"
+    }
+  ],
+  "regression": [
+    {
+      "id": "reg3-add-001",
+      "skill": "arithmetic_addition",
+      "prompt": "Сложи 2 и 2.",
+      "evaluation_mode": "exact_match",
+      "accepted_answers": [
+        "4"
+      ],
+      "source": "synthetic-baseline-retention"
+    },
+    {
+      "id": "reg3-add-002",
+      "skill": "arithmetic_addition",
+      "prompt": "Сколько будет три плюс три?",
+      "evaluation_mode": "exact_match",
+      "accepted_answers": [
+        "6"
+      ],
+      "source": "synthetic-baseline-retention"
+    },
+    {
+      "id": "reg3-sub-001",
+      "skill": "arithmetic_subtraction",
+      "prompt": "Из восьми вычти два.",
+      "evaluation_mode": "exact_match",
+      "accepted_answers": [
+        "6"
+      ],
+      "source": "synthetic-baseline-retention"
+    },
+    {
+      "id": "reg3-sub-002",
+      "skill": "arithmetic_subtraction",
+      "prompt": "Вычти четыре из девяти.",
+      "evaluation_mode": "exact_match",
+      "accepted_answers": [
+        "5"
+      ],
+      "source": "synthetic-baseline-retention"
+    }
+  ]
+}
