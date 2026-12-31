@@ -219,3 +219,17 @@ CI run `53042786581`: success; unit-тесты, template/registry validation и 
 
 
 <!-- EXP-025-001 opt-in execution trigger [run-ozo-forgetting-profile] -->
+
+## Этап 5D — траектория раннего забывания (0.25.0)
+- [x] Добавить opt-in runner, сравнивающий no-replay и seeded random replay 12,5% при одинаковом бюджете.
+- [x] Измерять все четыре baseline mappings на шагах 0–320 с интервалом 40 updates.
+- [x] Сохранить per-seed snapshots, первый checkpoint потери и временные recovery checkpoints.
+- [x] Выполнить эксперимент на seed 3/7/19 и проверить 120 unit-тестов.
+- [x] Не менять OzoCore/production objective и не сохранять параметры/checkpoint.
+- [x] Не принимать replay в production: ранняя потеря происходит в обоих arm, стабильное retention не достигнуто.
+
+### Результат EXP-025-001
+CI run `53044660431`: success. Replay 12,5% — все четыре mappings впервые потеряны к 40 updates на каждом seed. No-replay — все четыре к 40 на seed 3/19; три к 40 и последнее к 80 на seed 7. Временные восстановления наблюдались в обоих arm. На 320 updates no-replay: 0/4 на каждом seed; replay: 1/4, 0/4, 1/4. Финальные training/exam/transfer exact-match: 29,17% / 16,67% / 4,17% без replay и 16,67% / 19,44% / 4,17% с replay. Вывод: replay не предотвращает раннее забывание и не обеспечивает стабильное retention. Registry: `Experiments/Registry/EXP-025-001.json`.
+
+## Следующий диагностический этап
+Уточнить точку первого забывания с контрольными точками каждые 5 updates на интервале 0–80. Сохранить те же данные, seed, инициализацию, warm-up, architecture и objective. Не вносить защитный механизм до локализации момента и устойчивости потери.
