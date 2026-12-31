@@ -260,3 +260,17 @@ CI run `53047464945`: success; fine-grained runner завершился успе
 Гипотеза: большая часть наблюдавшихся потерь возникает в самом начале обучения; контрольные точки через 5 updates пока скрывают точный момент. EXP-027-001 использует 10 main updates и checkpoint interval 1. Это диагностический эксперимент, а не попытка улучшить обучение. Opt-in marker: `[run-ozo-forgetting-first-updates]`. Baseline/rollback: `bb55238c17a8d79d0227f856dbf5e8442741dbe9`.
 
 <!-- EXP-027-001 opt-in execution trigger [run-ozo-forgetting-first-updates] -->
+
+### Результат EXP-027-001
+CI run `53048486779`: success; 11 checkpoints (0–10), шаг 1; 6 paired runs (2 arms × 3 seeds). No-replay: все 12 mapping/seed случаев впервые потеряны к update 3; первые потери на updates 1, 2 и 3. Replay arm: потеряны 8/12; четыре mappings на seed 3 и 7 не терялись в пределах 10 updates; на seed 19 первые потери были на updates 3, 3, 5 и 6. Восстановления наблюдались в обоих arms. Финальное сохранение: no-replay 5/12, replay 6/12.
+**Важное уточнение:** запрос был replay ratio 12,5%, но runner на бюджете 10 updates округлил число replay до 1, то есть фактическая доля составила 10%. Поэтому EXP-027 не считать точной проверкой 12,5%. Данные и индивидуальные траектории — в `Experiments/Registry/EXP-027-001.json`. Core/objective не менялись, checkpoint/параметры не сохранялись.
+
+## Этап 5G — точная доля replay на коротком горизонте (0.28.0)
+- [ ] Повторить ранний профиль на 16 main updates с checkpoint после каждого update.
+- [ ] No-replay против seeded random replay; при 16 updates и ratio 0.125 должно быть ровно 2 replay + 14 curriculum updates.
+- [ ] Seeds 3/7/19; warm-up 300 epochs; hidden 16; lr 0.08; прежние v3 datasets.
+- [ ] Включить unit-test, подтверждающий точное расписание 2/16.
+- [ ] Зафиксировать первый loss/recovery для каждого mapping и seed.
+- [ ] Не менять Core, архитектуру, objective, datasets или production settings; не сохранять checkpoint/параметры.
+
+Цель EXP-028-001 — устранить методологическое несоответствие EXP-027 (10% фактически против 12,5% заявленных) и проверить, сохраняется ли наблюдение о раннем забывании при точной доле replay. Opt-in marker: `[run-ozo-forgetting-exact-ratio]`. Baseline/rollback: `dc0c44d83ab57c927fe02508c2b57f23f9c66d16`.
