@@ -67,3 +67,12 @@ Run: `python -m unittest discover -s Tests -v`.
 - The adaptive lesson gate now rejects an experiment when the generated baseline has zero exact-match correct answers. A zero-score baseline cannot demonstrate retention of an already acquired skill.
 - This is a generation mechanism, not evidence of language ability. The current random/untrained weights are not expected to produce meaningful Russian answers. There is no EOS token, semantic decoding, beam search, or learned Russian vocabulary.
 - The generator requires `OzoCore.vocab_size == OzoTokenizer.vocab_size` (260). Base weights, tokenizer IDs, checkpoint format, and model architecture are unchanged.
+
+
+## Guarded supervised training (0.16.0)
+- `Core/ozo_training.py` adds `OzoTrainingSession`, a small supervised next-byte training loop around the existing `OzoCore.train_sequence()` BPTT implementation.
+- Only `OzoLearningSet.training` prompts and targets are used for gradient updates. Exam answer keys are read only by the held-out evaluator; they are never passed to the training step or generation view.
+- The session measures teacher-forced held-out exam loss before and after training. If the loss exceeds the baseline plus the caller's explicit tolerance, all base parameters are restored.
+- Recurrent state and `fast_bias` are restored after the experiment. A successful run updates base parameters in memory only; no checkpoint is written automatically.
+- `generate_exam()` returns generated responses for student-visible exam prompts without exposing answer keys.
+- This stage is an algorithmic training-loop prototype, not a trained Russian model. The bundled dataset contains only four synthetic training examples; no meaningful language capability is claimed. Checkpoint persistence, independent corpus evaluation, and mobile measurements remain open.
