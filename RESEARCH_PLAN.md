@@ -153,10 +153,23 @@ CI run `53032971258`, 107/107 тестов. Full-sequence mean: training/exam/tr
 - [x] Сохранить per-seed training/exam/transfer/regression accuracy и target NLL, средние/медианные значения и paired deltas.
 - [x] Проверить обработку специальных token IDs в диагностике экспериментального runner без изменения production ядра.
 - [x] Зафиксировать EXP-020-001 в Registry и добавить его в обязательную CI-валидацию.
-- [ ] Создать отдельный более разнообразный корпус с новыми формулировками, порядком слов и большим набором целевых значений; не заменять существующие v2 datasets.
-- [ ] Создать regression baseline, где хотя бы часть старых навыков уже решается до обучения, чтобы retention был измерим.
-- [ ] Повторить сравнение на расширенном корпусе и проверить свободную генерацию более одного байта.
-- [ ] Не переносить target-only objective в production training loop, пока exam/generalization и retention не подтверждены.
+- [x] Создать отдельный более разнообразный корпус v3 с новыми формулировками и большим набором целевых значений; v2 datasets сохранены.
+- [x] Создать regression baseline: 4/4 точных ответа до основного обучения на каждом seed.
+- [x] Повторить сравнение на расширенном корпусе на трёх seed; multi-byte generation не проверялась.
+- [x] Не переносить target-only objective в production: retention провален, обобщение ограниченное.
 
 ### Результат EXP-020-001
 CI run `53033626724`, 112/112 unit-тестов. Seed 3/7/19: target-only training exact 5/8, 5/8, 4/8; exam 0/8 на всех seed; transfer 1/6 на всех seed. Средний exam target NLL 4.2907 против 5.1947 у full-sequence. Регрессия 1/4 против 0/4, но исходный baseline 0/4 — вывод о retention невозможен. Цель эксперимента частично не достигнута: воспроизводимость есть, обобщение нет. Production objective не изменён.
+
+
+### Результат EXP-021-001
+CI run `53035419774`, 113/113 unit-тестов. Target-only exact-match: training 29,17%, exam 16,67%, transfer 4,17%; full-sequence — 0%. Retention baseline 4/4 на каждом seed, после обучения 0/4 у обеих стратегий. Все старые точные соответствия забыты. Production objective не менялся. Registry: `Experiments/Registry/EXP-021-001.json`.
+
+## Этап 5B — защита ранее выученных навыков (следующий)
+- [ ] Сохранить неизменный v3 evaluation/retention набор как контроль.
+- [ ] Сравнить replay/mixed batches с target-only обучением при одинаковом общем числе обновлений и seed.
+- [ ] Измерять обучение нового корпуса, exam/transfer и удержание исходных 4/4 mapping.
+- [ ] Добавить контроль без replay и контроль с replay; фиксировать replay ratio и порядок примеров.
+- [ ] Проверить уменьшение forgetting без дополнительных updates.
+- [ ] Не менять `OzoCore` и production objective до улучшения retention на всех seed.
+- [ ] Не сохранять параметры/checkpoint.
