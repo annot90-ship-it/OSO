@@ -200,14 +200,15 @@ CI run `53038743382`: success, 116/116 unit-тестов. На каждом seed
 ### Результат EXP-023-001
 CI run `53040907839`: success, 116/116 unit-тестов. При replay 12,5% (280 curriculum + 40 replay updates) retention составил seed 3 — 1/4, seed 7 — 0/4, seed 19 — 1/4; среднее 0,67/4 против 0/4 без replay. Training exact-match 16,67% против 29,17%; exam 19,44% против 16,67%; transfer 4,17% в обоих вариантах. В сравнении с replay 25% exam выше (19,44% против 11,11%), но retention ниже (0,67/4 против 2/4). Решение: не принимать replay в production; компромисс не решён. Семантическое понимание не оценивалось. Registry: `Experiments/Registry/EXP-023-001.json`.
 
-## Этап 5C — проверка стратегии распределения replay (следующий исследовательский шаг)
-- [ ] Сравнить текущий случайно перемешанный schedule с вариантом, где replay updates равномерно распределены по всему ходу обучения, а не только случайно перемешаны.
-- [ ] Сохранить равный бюджет 320 main updates, 12,5% replay (40 updates), seed 3/7/19, одинаковый warm-up и paired initialization.
-- [ ] Использовать те же v3 learning, transfer и retention datasets; не менять состав и ключи.
-- [ ] Измерять training/exam/transfer exact-match и NLL, retention 4/4 baseline на каждом seed.
-- [ ] Сначала проверить schedule unit-тестами; запускать эксперимент opt-in через CI.
-- [ ] Не менять OzoCore/production objective и не сохранять параметры/checkpoint.
-- [ ] Не считать улучшение exact-match доказательством семантического понимания.
+## Этап 5C — проверка стратегии распределения replay (0.24.0)
+- [x] Сравнить случайно перемешанный schedule с равномерным распределением replay updates по всей последовательности.
+- [x] Сохранить равный бюджет 320 main updates, 12,5% replay (40 updates), seed 3/7/19, одинаковый warm-up и paired initialization.
+- [x] Использовать те же v3 learning, transfer и retention datasets; не менять состав и ключи.
+- [x] Измерить training/exam/transfer exact-match и NLL, retention при baseline 4/4 на каждом seed.
+- [x] Проверить schedule unit-тестами и выполнить opt-in эксперимент через CI.
+- [x] Не менять OzoCore/production objective и не сохранять параметры/checkpoint.
+- [x] Не считать exact-match доказательством семантического понимания.
+- [x] По результатам не принимать evenly spread replay в production: retention 1/4 на seed, но exam 8,33%, transfer 0%.
 
 
 <!-- EXP-024-001 opt-in execution trigger -->
