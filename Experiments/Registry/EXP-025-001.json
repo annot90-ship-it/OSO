@@ -1,0 +1,3454 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "EXP-025-001",
+  "project_version": "0.25.0",
+  "status": "passed",
+  "purpose": "Определить момент потери ранее выученных prompt-answer mappings при равном бюджете обучения: no-replay против seeded random replay 12,5%, с контрольными точками каждые 40 updates.",
+  "created_utc": "2026-12-31T22:02:39Z",
+  "git_commit": "175974e755313f9dfdbf68ccab5ff2aa3571a9c4",
+  "baseline": {
+    "description": "Оба arm используют одинаковую инициализацию и warm-up 300 epochs; общий бюджет 320 main updates на seed. Baseline regression был 4/4 для каждого seed.",
+    "baseline_commit": "eb78452721ef88f6cb1a2424946a5b241f7ac889",
+    "seeds": [
+      3,
+      7,
+      19
+    ],
+    "first_forgetting": "Replay: все четыре mapping впервые потеряны к шагу 40 на каждом seed. No-replay: seed 3 и 19 — все к шагу 40; seed 7 — три к шагу 40, последнее к шагу 80.",
+    "recovery": "No-replay: временные восстановления только на seed 7 (reg3-sub-002 на 120, reg3-add-001 на 280); replay: отдельные временные восстановления на seed 3/7/19, но на финале сохранилось только 1/4, 0/4 и 1/4."
+  },
+  "configuration": {
+    "seeds": [
+      3,
+      7,
+      19
+    ],
+    "warmup_epochs": 300,
+    "warmup_updates": 1200,
+    "total_main_updates_per_arm": 320,
+    "checkpoint_interval": 40,
+    "checkpoint_positions": [
+      0,
+      40,
+      80,
+      120,
+      160,
+      200,
+      240,
+      280,
+      320
+    ],
+    "replay_ratio": 0.125,
+    "replay_updates": 40,
+    "no_replay_curriculum_updates": 320,
+    "replay_curriculum_updates": 280,
+    "hidden_size": 16,
+    "learning_rate": 0.08,
+    "same_seed_initialization": true,
+    "same_warmup": true,
+    "same_total_main_updates": true,
+    "same_architecture": true,
+    "checkpoint_saved": false,
+    "trained_parameters_persisted": false
+  },
+  "metrics": {
+    "no_replay": {
+      "training": {
+        "byte_exact_accuracy_mean": 0.2916666666666667,
+        "mean_target_nll": 1.4672238772953115
+      },
+      "exam": {
+        "byte_exact_accuracy_mean": 0.16666666666666666,
+        "mean_target_nll": 2.957219097202317
+      },
+      "transfer": {
+        "byte_exact_accuracy_mean": 0.041666666666666664,
+        "mean_target_nll": 4.253344099123453
+      },
+      "regression": {
+        "byte_exact_accuracy_mean": 0,
+        "mean_target_nll": 6.929198063780627
+      },
+      "retained_baseline_count": {
+        "mean": 0,
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      }
+    },
+    "replay_random": {
+      "training": {
+        "byte_exact_accuracy_mean": 0.16666666666666666,
+        "mean_target_nll": 2.160859917312338
+      },
+      "exam": {
+        "byte_exact_accuracy_mean": 0.19444444444444445,
+        "mean_target_nll": 2.422776326998537
+      },
+      "transfer": {
+        "byte_exact_accuracy_mean": 0.041666666666666664,
+        "mean_target_nll": 2.9932299148128307
+      },
+      "regression": {
+        "byte_exact_accuracy_mean": 0.16666666666666666,
+        "mean_target_nll": 2.8958285720371033
+      },
+      "retained_baseline_count": {
+        "mean": 0.6666666666666666,
+        "median": 1,
+        "minimum": 0,
+        "maximum": 1
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 3,
+      "arm": "no_replay",
+      "baseline_regression_correct": 4,
+      "first_forgetting_checkpoint": {
+        "reg3-add-001": 40,
+        "reg3-add-002": 40,
+        "reg3-sub-001": 40,
+        "reg3-sub-002": 40
+      },
+      "recovery_checkpoints": {
+        "reg3-add-001": [],
+        "reg3-add-002": [],
+        "reg3-sub-001": [],
+        "reg3-sub-002": []
+      },
+      "snapshots": [
+        {
+          "step": 0,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 0,
+              "total": 16,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 10.01354336037129
+            },
+            "exam": {
+              "byte_exact_correct": 1,
+              "total": 12,
+              "byte_exact_accuracy": 0.08333333333333333,
+              "mean_target_nll": 9.449032384210282
+            },
+            "transfer": {
+              "byte_exact_correct": 1,
+              "total": 8,
+              "byte_exact_accuracy": 0.125,
+              "mean_target_nll": 8.403619093906233
+            },
+            "regression": {
+              "byte_exact_correct": 4,
+              "total": 4,
+              "byte_exact_accuracy": 1,
+              "mean_target_nll": 0.0029212725334163254
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": true,
+              "target_nll": 0.003912087891114342,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x34"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": true,
+              "target_nll": 0.0015688978538598618,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x36"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": true,
+              "target_nll": 0.0024066639085793496,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x36"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": true,
+              "target_nll": 0.003797440480111748,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x35"
+            }
+          ]
+        },
+        {
+          "step": 40,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 5,
+              "total": 16,
+              "byte_exact_accuracy": 0.3125,
+              "mean_target_nll": 2.5146308533034922
+            },
+            "exam": {
+              "byte_exact_correct": 2,
+              "total": 12,
+              "byte_exact_accuracy": 0.16666666666666666,
+              "mean_target_nll": 3.3064121798123494
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 3.198097511254531
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 4.806654508181664
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 4.004855710620245,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 4.228587490809605,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 4.081036054978604,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 6.912138776318203,
+              "target_rank": 195,
+              "predicted_byte_hex": "0x37"
+            }
+          ]
+        },
+        {
+          "step": 80,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 4,
+              "total": 16,
+              "byte_exact_accuracy": 0.25,
+              "mean_target_nll": 1.9992209841102693
+            },
+            "exam": {
+              "byte_exact_correct": 3,
+              "total": 12,
+              "byte_exact_accuracy": 0.25,
+              "mean_target_nll": 2.6641967312156267
+            },
+            "transfer": {
+              "byte_exact_correct": 2,
+              "total": 8,
+              "byte_exact_accuracy": 0.25,
+              "mean_target_nll": 2.9490593506648204
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 5.424978554995365
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 5.219787455479673,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 5.6027947069363275,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x39"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 5.4057071076886976,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 5.471624949876759,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x38"
+            }
+          ]
+        },
+        {
+          "step": 120,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 2,
+              "total": 16,
+              "byte_exact_accuracy": 0.125,
+              "mean_target_nll": 1.9707792597648655
+            },
+            "exam": {
+              "byte_exact_correct": 1,
+              "total": 12,
+              "byte_exact_accuracy": 0.08333333333333333,
+              "mean_target_nll": 2.603141504091685
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 3.631772039309241
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 5.048727619635341
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 5.598276765131462,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x30"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 6.099600731134546,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x30"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 5.741586595847251,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x30"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 2.755446386428101,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x30"
+            }
+          ]
+        },
+        {
+          "step": 160,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 4,
+              "total": 16,
+              "byte_exact_accuracy": 0.25,
+              "mean_target_nll": 1.7823115387395736
+            },
+            "exam": {
+              "byte_exact_correct": 3,
+              "total": 12,
+              "byte_exact_accuracy": 0.25,
+              "mean_target_nll": 2.3237100248317923
+            },
+            "transfer": {
+              "byte_exact_correct": 2,
+              "total": 8,
+              "byte_exact_accuracy": 0.25,
+              "mean_target_nll": 3.2489593944795434
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 5.492907134005379
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 6.0975522191981355,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 6.675095465305318,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x39"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 6.180625449000975,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 3.0183554025170873,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x38"
+            }
+          ]
+        },
+        {
+          "step": 200,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 2,
+              "total": 16,
+              "byte_exact_accuracy": 0.125,
+              "mean_target_nll": 1.9155614128244758
+            },
+            "exam": {
+              "byte_exact_correct": 1,
+              "total": 12,
+              "byte_exact_accuracy": 0.08333333333333333,
+              "mean_target_nll": 2.634244386268847
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 3.938978941258026
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 5.54865266661406
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 6.4021696515056155,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x30"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 7.217732506014941,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x30"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 6.395986270614758,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x30"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 2.178722238320926,
+              "target_rank": 4,
+              "predicted_byte_hex": "0x30"
+            }
+          ]
+        },
+        {
+          "step": 240,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 4,
+              "total": 16,
+              "byte_exact_accuracy": 0.25,
+              "mean_target_nll": 1.6846612257164564
+            },
+            "exam": {
+              "byte_exact_correct": 2,
+              "total": 12,
+              "byte_exact_accuracy": 0.16666666666666666,
+              "mean_target_nll": 2.2982332807504093
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 3.3406508756524613
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 5.686944347045796
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 6.38647122370217,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 7.299907885566581,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x33"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 6.305803478942241,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 2.7555947999721933,
+              "target_rank": 5,
+              "predicted_byte_hex": "0x38"
+            }
+          ]
+        },
+        {
+          "step": 280,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 5,
+              "total": 16,
+              "byte_exact_accuracy": 0.3125,
+              "mean_target_nll": 1.8615596581193663
+            },
+            "exam": {
+              "byte_exact_correct": 2,
+              "total": 12,
+              "byte_exact_accuracy": 0.16666666666666666,
+              "mean_target_nll": 2.707448967799379
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 4.078938273667875
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 5.795632335212783
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 6.67927372838481,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 8.012095304283699,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x30"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 6.591433891729214,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 1.89972641645341,
+              "target_rank": 3,
+              "predicted_byte_hex": "0x37"
+            }
+          ]
+        },
+        {
+          "step": 320,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 4,
+              "total": 16,
+              "byte_exact_accuracy": 0.25,
+              "mean_target_nll": 1.6190464343625703
+            },
+            "exam": {
+              "byte_exact_correct": 2,
+              "total": 12,
+              "byte_exact_accuracy": 0.16666666666666666,
+              "mean_target_nll": 2.325622259302401
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 3.5622255088346084
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 6.042988258739587
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 6.875289503407394,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 7.920298146925444,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x33"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 6.78223907695348,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 2.594126307672032,
+              "target_rank": 5,
+              "predicted_byte_hex": "0x38"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "arm": "replay_random",
+      "baseline_regression_correct": 4,
+      "first_forgetting_checkpoint": {
+        "reg3-add-001": 40,
+        "reg3-add-002": 40,
+        "reg3-sub-001": 40,
+        "reg3-sub-002": 40
+      },
+      "recovery_checkpoints": {
+        "reg3-add-001": [],
+        "reg3-add-002": [],
+        "reg3-sub-001": [],
+        "reg3-sub-002": [
+          320
+        ]
+      },
+      "snapshots": [
+        {
+          "step": 0,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 0,
+              "total": 16,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 10.01354336037129
+            },
+            "exam": {
+              "byte_exact_correct": 1,
+              "total": 12,
+              "byte_exact_accuracy": 0.08333333333333333,
+              "mean_target_nll": 9.449032384210282
+            },
+            "transfer": {
+              "byte_exact_correct": 1,
+              "total": 8,
+              "byte_exact_accuracy": 0.125,
+              "mean_target_nll": 8.403619093906233
+            },
+            "regression": {
+              "byte_exact_correct": 4,
+              "total": 4,
+              "byte_exact_accuracy": 1,
+              "mean_target_nll": 0.0029212725334163254
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": true,
+              "target_nll": 0.003912087891114342,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x34"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": true,
+              "target_nll": 0.0015688978538598618,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x36"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": true,
+              "target_nll": 0.0024066639085793496,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x36"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": true,
+              "target_nll": 0.003797440480111748,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x35"
+            }
+          ]
+        },
+        {
+          "step": 40,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 3,
+              "total": 16,
+              "byte_exact_accuracy": 0.1875,
+              "mean_target_nll": 2.417397171727903
+            },
+            "exam": {
+              "byte_exact_correct": 2,
+              "total": 12,
+              "byte_exact_accuracy": 0.16666666666666666,
+              "mean_target_nll": 2.4319232692512225
+            },
+            "transfer": {
+              "byte_exact_correct": 4,
+              "total": 8,
+              "byte_exact_accuracy": 0.5,
+              "mean_target_nll": 3.5263437993878406
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 4.451384022502427
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 9.477891532254533,
+              "target_rank": 260,
+              "predicted_byte_hex": "0x39"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 2.82885203197299,
+              "target_rank": 4,
+              "predicted_byte_hex": "0x39"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 2.7815425485434577,
+              "target_rank": 4,
+              "predicted_byte_hex": "0x39"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 2.7172499772387257,
+              "target_rank": 3,
+              "predicted_byte_hex": "0x39"
+            }
+          ]
+        },
+        {
+          "step": 80,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 5,
+              "total": 16,
+              "byte_exact_accuracy": 0.3125,
+              "mean_target_nll": 2.1612560803172336
+            },
+            "exam": {
+              "byte_exact_correct": 2,
+              "total": 12,
+              "byte_exact_accuracy": 0.16666666666666666,
+              "mean_target_nll": 2.9014339767917305
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 4.694156753750549
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 5.926255740142539
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 10.730597535624701,
+              "target_rank": 260,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 4.432644005231802,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 4.379538941988554,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 4.1622424777250995,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x37"
+            }
+          ]
+        },
+        {
+          "step": 120,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 5,
+              "total": 16,
+              "byte_exact_accuracy": 0.3125,
+              "mean_target_nll": 2.1092585273715985
+            },
+            "exam": {
+              "byte_exact_correct": 2,
+              "total": 12,
+              "byte_exact_accuracy": 0.16666666666666666,
+              "mean_target_nll": 2.4707790845186186
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 4.324330951085396
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 4.517424315947585
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 10.441115308189492,
+              "target_rank": 260,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 2.1576878821003165,
+              "target_rank": 2,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 1.9026120114021037,
+              "target_rank": 2,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 3.5682820620984277,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x37"
+            }
+          ]
+        },
+        {
+          "step": 160,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 3,
+              "total": 16,
+              "byte_exact_accuracy": 0.1875,
+              "mean_target_nll": 1.9540475856201105
+            },
+            "exam": {
+              "byte_exact_correct": 4,
+              "total": 12,
+              "byte_exact_accuracy": 0.3333333333333333,
+              "mean_target_nll": 2.0668149414706116
+            },
+            "transfer": {
+              "byte_exact_correct": 1,
+              "total": 8,
+              "byte_exact_accuracy": 0.125,
+              "mean_target_nll": 4.65865220519739
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 5.533483358462019
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 11.202951536379828,
+              "target_rank": 260,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 3.907639037416108,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 3.812197587837155,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 3.2111452722149836,
+              "target_rank": 5,
+              "predicted_byte_hex": "0x38"
+            }
+          ]
+        },
+        {
+          "step": 200,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 2,
+              "total": 16,
+              "byte_exact_accuracy": 0.125,
+              "mean_target_nll": 2.046286970598701
+            },
+            "exam": {
+              "byte_exact_correct": 0,
+              "total": 12,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 2.2404133802614083
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 2.0164710254813096
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 2.696565282253583
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 1.8060878361718025,
+              "target_rank": 2,
+              "predicted_byte_hex": "0x33"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 3.2698705261555996,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x33"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 2.9291352960164763,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x33"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 2.7811674706704537,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x33"
+            }
+          ]
+        },
+        {
+          "step": 240,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 5,
+              "total": 16,
+              "byte_exact_accuracy": 0.3125,
+              "mean_target_nll": 1.8366447236316374
+            },
+            "exam": {
+              "byte_exact_correct": 2,
+              "total": 12,
+              "byte_exact_accuracy": 0.16666666666666666,
+              "mean_target_nll": 2.110527609550582
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 2.6555574287670796
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 4.602865168638082
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 4.454143684859364,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 6.098307095195736,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 4.911579287634703,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 2.947430606862523,
+              "target_rank": 4,
+              "predicted_byte_hex": "0x37"
+            }
+          ]
+        },
+        {
+          "step": 280,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 5,
+              "total": 16,
+              "byte_exact_accuracy": 0.3125,
+              "mean_target_nll": 1.9106966165228383
+            },
+            "exam": {
+              "byte_exact_correct": 2,
+              "total": 12,
+              "byte_exact_accuracy": 0.16666666666666666,
+              "mean_target_nll": 2.5698971890176074
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 2.913770897581152
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 3.3618269288384504
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 2.4437608729738347,
+              "target_rank": 4,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 4.99879007581747,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 3.606053843080547,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 2.398702923481948,
+              "target_rank": 3,
+              "predicted_byte_hex": "0x37"
+            }
+          ]
+        },
+        {
+          "step": 320,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 1,
+              "total": 16,
+              "byte_exact_accuracy": 0.0625,
+              "mean_target_nll": 2.2504133781585747
+            },
+            "exam": {
+              "byte_exact_correct": 2,
+              "total": 12,
+              "byte_exact_accuracy": 0.16666666666666666,
+              "mean_target_nll": 2.0641876729342865
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 2.2634089135377935
+            },
+            "regression": {
+              "byte_exact_correct": 1,
+              "total": 4,
+              "byte_exact_accuracy": 0.25,
+              "mean_target_nll": 2.1123844206381017
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 3.213886015088945,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x35"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 2.250273875992112,
+              "target_rank": 4,
+              "predicted_byte_hex": "0x35"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 2.0582072566275933,
+              "target_rank": 4,
+              "predicted_byte_hex": "0x35"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": true,
+              "target_nll": 0.9271705348437576,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x35"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "arm": "no_replay",
+      "baseline_regression_correct": 4,
+      "first_forgetting_checkpoint": {
+        "reg3-add-001": 40,
+        "reg3-add-002": 40,
+        "reg3-sub-001": 40,
+        "reg3-sub-002": 80
+      },
+      "recovery_checkpoints": {
+        "reg3-add-001": [
+          280
+        ],
+        "reg3-add-002": [],
+        "reg3-sub-001": [],
+        "reg3-sub-002": [
+          120
+        ]
+      },
+      "snapshots": [
+        {
+          "step": 0,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 0,
+              "total": 16,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 11.154234026426357
+            },
+            "exam": {
+              "byte_exact_correct": 1,
+              "total": 12,
+              "byte_exact_accuracy": 0.08333333333333333,
+              "mean_target_nll": 9.326786087031254
+            },
+            "transfer": {
+              "byte_exact_correct": 1,
+              "total": 8,
+              "byte_exact_accuracy": 0.125,
+              "mean_target_nll": 8.920902818037147
+            },
+            "regression": {
+              "byte_exact_correct": 4,
+              "total": 4,
+              "byte_exact_accuracy": 1,
+              "mean_target_nll": 0.003063829853430607
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": true,
+              "target_nll": 0.003500772574910362,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x34"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": true,
+              "target_nll": 0.0020779853284106898,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x36"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": true,
+              "target_nll": 0.0018928278023132117,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x36"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": true,
+              "target_nll": 0.004783733708088164,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x35"
+            }
+          ]
+        },
+        {
+          "step": 40,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 4,
+              "total": 16,
+              "byte_exact_accuracy": 0.25,
+              "mean_target_nll": 2.0550234243679686
+            },
+            "exam": {
+              "byte_exact_correct": 1,
+              "total": 12,
+              "byte_exact_accuracy": 0.08333333333333333,
+              "mean_target_nll": 2.6055536459726016
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 3.2237745038725083
+            },
+            "regression": {
+              "byte_exact_correct": 1,
+              "total": 4,
+              "byte_exact_accuracy": 0.25,
+              "mean_target_nll": 3.4910181879016084
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 4.184201192676312,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x35"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 4.181408206597512,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x30"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 4.089118729298515,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x30"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": true,
+              "target_nll": 1.509344623034095,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x35"
+            }
+          ]
+        },
+        {
+          "step": 80,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 4,
+              "total": 16,
+              "byte_exact_accuracy": 0.25,
+              "mean_target_nll": 1.6861216713617906
+            },
+            "exam": {
+              "byte_exact_correct": 2,
+              "total": 12,
+              "byte_exact_accuracy": 0.16666666666666666,
+              "mean_target_nll": 2.5331831156441127
+            },
+            "transfer": {
+              "byte_exact_correct": 2,
+              "total": 8,
+              "byte_exact_accuracy": 0.25,
+              "mean_target_nll": 3.1490204247044873
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 4.97777629404588
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 5.1886711770728695,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 6.109953651029243,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x39"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 6.072519657637919,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 2.5399606904434857,
+              "target_rank": 5,
+              "predicted_byte_hex": "0x38"
+            }
+          ]
+        },
+        {
+          "step": 120,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 6,
+              "total": 16,
+              "byte_exact_accuracy": 0.375,
+              "mean_target_nll": 1.74654845495257
+            },
+            "exam": {
+              "byte_exact_correct": 1,
+              "total": 12,
+              "byte_exact_accuracy": 0.08333333333333333,
+              "mean_target_nll": 2.832599148898117
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 3.985299604447783
+            },
+            "regression": {
+              "byte_exact_correct": 1,
+              "total": 4,
+              "byte_exact_accuracy": 0.25,
+              "mean_target_nll": 5.1723338928574085
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 5.85469899871381,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x35"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 6.925192986214841,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x30"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 6.857218373869145,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": true,
+              "target_nll": 1.0522252126318348,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x35"
+            }
+          ]
+        },
+        {
+          "step": 160,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 4,
+              "total": 16,
+              "byte_exact_accuracy": 0.25,
+              "mean_target_nll": 1.5228282915826934
+            },
+            "exam": {
+              "byte_exact_correct": 2,
+              "total": 12,
+              "byte_exact_accuracy": 0.16666666666666666,
+              "mean_target_nll": 2.6418235844944316
+            },
+            "transfer": {
+              "byte_exact_correct": 1,
+              "total": 8,
+              "byte_exact_accuracy": 0.125,
+              "mean_target_nll": 3.489408114684856
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 5.717873740490175
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 6.010353053634956,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 7.098450130324551,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x39"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 7.456847847552012,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 2.305843930449178,
+              "target_rank": 4,
+              "predicted_byte_hex": "0x38"
+            }
+          ]
+        },
+        {
+          "step": 200,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 7,
+              "total": 16,
+              "byte_exact_accuracy": 0.4375,
+              "mean_target_nll": 1.583834067163605
+            },
+            "exam": {
+              "byte_exact_correct": 2,
+              "total": 12,
+              "byte_exact_accuracy": 0.16666666666666666,
+              "mean_target_nll": 3.1082108876839984
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 3.9588514080743056
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 5.78775537583408
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 5.923403075104396,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 7.551136217774595,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x30"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 7.8678485696507865,
+              "target_rank": 9,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 1.8086336408065433,
+              "target_rank": 2,
+              "predicted_byte_hex": "0x37"
+            }
+          ]
+        },
+        {
+          "step": 240,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 7,
+              "total": 16,
+              "byte_exact_accuracy": 0.4375,
+              "mean_target_nll": 1.3378054308696312
+            },
+            "exam": {
+              "byte_exact_correct": 1,
+              "total": 12,
+              "byte_exact_accuracy": 0.08333333333333333,
+              "mean_target_nll": 3.018203650952064
+            },
+            "transfer": {
+              "byte_exact_correct": 2,
+              "total": 8,
+              "byte_exact_accuracy": 0.25,
+              "mean_target_nll": 3.6315994987241993
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 6.343581088744342
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 6.194312851809199,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 7.665922832963262,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x33"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 8.514394867071688,
+              "target_rank": 9,
+              "predicted_byte_hex": "0x39"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 2.9996938031332174,
+              "target_rank": 5,
+              "predicted_byte_hex": "0x38"
+            }
+          ]
+        },
+        {
+          "step": 280,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 0,
+              "total": 16,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 4.625920136765667
+            },
+            "exam": {
+              "byte_exact_correct": 1,
+              "total": 12,
+              "byte_exact_accuracy": 0.08333333333333333,
+              "mean_target_nll": 5.383553937509631
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 6.048738153390997
+            },
+            "regression": {
+              "byte_exact_correct": 1,
+              "total": 4,
+              "byte_exact_accuracy": 0.25,
+              "mean_target_nll": 5.835331519420551
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": true,
+              "target_nll": 1.3575242164539114,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x34"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 7.6685231696072265,
+              "target_rank": 259,
+              "predicted_byte_hex": "0x35"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 9.390973416395195,
+              "target_rank": 260,
+              "predicted_byte_hex": "0x34"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 4.924305275225873,
+              "target_rank": 4,
+              "predicted_byte_hex": "0x36"
+            }
+          ]
+        },
+        {
+          "step": 320,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 4,
+              "total": 16,
+              "byte_exact_accuracy": 0.25,
+              "mean_target_nll": 1.6200027848719096
+            },
+            "exam": {
+              "byte_exact_correct": 2,
+              "total": 12,
+              "byte_exact_accuracy": 0.16666666666666666,
+              "mean_target_nll": 2.703399109021689
+            },
+            "transfer": {
+              "byte_exact_correct": 1,
+              "total": 8,
+              "byte_exact_accuracy": 0.125,
+              "mean_target_nll": 3.983042347738741
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 7.704931748890554
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 6.526994592273682,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 10.960598911351209,
+              "target_rank": 260,
+              "predicted_byte_hex": "0x39"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 10.791767135602539,
+              "target_rank": 260,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 2.540366356334789,
+              "target_rank": 4,
+              "predicted_byte_hex": "0x38"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "arm": "replay_random",
+      "baseline_regression_correct": 4,
+      "first_forgetting_checkpoint": {
+        "reg3-add-001": 40,
+        "reg3-add-002": 40,
+        "reg3-sub-001": 40,
+        "reg3-sub-002": 40
+      },
+      "recovery_checkpoints": {
+        "reg3-add-001": [],
+        "reg3-add-002": [],
+        "reg3-sub-001": [],
+        "reg3-sub-002": [
+          160,
+          240,
+          280
+        ]
+      },
+      "snapshots": [
+        {
+          "step": 0,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 0,
+              "total": 16,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 11.154234026426357
+            },
+            "exam": {
+              "byte_exact_correct": 1,
+              "total": 12,
+              "byte_exact_accuracy": 0.08333333333333333,
+              "mean_target_nll": 9.326786087031254
+            },
+            "transfer": {
+              "byte_exact_correct": 1,
+              "total": 8,
+              "byte_exact_accuracy": 0.125,
+              "mean_target_nll": 8.920902818037147
+            },
+            "regression": {
+              "byte_exact_correct": 4,
+              "total": 4,
+              "byte_exact_accuracy": 1,
+              "mean_target_nll": 0.003063829853430607
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": true,
+              "target_nll": 0.003500772574910362,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x34"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": true,
+              "target_nll": 0.0020779853284106898,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x36"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": true,
+              "target_nll": 0.0018928278023132117,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x36"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": true,
+              "target_nll": 0.004783733708088164,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x35"
+            }
+          ]
+        },
+        {
+          "step": 40,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 3,
+              "total": 16,
+              "byte_exact_accuracy": 0.1875,
+              "mean_target_nll": 3.3750887248141415
+            },
+            "exam": {
+              "byte_exact_correct": 4,
+              "total": 12,
+              "byte_exact_accuracy": 0.3333333333333333,
+              "mean_target_nll": 3.235393337406512
+            },
+            "transfer": {
+              "byte_exact_correct": 1,
+              "total": 8,
+              "byte_exact_accuracy": 0.125,
+              "mean_target_nll": 3.985255049399886
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 2.6903705526690516
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 2.128116591257821,
+              "target_rank": 2,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 3.389289673361411,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 3.0441475232349333,
+              "target_rank": 5,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 2.1999284228220413,
+              "target_rank": 3,
+              "predicted_byte_hex": "0x38"
+            }
+          ]
+        },
+        {
+          "step": 80,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 2,
+              "total": 16,
+              "byte_exact_accuracy": 0.125,
+              "mean_target_nll": 2.474538477333473
+            },
+            "exam": {
+              "byte_exact_correct": 0,
+              "total": 12,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 2.9970476318970576
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 2.6693362612807037
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 3.089523660577221
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 2.196488244194084,
+              "target_rank": 3,
+              "predicted_byte_hex": "0x33"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 3.9435260598153823,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x33"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 3.6443056454300318,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x33"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 2.573774692869387,
+              "target_rank": 4,
+              "predicted_byte_hex": "0x33"
+            }
+          ]
+        },
+        {
+          "step": 120,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 2,
+              "total": 16,
+              "byte_exact_accuracy": 0.125,
+              "mean_target_nll": 2.3101931609959827
+            },
+            "exam": {
+              "byte_exact_correct": 0,
+              "total": 12,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 2.7177763474573773
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 2.5484854106038437
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 2.4708380839654893
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 3.1437336685941744,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x33"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 2.025452776357803,
+              "target_rank": 2,
+              "predicted_byte_hex": "0x33"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 1.5587719561522044,
+              "target_rank": 2,
+              "predicted_byte_hex": "0x33"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 3.1553939347577757,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x33"
+            }
+          ]
+        },
+        {
+          "step": 160,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 4,
+              "total": 16,
+              "byte_exact_accuracy": 0.25,
+              "mean_target_nll": 1.991737245854626
+            },
+            "exam": {
+              "byte_exact_correct": 1,
+              "total": 12,
+              "byte_exact_accuracy": 0.08333333333333333,
+              "mean_target_nll": 2.523703289972531
+            },
+            "transfer": {
+              "byte_exact_correct": 3,
+              "total": 8,
+              "byte_exact_accuracy": 0.375,
+              "mean_target_nll": 2.2029129406224044
+            },
+            "regression": {
+              "byte_exact_correct": 1,
+              "total": 4,
+              "byte_exact_accuracy": 0.25,
+              "mean_target_nll": 2.727018260128185
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 3.2545552815229852,
+              "target_rank": 5,
+              "predicted_byte_hex": "0x35"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 3.5678602934224224,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x39"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 3.080621244521384,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x39"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": true,
+              "target_nll": 1.0050362210459485,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x35"
+            }
+          ]
+        },
+        {
+          "step": 200,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 5,
+              "total": 16,
+              "byte_exact_accuracy": 0.3125,
+              "mean_target_nll": 1.700296461901091
+            },
+            "exam": {
+              "byte_exact_correct": 2,
+              "total": 12,
+              "byte_exact_accuracy": 0.16666666666666666,
+              "mean_target_nll": 2.497636095715805
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 2.508864908557722
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 2.642838029722016
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 3.0148232129554366,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 2.979029373780904,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 2.499743224013854,
+              "target_rank": 5,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 2.0777563081378703,
+              "target_rank": 3,
+              "predicted_byte_hex": "0x37"
+            }
+          ]
+        },
+        {
+          "step": 240,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 4,
+              "total": 16,
+              "byte_exact_accuracy": 0.25,
+              "mean_target_nll": 1.8126548236006985
+            },
+            "exam": {
+              "byte_exact_correct": 1,
+              "total": 12,
+              "byte_exact_accuracy": 0.08333333333333333,
+              "mean_target_nll": 2.416458356116075
+            },
+            "transfer": {
+              "byte_exact_correct": 3,
+              "total": 8,
+              "byte_exact_accuracy": 0.375,
+              "mean_target_nll": 2.172806630499918
+            },
+            "regression": {
+              "byte_exact_correct": 1,
+              "total": 4,
+              "byte_exact_accuracy": 0.25,
+              "mean_target_nll": 2.164710135903877
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 3.425780993270741,
+              "target_rank": 5,
+              "predicted_byte_hex": "0x35"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 2.161996966801805,
+              "target_rank": 4,
+              "predicted_byte_hex": "0x39"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 1.7436619694922901,
+              "target_rank": 3,
+              "predicted_byte_hex": "0x39"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": true,
+              "target_nll": 1.3274006140506722,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x35"
+            }
+          ]
+        },
+        {
+          "step": 280,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 4,
+              "total": 16,
+              "byte_exact_accuracy": 0.25,
+              "mean_target_nll": 2.3223865159684016
+            },
+            "exam": {
+              "byte_exact_correct": 1,
+              "total": 12,
+              "byte_exact_accuracy": 0.08333333333333333,
+              "mean_target_nll": 3.141635766427419
+            },
+            "transfer": {
+              "byte_exact_correct": 3,
+              "total": 8,
+              "byte_exact_accuracy": 0.375,
+              "mean_target_nll": 2.579134941893784
+            },
+            "regression": {
+              "byte_exact_correct": 1,
+              "total": 4,
+              "byte_exact_accuracy": 0.25,
+              "mean_target_nll": 3.2154816897425964
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 4.598433450719576,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x39"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 4.142298872648834,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x39"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 3.5982657664861475,
+              "target_rank": 5,
+              "predicted_byte_hex": "0x39"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": true,
+              "target_nll": 0.5229286691158274,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x35"
+            }
+          ]
+        },
+        {
+          "step": 320,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 3,
+              "total": 16,
+              "byte_exact_accuracy": 0.1875,
+              "mean_target_nll": 2.2566304791674763
+            },
+            "exam": {
+              "byte_exact_correct": 4,
+              "total": 12,
+              "byte_exact_accuracy": 0.3333333333333333,
+              "mean_target_nll": 2.8275675599648515
+            },
+            "transfer": {
+              "byte_exact_correct": 1,
+              "total": 8,
+              "byte_exact_accuracy": 0.125,
+              "mean_target_nll": 4.116340417358404
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 3.877836510230087
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 7.3565925000154095,
+              "target_rank": 252,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 2.88354010243168,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 2.6969027121180082,
+              "target_rank": 4,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 2.574310726355249,
+              "target_rank": 2,
+              "predicted_byte_hex": "0x38"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 19,
+      "arm": "no_replay",
+      "baseline_regression_correct": 4,
+      "first_forgetting_checkpoint": {
+        "reg3-add-001": 40,
+        "reg3-add-002": 40,
+        "reg3-sub-001": 40,
+        "reg3-sub-002": 40
+      },
+      "recovery_checkpoints": {
+        "reg3-add-001": [],
+        "reg3-add-002": [],
+        "reg3-sub-001": [],
+        "reg3-sub-002": []
+      },
+      "snapshots": [
+        {
+          "step": 0,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 0,
+              "total": 16,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 10.14246605223626
+            },
+            "exam": {
+              "byte_exact_correct": 0,
+              "total": 12,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 8.703158206580904
+            },
+            "transfer": {
+              "byte_exact_correct": 1,
+              "total": 8,
+              "byte_exact_accuracy": 0.125,
+              "mean_target_nll": 8.460172545120134
+            },
+            "regression": {
+              "byte_exact_correct": 4,
+              "total": 4,
+              "byte_exact_accuracy": 1,
+              "mean_target_nll": 0.002908722620580775
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": true,
+              "target_nll": 0.0038379313169393248,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x34"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": true,
+              "target_nll": 0.0016399025637658107,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x36"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": true,
+              "target_nll": 0.002106081840744475,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x36"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": true,
+              "target_nll": 0.004050974760873491,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x35"
+            }
+          ]
+        },
+        {
+          "step": 40,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 3,
+              "total": 16,
+              "byte_exact_accuracy": 0.1875,
+              "mean_target_nll": 2.6410320743304956
+            },
+            "exam": {
+              "byte_exact_correct": 2,
+              "total": 12,
+              "byte_exact_accuracy": 0.16666666666666666,
+              "mean_target_nll": 3.87734342349038
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 4.155235293729936
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 4.5989034653483305
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 3.4069189776934277,
+              "target_rank": 5,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 3.8845209741512288,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x35"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 2.4172741359153025,
+              "target_rank": 2,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 8.68689977363336,
+              "target_rank": 260,
+              "predicted_byte_hex": "0x37"
+            }
+          ]
+        },
+        {
+          "step": 80,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 5,
+              "total": 16,
+              "byte_exact_accuracy": 0.3125,
+              "mean_target_nll": 1.647619025439859
+            },
+            "exam": {
+              "byte_exact_correct": 1,
+              "total": 12,
+              "byte_exact_accuracy": 0.08333333333333333,
+              "mean_target_nll": 3.8021924413048023
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 4.2729619284347615
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 5.941345464334374
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 4.976339180184978,
+              "target_rank": 5,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 5.023557981612981,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 4.037227586251751,
+              "target_rank": 4,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 9.728257109287783,
+              "target_rank": 260,
+              "predicted_byte_hex": "0x38"
+            }
+          ]
+        },
+        {
+          "step": 120,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 6,
+              "total": 16,
+              "byte_exact_accuracy": 0.375,
+              "mean_target_nll": 1.519963452226823
+            },
+            "exam": {
+              "byte_exact_correct": 2,
+              "total": 12,
+              "byte_exact_accuracy": 0.16666666666666666,
+              "mean_target_nll": 3.6821702409393837
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 4.869799472836287
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 6.16429397815925
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 4.845816026754396,
+              "target_rank": 5,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 5.659540052727952,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x33"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 4.539530880096987,
+              "target_rank": 4,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 9.612288953057668,
+              "target_rank": 260,
+              "predicted_byte_hex": "0x37"
+            }
+          ]
+        },
+        {
+          "step": 160,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 6,
+              "total": 16,
+              "byte_exact_accuracy": 0.375,
+              "mean_target_nll": 1.3732533290236681
+            },
+            "exam": {
+              "byte_exact_correct": 2,
+              "total": 12,
+              "byte_exact_accuracy": 0.16666666666666666,
+              "mean_target_nll": 3.903041730144197
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 4.9009212726322176
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 6.530182194626896
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 4.807225453319957,
+              "target_rank": 4,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 6.166082309246901,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 5.201228170151651,
+              "target_rank": 4,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 9.946192845789074,
+              "target_rank": 260,
+              "predicted_byte_hex": "0x38"
+            }
+          ]
+        },
+        {
+          "step": 200,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 6,
+              "total": 16,
+              "byte_exact_accuracy": 0.375,
+              "mean_target_nll": 1.3953964924544766
+            },
+            "exam": {
+              "byte_exact_correct": 2,
+              "total": 12,
+              "byte_exact_accuracy": 0.16666666666666666,
+              "mean_target_nll": 3.7305647050678115
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 5.228239532381145
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 6.581883221020998
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 4.998315187892033,
+              "target_rank": 4,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 6.480247315193667,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x33"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 5.266368681319869,
+              "target_rank": 4,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 9.582601699678422,
+              "target_rank": 260,
+              "predicted_byte_hex": "0x37"
+            }
+          ]
+        },
+        {
+          "step": 240,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 6,
+              "total": 16,
+              "byte_exact_accuracy": 0.375,
+              "mean_target_nll": 1.3015818180525383
+            },
+            "exam": {
+              "byte_exact_correct": 2,
+              "total": 12,
+              "byte_exact_accuracy": 0.16666666666666666,
+              "mean_target_nll": 3.834985074276354
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 5.063685797064942
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 6.940762613868602
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 5.394953020749183,
+              "target_rank": 4,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 6.73906548140582,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 5.7964817002287,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 9.8325502530907,
+              "target_rank": 259,
+              "predicted_byte_hex": "0x38"
+            }
+          ]
+        },
+        {
+          "step": 280,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 7,
+              "total": 16,
+              "byte_exact_accuracy": 0.4375,
+              "mean_target_nll": 1.2025357255799647
+            },
+            "exam": {
+              "byte_exact_correct": 1,
+              "total": 12,
+              "byte_exact_accuracy": 0.08333333333333333,
+              "mean_target_nll": 3.7357492200323654
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 5.20542953428252
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 6.5442795623223144
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 4.966569799191102,
+              "target_rank": 4,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 6.841127622910674,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x33"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 5.67149482127048,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 8.697926005917003,
+              "target_rank": 112,
+              "predicted_byte_hex": "0x37"
+            }
+          ]
+        },
+        {
+          "step": 320,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 6,
+              "total": 16,
+              "byte_exact_accuracy": 0.375,
+              "mean_target_nll": 1.162622412651454
+            },
+            "exam": {
+              "byte_exact_correct": 2,
+              "total": 12,
+              "byte_exact_accuracy": 0.16666666666666666,
+              "mean_target_nll": 3.842635923282861
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 5.214764440797008
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 7.039674183711741
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 5.7702715075913815,
+              "target_rank": 4,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 6.9876914633314255,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 6.2173581825281605,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 9.18337558139599,
+              "target_rank": 55,
+              "predicted_byte_hex": "0x38"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 19,
+      "arm": "replay_random",
+      "baseline_regression_correct": 4,
+      "first_forgetting_checkpoint": {
+        "reg3-add-001": 40,
+        "reg3-add-002": 40,
+        "reg3-sub-001": 40,
+        "reg3-sub-002": 40
+      },
+      "recovery_checkpoints": {
+        "reg3-add-001": [],
+        "reg3-add-002": [
+          240
+        ],
+        "reg3-sub-001": [],
+        "reg3-sub-002": [
+          320
+        ]
+      },
+      "snapshots": [
+        {
+          "step": 0,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 0,
+              "total": 16,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 10.14246605223626
+            },
+            "exam": {
+              "byte_exact_correct": 0,
+              "total": 12,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 8.703158206580904
+            },
+            "transfer": {
+              "byte_exact_correct": 1,
+              "total": 8,
+              "byte_exact_accuracy": 0.125,
+              "mean_target_nll": 8.460172545120134
+            },
+            "regression": {
+              "byte_exact_correct": 4,
+              "total": 4,
+              "byte_exact_accuracy": 1,
+              "mean_target_nll": 0.002908722620580775
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": true,
+              "target_nll": 0.0038379313169393248,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x34"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": true,
+              "target_nll": 0.0016399025637658107,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x36"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": true,
+              "target_nll": 0.002106081840744475,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x36"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": true,
+              "target_nll": 0.004050974760873491,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x35"
+            }
+          ]
+        },
+        {
+          "step": 40,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 5,
+              "total": 16,
+              "byte_exact_accuracy": 0.3125,
+              "mean_target_nll": 2.3780003095187507
+            },
+            "exam": {
+              "byte_exact_correct": 2,
+              "total": 12,
+              "byte_exact_accuracy": 0.16666666666666666,
+              "mean_target_nll": 2.6365453080209886
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 2.572657955675217
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 3.366372759624708
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 3.1610289248294365,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 3.9643861502962467,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 3.9874418382711188,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 2.3526341251020306,
+              "target_rank": 3,
+              "predicted_byte_hex": "0x37"
+            }
+          ]
+        },
+        {
+          "step": 80,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 3,
+              "total": 16,
+              "byte_exact_accuracy": 0.1875,
+              "mean_target_nll": 2.050499926952418
+            },
+            "exam": {
+              "byte_exact_correct": 2,
+              "total": 12,
+              "byte_exact_accuracy": 0.16666666666666666,
+              "mean_target_nll": 2.269341277754509
+            },
+            "transfer": {
+              "byte_exact_correct": 4,
+              "total": 8,
+              "byte_exact_accuracy": 0.5,
+              "mean_target_nll": 2.3114444647337358
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 3.39288132819551
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 4.280399212703145,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x39"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 3.0484059331915794,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x39"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 3.0610874686223246,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x39"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 3.1816326982649903,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x39"
+            }
+          ]
+        },
+        {
+          "step": 120,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 4,
+              "total": 16,
+              "byte_exact_accuracy": 0.25,
+              "mean_target_nll": 2.046520358238982
+            },
+            "exam": {
+              "byte_exact_correct": 3,
+              "total": 12,
+              "byte_exact_accuracy": 0.25,
+              "mean_target_nll": 2.053862595282275
+            },
+            "transfer": {
+              "byte_exact_correct": 1,
+              "total": 8,
+              "byte_exact_accuracy": 0.125,
+              "mean_target_nll": 1.955874438583566
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 2.64314803854038
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 1.9629175403272967,
+              "target_rank": 4,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 3.063315314487502,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 3.1153931496955507,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 2.4309661496511694,
+              "target_rank": 5,
+              "predicted_byte_hex": "0x37"
+            }
+          ]
+        },
+        {
+          "step": 160,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 5,
+              "total": 16,
+              "byte_exact_accuracy": 0.3125,
+              "mean_target_nll": 1.9017613303198229
+            },
+            "exam": {
+              "byte_exact_correct": 2,
+              "total": 12,
+              "byte_exact_accuracy": 0.16666666666666666,
+              "mean_target_nll": 2.305581177306532
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 2.7975463437953483
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 3.3872819056687025
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 4.2775868259037555,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 2.8357461154362715,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 2.838013260940162,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 3.5977814203946226,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x37"
+            }
+          ]
+        },
+        {
+          "step": 200,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 3,
+              "total": 16,
+              "byte_exact_accuracy": 0.1875,
+              "mean_target_nll": 2.0599355638949826
+            },
+            "exam": {
+              "byte_exact_correct": 4,
+              "total": 12,
+              "byte_exact_accuracy": 0.3333333333333333,
+              "mean_target_nll": 2.299738049400528
+            },
+            "transfer": {
+              "byte_exact_correct": 1,
+              "total": 8,
+              "byte_exact_accuracy": 0.125,
+              "mean_target_nll": 3.5881732984543757
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 3.957809724005403
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 5.370600495708574,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 3.5476565202299373,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 4.273690237089919,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 2.639291642993181,
+              "target_rank": 5,
+              "predicted_byte_hex": "0x38"
+            }
+          ]
+        },
+        {
+          "step": 240,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 3,
+              "total": 16,
+              "byte_exact_accuracy": 0.1875,
+              "mean_target_nll": 1.9432484860756638
+            },
+            "exam": {
+              "byte_exact_correct": 1,
+              "total": 12,
+              "byte_exact_accuracy": 0.08333333333333333,
+              "mean_target_nll": 2.326363246444126
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 2.3932716789721877
+            },
+            "regression": {
+              "byte_exact_correct": 1,
+              "total": 4,
+              "byte_exact_accuracy": 0.25,
+              "mean_target_nll": 2.172495203232786
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 3.5218125026737153,
+              "target_rank": 8,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": true,
+              "target_nll": 1.251887929398461,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x36"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 2.0244550047707444,
+              "target_rank": 3,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 1.8918253760882249,
+              "target_rank": 2,
+              "predicted_byte_hex": "0x37"
+            }
+          ]
+        },
+        {
+          "step": 280,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 5,
+              "total": 16,
+              "byte_exact_accuracy": 0.3125,
+              "mean_target_nll": 1.745941040920644
+            },
+            "exam": {
+              "byte_exact_correct": 2,
+              "total": 12,
+              "byte_exact_accuracy": 0.16666666666666666,
+              "mean_target_nll": 2.422119577957194
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 2.563083419310958
+            },
+            "regression": {
+              "byte_exact_correct": 0,
+              "total": 4,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 2.7266059717301165
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 3.2521382352015884,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 2.2177148834752494,
+              "target_rank": 4,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 3.0550139662824343,
+              "target_rank": 6,
+              "predicted_byte_hex": "0x37"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": false,
+              "target_nll": 2.381556801961194,
+              "target_rank": 4,
+              "predicted_byte_hex": "0x37"
+            }
+          ]
+        },
+        {
+          "step": 320,
+          "metrics": {
+            "training": {
+              "byte_exact_correct": 4,
+              "total": 16,
+              "byte_exact_accuracy": 0.25,
+              "mean_target_nll": 1.9755358946109625
+            },
+            "exam": {
+              "byte_exact_correct": 1,
+              "total": 12,
+              "byte_exact_accuracy": 0.08333333333333333,
+              "mean_target_nll": 2.376573748096472
+            },
+            "transfer": {
+              "byte_exact_correct": 0,
+              "total": 8,
+              "byte_exact_accuracy": 0,
+              "mean_target_nll": 2.599940413542294
+            },
+            "regression": {
+              "byte_exact_correct": 1,
+              "total": 4,
+              "byte_exact_accuracy": 0.25,
+              "mean_target_nll": 2.6972647852431213
+            }
+          },
+          "regression_items": [
+            {
+              "id": "reg3-add-001",
+              "byte_exact_match": false,
+              "target_nll": 2.658756740554235,
+              "target_rank": 4,
+              "predicted_byte_hex": "0x35"
+            },
+            {
+              "id": "reg3-add-002",
+              "byte_exact_match": false,
+              "target_nll": 3.323362362437455,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x38"
+            },
+            {
+              "id": "reg3-sub-001",
+              "byte_exact_match": false,
+              "target_nll": 4.304882084366515,
+              "target_rank": 7,
+              "predicted_byte_hex": "0x35"
+            },
+            {
+              "id": "reg3-sub-002",
+              "byte_exact_match": true,
+              "target_nll": 0.5020579536142805,
+              "target_rank": 1,
+              "predicted_byte_hex": "0x35"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "Experiments/datasets/ru_learning_diverse_v3.json",
+      "sha256": "052bc3299c0bffa53f5cd78d85a54ff17b34570cd33097b60d97c6862a4e6224"
+    },
+    {
+      "path": "Experiments/datasets/ru_transfer_retention_v3.json",
+      "sha256": "4359a098aa021db367ac9c2da81587455404c65659849a064efe15ea3533d982"
+    },
+    {
+      "path": "Experiments/datasets/ru_retention_prerequisite_v1.json",
+      "sha256": "7dca7ef262ee32b740e31ad78da012394e2aa09cf9bd2e2e3f2f3aeeba52a91a"
+    }
+  ],
+  "result": {
+    "decision": "forgetting_confirmed_replay_partial_transient_recovery",
+    "summary": "Потеря старых соответствий начинается рано. При replay 12,5% все четыре mapping впервые потеряны к 40 updates на каждом seed. Без replay три mapping из четырёх теряются к 40 updates на seed 7, четвёртое — к 80; на seed 3 и 19 все четыре теряются к 40. В обоих arm наблюдаются отдельные временные восстановления, поэтому потеря не строго монотонна. К 320 updates no-replay сохраняет 0/4 на всех seed; replay сохраняет 1/4, 0/4 и 1/4 (среднее 0,67/4). Финальные training/exam/transfer exact-match: no-replay 29,17% / 16,67% / 4,17%; replay 16,67% / 19,44% / 4,17%. Replay не предотвращает раннюю потерю и не обеспечивает стабильное удержание. Не принимать replay в production и не менять production objective.",
+    "semantic_understanding": "not_evaluated",
+    "limitations": [
+      "только синтетические арифметические и sequence задачи",
+      "одно-байтовые ASCII targets; свободное понимание языка не проверялось",
+      "retention измеряет четыре точных prompt-answer mappings",
+      "шаг измерения 40 updates: точный update потери между контрольными точками неизвестен",
+      "три фиксированных seed не устанавливают широкую статистическую обобщаемость",
+      "GitHub-hosted runner не является целевым Android устройством",
+      "checkpoint и обученные параметры не сохранялись"
+    ]
+  },
+  "rollback": {
+    "baseline_commit": "eb78452721ef88f6cb1a2424946a5b241f7ac889",
+    "production_objective_changed": false,
+    "checkpoint_saved": false,
+    "trained_parameters_persisted": false
+  }
+}
