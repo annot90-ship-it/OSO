@@ -7,7 +7,7 @@
 | Поле | Значение |
 |---|---|
 | Версия проекта | 0.19.0 |
-| Статус | Подготовлен изолированный A/B objective probe; EXP-019-001 ожидает запуска; сохранённые обученные веса отсутствуют |
+| Статус | A/B objective probe завершён; EXP-019-001: 107/107 тестов; full-sequence mean 0/8, 0/8, 0/6; target-only mask 5/8, 0/8, 1/6; веса не сохранялись |
 | Версия модели | Нет |
 | Базовые веса | Не выбраны |
 | Адаптеры | Нет |
@@ -73,4 +73,4 @@
 
 | 0.18.0 | 2026-12-31 | ca47f1f7e7888310a1b39f4c35a064f9393699e0 | `Core/ozo_diagnostics.py`, 5 unit-тестов, opt-in `Tools/run_ozo_byte_diagnostic.py` и GitHub Actions; EXP-017-002: CI 53031798292, 103/103 теста; toy ASCII target probability 0.00339→0.98545, rank 213→1; полный корпус 0/8, 0/8, 0/6; веса не сохраняются | Диагностическая исследовательская версия, не релиз модели |
 
-| 0.19.0 | 2026-12-31 | 4534936283c9cd40ef3fc2cb1ede56e5655f8823 | `Core/ozo_objective_probe.py`, 4 unit-теста, opt-in `Tools/run_ozo_objective_ab.py`; A/B full-sequence mean vs target-only mask; эксперимент ожидает запуска; веса не сохраняются | Исследовательская версия objective comparison, не релиз модели |
+| 0.19.0 | 2026-12-31 | 4534936283c9cd40ef3fc2cb1ede56e5655f8823 | `Core/ozo_objective_probe.py`, 4 unit-теста, opt-in `Tools/run_ozo_objective_ab.py`; A/B full-sequence mean vs target-only mask; CI run 53032971258, 107/107 тестов; target-only accuracy training 5/8, exam 0/8, transfer 1/6; веса не сохраняются | Исследовательская версия objective comparison, не релиз модели |
