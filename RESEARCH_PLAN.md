@@ -178,9 +178,13 @@ CI run `53035419774`, 113/113 unit-тестов. Target-only exact-match: traini
 ## Этап 5B — защита ранее выученных навыков (0.22.0)
 - [x] Добавлен отдельный runner `Tools/run_ozo_replay_retention.py` и тесты расписания replay.
 - [x] Подготовлен opt-in CI запуск с тремя seed и неизменными v3 корпусами.
-- [ ] Проверить baseline и сравнить replay/no-replay при одинаковых 320 main updates; replay ratio 25%.
-- [ ] Проверить training, exam, transfer и regression exact-match/NLL.
-- [ ] Зафиксировать per-seed результаты в `Experiments/Registry/EXP-022-001.json`.
-- [ ] Не менять production objective и не сохранять параметры/checkpoint.
+- [x] Проверить baseline и сравнить replay/no-replay при одинаковых 320 main updates; replay ratio 25%.
+- [x] Проверить training, exam, transfer и regression exact-match/NLL.
+- [x] Зафиксировать результаты и агрегированные per-seed retention в `Experiments/Registry/EXP-022-001.json`.
+- [x] Не менять production objective и не сохранять параметры/checkpoint.
 
 Гипотеза: replay 25% warm-up примеров в фиксированном бюджете обновлений уменьшит забывание старых prompt-answer mappings. Контроль no-replay получает тот же общий бюджет updates, полностью из нового curriculum. Replay arm получает 240 curriculum + 80 replay updates. Тест не доказывает семантическое понимание.
+
+
+### Результат EXP-022-001
+CI run `53038743382`: success, 116/116 unit-тестов. На каждом seed baseline был 4/4. При равном бюджете 320 main updates no-replay сохранил 0/4 в среднем (все seed 0/4), replay 25% сохранил в среднем 2/4 (медиана 3/4, диапазон 0–3/4). Средний training exact-match: 29,17% без replay против 14,58% с replay; exam 16,67% против 11,11%; transfer 4,17% в обоих вариантах. Replay уменьшил забывание, но не сохранил все mapping на каждом seed и снизил качество на training/exam. Решение: не переносить replay в production; изучить компромисс отдельно. Семантическое понимание не оценивалось. Параметры/checkpoint не сохранялись. Registry: `Experiments/Registry/EXP-022-001.json`.
