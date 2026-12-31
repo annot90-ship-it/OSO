@@ -1,6 +1,6 @@
 import unittest
 
-from Tools.run_ozo_replay_retention import make_schedule
+from Tools.run_ozo_replay_retention import make_schedule, make_spread_schedule
 
 
 class OzoReplayRetentionTests(unittest.TestCase):
@@ -19,6 +19,18 @@ class OzoReplayRetentionTests(unittest.TestCase):
         self.assertEqual(len(schedule), 320)
         self.assertEqual(sum(kind == "replay" for kind, _ in schedule), 40)
         self.assertEqual(sum(kind == "curriculum" for kind, _ in schedule), 280)
+
+    def test_spread_schedule_distributes_replay_across_full_budget(self):
+        training = [{"id": f"t{i}"} for i in range(4)]
+        replay = [{"id": f"r{i}"} for i in range(2)]
+        schedule = make_spread_schedule(training, replay, 320, 0.125)
+        replay_positions = [i for i, (kind, _) in enumerate(schedule) if kind == "replay"]
+        self.assertEqual(len(schedule), 320)
+        self.assertEqual(len(replay_positions), 40)
+        self.assertEqual(sum(kind == "curriculum" for kind, _ in schedule), 280)
+        self.assertEqual([b - a for a, b in zip(replay_positions, replay_positions[1:])], [8] * 39)
+        self.assertEqual(replay_positions[0], 7)
+        self.assertEqual(replay_positions[-1], 319)
 
     def test_replay_schedule_is_deterministic_for_seed(self):
         training = [{"id": "t1"}, {"id": "t2"}]
