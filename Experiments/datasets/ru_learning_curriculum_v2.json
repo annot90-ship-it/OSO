@@ -1,0 +1,138 @@
+{
+  "format_version": 1,
+  "dataset_id": "oso-ru-arithmetic-curriculum-v2",
+  "language": "ru",
+  "provenance": "Авторские синтетические задания OSO, созданные для проверки генерации и переноса. Внешние источники не использовались. Учебные и экзаменационные задания разделены по ID и формулировкам.",
+  "training": [
+    {
+      "id": "tr2-add-001",
+      "skill": "arithmetic_addition",
+      "prompt": "Сложи 8 и 1.",
+      "target": "9",
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "tr2-add-002",
+      "skill": "arithmetic_addition",
+      "prompt": "Сколько будет 6 плюс 2?",
+      "target": "8",
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "tr2-sub-001",
+      "skill": "arithmetic_subtraction",
+      "prompt": "Вычти 4 из 9.",
+      "target": "5",
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "tr2-sub-002",
+      "skill": "arithmetic_subtraction",
+      "prompt": "Найди разность чисел 7 и 3.",
+      "target": "4",
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "tr2-mul-001",
+      "skill": "arithmetic_multiplication",
+      "prompt": "Умножь 2 на 3.",
+      "target": "6",
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "tr2-mul-002",
+      "skill": "arithmetic_multiplication",
+      "prompt": "Сколько получится: пять умножить на один?",
+      "target": "5",
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "tr2-seq-001",
+      "skill": "sequence_reasoning",
+      "prompt": "Продолжи ряд нечётных чисел: 1, 3, 5, 7.",
+      "target": "9",
+      "source": "synthetic-authored"
+    },
+    {
+      "id": "tr2-seq-002",
+      "skill": "sequence_reasoning",
+      "prompt": "Какое число идёт после 6 в ряду 2, 4, 6?",
+      "target": "8",
+      "source": "synthetic-authored"
+    }
+  ],
+  "exam": [
+    {
+      "id": "ex2-add-001",
+      "skill": "arithmetic_addition",
+      "prompt": "Найди сумму пяти и трёх.",
+      "accepted_answers": [
+        "8"
+      ],
+      "source": "synthetic-heldout"
+    },
+    {
+      "id": "ex2-add-002",
+      "skill": "arithmetic_addition",
+      "prompt": "К четырём прибавь четыре.",
+      "accepted_answers": [
+        "8"
+      ],
+      "source": "synthetic-heldout"
+    },
+    {
+      "id": "ex2-sub-001",
+      "skill": "arithmetic_subtraction",
+      "prompt": "Сколько останется, если из девяти убрать шесть?",
+      "accepted_answers": [
+        "3"
+      ],
+      "source": "synthetic-heldout"
+    },
+    {
+      "id": "ex2-sub-002",
+      "skill": "arithmetic_subtraction",
+      "prompt": "Из восьми вычти пять.",
+      "accepted_answers": [
+        "3"
+      ],
+      "source": "synthetic-heldout"
+    },
+    {
+      "id": "ex2-mul-001",
+      "skill": "arithmetic_multiplication",
+      "prompt": "Вычисли произведение двух и четырёх.",
+      "accepted_answers": [
+        "8"
+      ],
+      "source": "synthetic-heldout"
+    },
+    {
+      "id": "ex2-mul-002",
+      "skill": "arithmetic_multiplication",
+      "prompt": "Сколько раз по три содержится в трёх группах?",
+      "accepted_answers": [
+        "9"
+      ],
+      "source": "synthetic-heldout"
+    },
+    {
+      "id": "ex2-seq-001",
+      "skill": "sequence_reasoning",
+      "prompt": "Продолжи последовательность: 1, 2, 3.",
+      "accepted_answers": [
+        "4"
+      ],
+      "source": "synthetic-heldout"
+    },
+    {
+      "id": "ex2-seq-002",
+      "skill": "sequence_reasoning",
+      "prompt": "Какое число следует за 4, 6, 8?",
+      "accepted_answers": [
+        "10"
+      ],
+      "source": "synthetic-heldout"
+    }
+  ]
+}
