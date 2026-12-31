@@ -38,6 +38,7 @@ jobs:
           python Tools/oso_lab.py validate-experiment Experiments/Registry/EXP-025-001.json
           python Tools/oso_lab.py validate-experiment Experiments/Registry/EXP-026-001.json
           python Tools/oso_lab.py validate-experiment Experiments/Registry/EXP-027-001.json
+          python Tools/oso_lab.py validate-experiment Experiments/Registry/EXP-028-001.json
 
       - name: Run bounded synthetic training experiment
         if: github.event_name == 'push' && contains(github.event.head_commit.message, '[run-ozo-experiment]')
