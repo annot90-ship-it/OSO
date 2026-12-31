@@ -7,6 +7,7 @@ This directory contains a small recurrent neural-core experiment and its provena
 - next-token prediction;
 - backpropagation through a short sequence for controlled offline toy training;
 - bounded fast adaptation through a separate output-bias state;
+- a core-level gate that permits fast adaptation only from an explicitly confirmed memory record;
 - decay/reset of fast state;
 - checkpoint save/restore.
 
