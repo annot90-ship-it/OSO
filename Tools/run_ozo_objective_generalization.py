@@ -139,7 +139,7 @@ def main():
             "seeds": args.seeds,
             "warmup_epochs": args.warmup_epochs,
             "main_epochs": args.epochs,
-            "warmup_updates_per_arm_per_seed": args.warmup_epochs * len(warmup.training),
+            "warmup_updates_per_arm_per_seed": args.warmup_epochs * len(warmup["training"]),
             "main_updates_per_arm_per_seed": args.epochs * len(learning.training),
             "hidden_size": args.hidden_size,
             "learning_rate": args.learning_rate,
