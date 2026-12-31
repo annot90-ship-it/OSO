@@ -117,3 +117,8 @@ EXP-027-001 проверил каждый update на отрезке 0–10. Б�
 ## Следующий этап 0.28.0
 
 EXP-028-001 повторяет ранний профиль на 16 updates с контрольной точкой после каждого update. Это позволяет использовать ровно 2 replay updates из 16 (12,5%). Сравнение no-replay/replay, seeds 3/7/19; Core и production objective не меняются.
+
+
+## Этап 0.28.0 — точная проверка replay 12,5%
+
+EXP-028-001: 16 main updates, checkpoint interval 1, seed 3/7/19; replay составил ровно 2/16 (12,5%). No-replay: первые потери всех 12 mapping/seed случаев произошли к update 3; финальное retention 5/12. Replay: финальное retention 4/12; ранние потери сохраняются и результат нестабилен между seed. В обоих arms были временные восстановления. Replay не принят в production. CI run 53049312903: success. Полный отчёт: `Experiments/Registry/EXP-028-001.json`. Core/objective и данные не менялись; checkpoint/параметры не сохранялись.
