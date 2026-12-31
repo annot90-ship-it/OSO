@@ -1,0 +1,4118 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "EXP-019-001",
+  "project_version": "0.19.0",
+  "status": "failed",
+  "purpose": "Сравнить полный sequence-mean objective и target-only loss mask при одинаковых начальных параметрах, данных, seed, архитектуре, порядке обучения и числе обновлений. Проверить, уменьшает ли исключение prompt prediction positions из loss проблему недостаточного сигнала целевого ответа.",
+  "created_utc": "2026-12-31T20:25:21.384451+00:00",
+  "git_commit": "17ba059524861b59cee7599b4ee14e40036e6e0a",
+  "baseline": {
+    "description": "Обе ветви инициализированы одинаковым seed=7; baseline до обновлений идентичен.",
+    "seed": 7,
+    "hidden_size": 16,
+    "learning_rate": 0.08,
+    "byte_exact_accuracy": {
+      "training": "0/8",
+      "exam": "0/8",
+      "transfer": "0/6"
+    },
+    "mean_target_nll": {
+      "training": 5.521501863384823,
+      "exam": 5.512684396217533,
+      "transfer": 5.603342268519423
+    }
+  },
+  "configuration": {
+    "runner": "GitHub Actions ubuntu-latest",
+    "python_version": "3.11.18",
+    "seed": 7,
+    "epochs": 20,
+    "updates_per_arm": 160,
+    "hidden_size": 16,
+    "learning_rate": 0.08,
+    "same_training_order": true,
+    "same_initial_parameters": true,
+    "architecture_changed": false,
+    "checkpoint_saved": false,
+    "duration_seconds": 12.951260921,
+    "unit_tests": 107
+  },
+  "metrics": {
+    "unit_tests": "107/107 passed",
+    "arms": {
+      "full_sequence_mean": {
+        "training_loss_first": 5.511610099585274,
+        "training_loss_last": 3.228405800866746,
+        "training_target_nll": 5.302524852918366,
+        "exam_target_nll": 5.086575221500113,
+        "transfer_target_nll": 5.226580770505545,
+        "accuracy": {
+          "training": "0/8",
+          "exam": "0/8",
+          "transfer": "0/6",
+          "regression": "0/4"
+        }
+      },
+      "target_only_mask": {
+        "training_loss_first": 5.468682781529166,
+        "training_loss_last": 1.1911004497817548,
+        "training_target_nll": 0.917397052248425,
+        "exam_target_nll": 4.426685646266814,
+        "transfer_target_nll": 2.22574787061736,
+        "accuracy": {
+          "training": "5/8",
+          "exam": "0/8",
+          "transfer": "1/6",
+          "regression": "1/4"
+        }
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "type": "github-actions-run",
+      "run_id": 53032971258,
+      "url": "https://github.com/annot90-ship-it/OSO/actions/runs/53032971258"
+    },
+    {
+      "type": "dataset",
+      "path": "Experiments/datasets/ru_learning_curriculum_v2.json",
+      "sha256": "0f23e63814fe23239e37258021df4751e91171d0365d42de0c1f3d0a4e80f9fc"
+    },
+    {
+      "type": "dataset",
+      "path": "Experiments/datasets/ru_transfer_retention_v2.json",
+      "sha256": "2b55092d75a4f880de161ec914828f32ab1fc88bac85b7f8c5a791e31ce2f5ed"
+    }
+  ],
+  "result": {
+    "training_gate": "not applied; both arms retained only in isolated runner memory",
+    "arms": {
+      "full_sequence_mean": {
+        "training_objective": "full_sequence_mean",
+        "updates": 160,
+        "epoch_loss": [
+          5.511610099585274,
+          5.392090244894213,
+          5.236079253273506,
+          4.994213499470578,
+          4.645979465243375,
+          4.292411219544343,
+          4.045966867732874,
+          3.8913084179430104,
+          3.7858371390290353,
+          3.709689867660765,
+          3.6475770139757326,
+          3.591749653724883,
+          3.539497774356385,
+          3.489704662761314,
+          3.4416743723055276,
+          3.3950847954203622,
+          3.3500860030730637,
+          3.3071243802092702,
+          3.2665533051152496,
+          3.228405800866746
+        ],
+        "before": {
+          "training": {
+            "correct": 0,
+            "total": 8,
+            "accuracy": 0,
+            "mean_target_nll": 5.521501863384823,
+            "predictions": [
+              {
+                "id": "tr2-add-001",
+                "target": "9",
+                "target_token_id": 61,
+                "target_byte_hex": "0x39",
+                "target_probability": 0.003927141512837565,
+                "target_nll": 5.539843468171633,
+                "target_rank": 106,
+                "predicted_token_id": 232,
+                "predicted_byte_hex": "0xE4",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 232,
+                    "byte_hex": "0xE4",
+                    "probability": 0.004883572796635173
+                  },
+                  {
+                    "token_id": 194,
+                    "byte_hex": "0xBE",
+                    "probability": 0.004777368192631965
+                  },
+                  {
+                    "token_id": 4,
+                    "byte_hex": "0x00",
+                    "probability": 0.004731833072935448
+                  },
+                  {
+                    "token_id": 213,
+                    "byte_hex": "0xD1",
+                    "probability": 0.004698898191660659
+                  },
+                  {
+                    "token_id": 63,
+                    "byte_hex": "0x3B",
+                    "probability": 0.004667818011938676
+                  }
+                ]
+              },
+              {
+                "id": "tr2-add-002",
+                "target": "8",
+                "target_token_id": 60,
+                "target_byte_hex": "0x38",
+                "target_probability": 0.004553489077285796,
+                "target_nll": 5.391861509710613,
+                "target_rank": 7,
+                "predicted_token_id": 175,
+                "predicted_byte_hex": "0xAB",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 175,
+                    "byte_hex": "0xAB",
+                    "probability": 0.004683065126705138
+                  },
+                  {
+                    "token_id": 81,
+                    "byte_hex": "0x4D",
+                    "probability": 0.00464730631960319
+                  },
+                  {
+                    "token_id": 153,
+                    "byte_hex": "0x95",
+                    "probability": 0.004639743836516868
+                  },
+                  {
+                    "token_id": 143,
+                    "byte_hex": "0x8B",
+                    "probability": 0.0045978964040068624
+                  },
+                  {
+                    "token_id": 67,
+                    "byte_hex": "0x3F",
+                    "probability": 0.004560103861924098
+                  }
+                ]
+              },
+              {
+                "id": "tr2-sub-001",
+                "target": "5",
+                "target_token_id": 57,
+                "target_byte_hex": "0x35",
+                "target_probability": 0.003828122971099115,
+                "target_nll": 5.565380681795821,
+                "target_rank": 133,
+                "predicted_token_id": 38,
+                "predicted_byte_hex": "0x22",
+                "predicted_text": "\"",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 38,
+                    "byte_hex": "0x22",
+                    "probability": 0.005256383015006674
+                  },
+                  {
+                    "token_id": 4,
+                    "byte_hex": "0x00",
+                    "probability": 0.004870694100953611
+                  },
+                  {
+                    "token_id": 259,
+                    "byte_hex": "0xFF",
+                    "probability": 0.0048494695040172285
+                  },
+                  {
+                    "token_id": 63,
+                    "byte_hex": "0x3B",
+                    "probability": 0.004768316074720517
+                  },
+                  {
+                    "token_id": 210,
+                    "byte_hex": "0xCE",
+                    "probability": 0.004710433595605671
+                  }
+                ]
+              },
+              {
+                "id": "tr2-sub-002",
+                "target": "4",
+                "target_token_id": 56,
+                "target_byte_hex": "0x34",
+                "target_probability": 0.00422024770530751,
+                "target_nll": 5.467861454716705,
+                "target_rank": 49,
+                "predicted_token_id": 4,
+                "predicted_byte_hex": "0x00",
+                "predicted_text": "\u0000",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 4,
+                    "byte_hex": "0x00",
+                    "probability": 0.004943818729994763
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.0048191793662656435
+                  },
+                  {
+                    "token_id": 99,
+                    "byte_hex": "0x5F",
+                    "probability": 0.004782650888836285
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.004733559444932695
+                  },
+                  {
+                    "token_id": 63,
+                    "byte_hex": "0x3B",
+                    "probability": 0.004728952657448614
+                  }
+                ]
+              },
+              {
+                "id": "tr2-mul-001",
+                "target": "6",
+                "target_token_id": 58,
+                "target_byte_hex": "0x36",
+                "target_probability": 0.0031836398124969844,
+                "target_nll": 5.749730141614799,
+                "target_rank": 249,
+                "predicted_token_id": 188,
+                "predicted_byte_hex": "0xB8",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.004898875586154742
+                  },
+                  {
+                    "token_id": 4,
+                    "byte_hex": "0x00",
+                    "probability": 0.004858004801284697
+                  },
+                  {
+                    "token_id": 99,
+                    "byte_hex": "0x5F",
+                    "probability": 0.004838194312321592
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.004802498900108003
+                  },
+                  {
+                    "token_id": 63,
+                    "byte_hex": "0x3B",
+                    "probability": 0.0047526889935307235
+                  }
+                ]
+              },
+              {
+                "id": "tr2-mul-002",
+                "target": "5",
+                "target_token_id": 57,
+                "target_byte_hex": "0x35",
+                "target_probability": 0.0036550305952878386,
+                "target_nll": 5.611650815011644,
+                "target_rank": 165,
+                "predicted_token_id": 60,
+                "predicted_byte_hex": "0x38",
+                "predicted_text": "8",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.0051680664123549555
+                  },
+                  {
+                    "token_id": 56,
+                    "byte_hex": "0x34",
+                    "probability": 0.004880437153275382
+                  },
+                  {
+                    "token_id": 232,
+                    "byte_hex": "0xE4",
+                    "probability": 0.004854401492301372
+                  },
+                  {
+                    "token_id": 175,
+                    "byte_hex": "0xAB",
+                    "probability": 0.004818625692594149
+                  },
+                  {
+                    "token_id": 258,
+                    "byte_hex": "0xFE",
+                    "probability": 0.004799984350774425
+                  }
+                ]
+              },
+              {
+                "id": "tr2-seq-001",
+                "target": "9",
+                "target_token_id": 61,
+                "target_byte_hex": "0x39",
+                "target_probability": 0.003704377221006814,
+                "target_nll": 5.598240125859182,
+                "target_rank": 160,
+                "predicted_token_id": 232,
+                "predicted_byte_hex": "0xE4",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 232,
+                    "byte_hex": "0xE4",
+                    "probability": 0.004982471684089736
+                  },
+                  {
+                    "token_id": 38,
+                    "byte_hex": "0x22",
+                    "probability": 0.00486745570058147
+                  },
+                  {
+                    "token_id": 4,
+                    "byte_hex": "0x00",
+                    "probability": 0.0048518480590207325
+                  },
+                  {
+                    "token_id": 92,
+                    "byte_hex": "0x58",
+                    "probability": 0.004761049930343509
+                  },
+                  {
+                    "token_id": 193,
+                    "byte_hex": "0xBD",
+                    "probability": 0.004757097044885508
+                  }
+                ]
+              },
+              {
+                "id": "tr2-seq-002",
+                "target": "8",
+                "target_token_id": 60,
+                "target_byte_hex": "0x38",
+                "target_probability": 0.005260933954006199,
+                "target_nll": 5.247446710198183,
+                "target_rank": 3,
+                "predicted_token_id": 232,
+                "predicted_byte_hex": "0xE4",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 232,
+                    "byte_hex": "0xE4",
+                    "probability": 0.005729027282568679
+                  },
+                  {
+                    "token_id": 176,
+                    "byte_hex": "0xAC",
+                    "probability": 0.005658915685019429
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.005260933954006199
+                  },
+                  {
+                    "token_id": 79,
+                    "byte_hex": "0x4B",
+                    "probability": 0.005189094684922297
+                  },
+                  {
+                    "token_id": 81,
+                    "byte_hex": "0x4D",
+                    "probability": 0.005054942786460747
+                  }
+                ]
+              }
+            ]
+          },
+          "exam": {
+            "correct": 0,
+            "total": 8,
+            "accuracy": 0,
+            "mean_target_nll": 5.512684396217533,
+            "predictions": [
+              {
+                "id": "ex2-add-001",
+                "target": "8",
+                "target_token_id": 60,
+                "target_byte_hex": "0x38",
+                "target_probability": 0.0042965386008080855,
+                "target_nll": 5.449945557006484,
+                "target_rank": 20,
+                "predicted_token_id": 125,
+                "predicted_byte_hex": "0x79",
+                "predicted_text": "y",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 125,
+                    "byte_hex": "0x79",
+                    "probability": 0.004727749038125657
+                  },
+                  {
+                    "token_id": 99,
+                    "byte_hex": "0x5F",
+                    "probability": 0.00466825480719567
+                  },
+                  {
+                    "token_id": 237,
+                    "byte_hex": "0xE9",
+                    "probability": 0.004651607119363508
+                  },
+                  {
+                    "token_id": 63,
+                    "byte_hex": "0x3B",
+                    "probability": 0.004565738261339935
+                  },
+                  {
+                    "token_id": 29,
+                    "byte_hex": "0x19",
+                    "probability": 0.004513977786537039
+                  }
+                ]
+              },
+              {
+                "id": "ex2-add-002",
+                "target": "8",
+                "target_token_id": 60,
+                "target_byte_hex": "0x38",
+                "target_probability": 0.004339645800998221,
+                "target_nll": 5.43996254687354,
+                "target_rank": 32,
+                "predicted_token_id": 259,
+                "predicted_byte_hex": "0xFF",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 259,
+                    "byte_hex": "0xFF",
+                    "probability": 0.005137238163091566
+                  },
+                  {
+                    "token_id": 38,
+                    "byte_hex": "0x22",
+                    "probability": 0.005076259552644674
+                  },
+                  {
+                    "token_id": 4,
+                    "byte_hex": "0x00",
+                    "probability": 0.005065188586688926
+                  },
+                  {
+                    "token_id": 136,
+                    "byte_hex": "0x84",
+                    "probability": 0.0049742914898545315
+                  },
+                  {
+                    "token_id": 237,
+                    "byte_hex": "0xE9",
+                    "probability": 0.00471321475316192
+                  }
+                ]
+              },
+              {
+                "id": "ex2-sub-001",
+                "target": "3",
+                "target_token_id": 55,
+                "target_byte_hex": "0x33",
+                "target_probability": 0.003964870251934852,
+                "target_nll": 5.5302821477763064,
+                "target_rank": 94,
+                "predicted_token_id": 176,
+                "predicted_byte_hex": "0xAC",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 176,
+                    "byte_hex": "0xAC",
+                    "probability": 0.005424617137573946
+                  },
+                  {
+                    "token_id": 216,
+                    "byte_hex": "0xD4",
+                    "probability": 0.005006500741425712
+                  },
+                  {
+                    "token_id": 201,
+                    "byte_hex": "0xC5",
+                    "probability": 0.004865182737900893
+                  },
+                  {
+                    "token_id": 124,
+                    "byte_hex": "0x78",
+                    "probability": 0.004771807886664697
+                  },
+                  {
+                    "token_id": 128,
+                    "byte_hex": "0x7C",
+                    "probability": 0.004736792762659982
+                  }
+                ]
+              },
+              {
+                "id": "ex2-sub-002",
+                "target": "3",
+                "target_token_id": 55,
+                "target_byte_hex": "0x33",
+                "target_probability": 0.004013217190405862,
+                "target_nll": 5.518162067455963,
+                "target_rank": 76,
+                "predicted_token_id": 112,
+                "predicted_byte_hex": "0x6C",
+                "predicted_text": "l",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 112,
+                    "byte_hex": "0x6C",
+                    "probability": 0.0047774359648986645
+                  },
+                  {
+                    "token_id": 30,
+                    "byte_hex": "0x1A",
+                    "probability": 0.0047114328935268365
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.0047006065111642546
+                  },
+                  {
+                    "token_id": 106,
+                    "byte_hex": "0x66",
+                    "probability": 0.004642799669518719
+                  },
+                  {
+                    "token_id": 239,
+                    "byte_hex": "0xEB",
+                    "probability": 0.004583981321393214
+                  }
+                ]
+              },
+              {
+                "id": "ex2-mul-001",
+                "target": "8",
+                "target_token_id": 60,
+                "target_byte_hex": "0x38",
+                "target_probability": 0.004308102883454838,
+                "target_nll": 5.447257638019859,
+                "target_rank": 20,
+                "predicted_token_id": 125,
+                "predicted_byte_hex": "0x79",
+                "predicted_text": "y",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 125,
+                    "byte_hex": "0x79",
+                    "probability": 0.004745330907396691
+                  },
+                  {
+                    "token_id": 99,
+                    "byte_hex": "0x5F",
+                    "probability": 0.004668351661496114
+                  },
+                  {
+                    "token_id": 237,
+                    "byte_hex": "0xE9",
+                    "probability": 0.004650510758147111
+                  },
+                  {
+                    "token_id": 63,
+                    "byte_hex": "0x3B",
+                    "probability": 0.004563464238611065
+                  },
+                  {
+                    "token_id": 29,
+                    "byte_hex": "0x19",
+                    "probability": 0.004521325506709996
+                  }
+                ]
+              },
+              {
+                "id": "ex2-mul-002",
+                "target": "9",
+                "target_token_id": 61,
+                "target_byte_hex": "0x39",
+                "target_probability": 0.0035949573247744714,
+                "target_nll": 5.628223158596004,
+                "target_rank": 175,
+                "predicted_token_id": 153,
+                "predicted_byte_hex": "0x95",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 153,
+                    "byte_hex": "0x95",
+                    "probability": 0.005243436466712499
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.005047888866802629
+                  },
+                  {
+                    "token_id": 175,
+                    "byte_hex": "0xAB",
+                    "probability": 0.004972346800019142
+                  },
+                  {
+                    "token_id": 128,
+                    "byte_hex": "0x7C",
+                    "probability": 0.004959256440749428
+                  },
+                  {
+                    "token_id": 208,
+                    "byte_hex": "0xCC",
+                    "probability": 0.004849550702359836
+                  }
+                ]
+              },
+              {
+                "id": "ex2-seq-001",
+                "target": "4",
+                "target_token_id": 56,
+                "target_byte_hex": "0x34",
+                "target_probability": 0.004191241626705804,
+                "target_nll": 5.474758257989397,
+                "target_rank": 51,
+                "predicted_token_id": 188,
+                "predicted_byte_hex": "0xB8",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.004955451930850182
+                  },
+                  {
+                    "token_id": 4,
+                    "byte_hex": "0x00",
+                    "probability": 0.004868050313764586
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.0047100370736982144
+                  },
+                  {
+                    "token_id": 99,
+                    "byte_hex": "0x5F",
+                    "probability": 0.004692644089730697
+                  },
+                  {
+                    "token_id": 175,
+                    "byte_hex": "0xAB",
+                    "probability": 0.004689816620888528
+                  }
+                ]
+              },
+              {
+                "id": "ex2-seq-002",
+                "target": "9",
+                "target_token_id": 61,
+                "target_byte_hex": "0x39",
+                "target_probability": 0.003650526789093333,
+                "target_nll": 5.612883796022705,
+                "target_rank": 178,
+                "predicted_token_id": 208,
+                "predicted_byte_hex": "0xCC",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 208,
+                    "byte_hex": "0xCC",
+                    "probability": 0.004880214166752452
+                  },
+                  {
+                    "token_id": 176,
+                    "byte_hex": "0xAC",
+                    "probability": 0.004856081014822702
+                  },
+                  {
+                    "token_id": 81,
+                    "byte_hex": "0x4D",
+                    "probability": 0.004806618271104705
+                  },
+                  {
+                    "token_id": 143,
+                    "byte_hex": "0x8B",
+                    "probability": 0.004790522481577301
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.004667021896036059
+                  }
+                ]
+              }
+            ]
+          },
+          "transfer": {
+            "correct": 0,
+            "total": 6,
+            "accuracy": 0,
+            "mean_target_nll": 5.603342268519423,
+            "predictions": [
+              {
+                "id": "trf2-add-001",
+                "target": "9",
+                "target_token_id": 61,
+                "target_byte_hex": "0x39",
+                "target_probability": 0.0034985821522629857,
+                "target_nll": 5.655397491915111,
+                "target_rank": 217,
+                "predicted_token_id": 210,
+                "predicted_byte_hex": "0xCE",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 210,
+                    "byte_hex": "0xCE",
+                    "probability": 0.004856958066165886
+                  },
+                  {
+                    "token_id": 237,
+                    "byte_hex": "0xE9",
+                    "probability": 0.004769845573696549
+                  },
+                  {
+                    "token_id": 99,
+                    "byte_hex": "0x5F",
+                    "probability": 0.0047396484407519176
+                  },
+                  {
+                    "token_id": 4,
+                    "byte_hex": "0x00",
+                    "probability": 0.004733601737136359
+                  },
+                  {
+                    "token_id": 125,
+                    "byte_hex": "0x79",
+                    "probability": 0.004732503003909755
+                  }
+                ]
+              },
+              {
+                "id": "trf2-sub-001",
+                "target": "6",
+                "target_token_id": 58,
+                "target_byte_hex": "0x36",
+                "target_probability": 0.003243376202114855,
+                "target_nll": 5.731140454032534,
+                "target_rank": 252,
+                "predicted_token_id": 125,
+                "predicted_byte_hex": "0x79",
+                "predicted_text": "y",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 125,
+                    "byte_hex": "0x79",
+                    "probability": 0.0048476076065601835
+                  },
+                  {
+                    "token_id": 210,
+                    "byte_hex": "0xCE",
+                    "probability": 0.0047631327749525455
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.0047346904163061655
+                  },
+                  {
+                    "token_id": 237,
+                    "byte_hex": "0xE9",
+                    "probability": 0.004713905549316993
+                  },
+                  {
+                    "token_id": 4,
+                    "byte_hex": "0x00",
+                    "probability": 0.0047017433956299615
+                  }
+                ]
+              },
+              {
+                "id": "trf2-mul-001",
+                "target": "4",
+                "target_token_id": 56,
+                "target_byte_hex": "0x34",
+                "target_probability": 0.004790554857252742,
+                "target_nll": 5.341109037680641,
+                "target_rank": 6,
+                "predicted_token_id": 176,
+                "predicted_byte_hex": "0xAC",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 176,
+                    "byte_hex": "0xAC",
+                    "probability": 0.005528828494542728
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.005047950952493099
+                  },
+                  {
+                    "token_id": 175,
+                    "byte_hex": "0xAB",
+                    "probability": 0.004975634121823559
+                  },
+                  {
+                    "token_id": 128,
+                    "byte_hex": "0x7C",
+                    "probability": 0.004847627809301326
+                  },
+                  {
+                    "token_id": 9,
+                    "byte_hex": "0x05",
+                    "probability": 0.004815770542685032
+                  }
+                ]
+              },
+              {
+                "id": "trf2-mul-002",
+                "target": "6",
+                "target_token_id": 58,
+                "target_byte_hex": "0x36",
+                "target_probability": 0.002978672616450683,
+                "target_nll": 5.8162775084198035,
+                "target_rank": 260,
+                "predicted_token_id": 4,
+                "predicted_byte_hex": "0x00",
+                "predicted_text": "\u0000",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 4,
+                    "byte_hex": "0x00",
+                    "probability": 0.004746869362128006
+                  },
+                  {
+                    "token_id": 237,
+                    "byte_hex": "0xE9",
+                    "probability": 0.004664320183587645
+                  },
+                  {
+                    "token_id": 38,
+                    "byte_hex": "0x22",
+                    "probability": 0.004654423165661801
+                  },
+                  {
+                    "token_id": 150,
+                    "byte_hex": "0x92",
+                    "probability": 0.004630369880045036
+                  },
+                  {
+                    "token_id": 40,
+                    "byte_hex": "0x24",
+                    "probability": 0.004608096665411967
+                  }
+                ]
+              },
+              {
+                "id": "trf2-seq-001",
+                "target": "8",
+                "target_token_id": 60,
+                "target_byte_hex": "0x38",
+                "target_probability": 0.004760756738890769,
+                "target_nll": 5.347348644616027,
+                "target_rank": 5,
+                "predicted_token_id": 232,
+                "predicted_byte_hex": "0xE4",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 232,
+                    "byte_hex": "0xE4",
+                    "probability": 0.005158605494071752
+                  },
+                  {
+                    "token_id": 4,
+                    "byte_hex": "0x00",
+                    "probability": 0.004963479158701946
+                  },
+                  {
+                    "token_id": 38,
+                    "byte_hex": "0x22",
+                    "probability": 0.004776797900175775
+                  },
+                  {
+                    "token_id": 228,
+                    "byte_hex": "0xE0",
+                    "probability": 0.004776682115678388
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.004760756738890769
+                  }
+                ]
+              },
+              {
+                "id": "trf2-seq-002",
+                "target": "6",
+                "target_token_id": 58,
+                "target_byte_hex": "0x36",
+                "target_probability": 0.003251039542829516,
+                "target_nll": 5.728780474452423,
+                "target_rank": 228,
+                "predicted_token_id": 176,
+                "predicted_byte_hex": "0xAC",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 176,
+                    "byte_hex": "0xAC",
+                    "probability": 0.005354319053736055
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.005127150394256135
+                  },
+                  {
+                    "token_id": 232,
+                    "byte_hex": "0xE4",
+                    "probability": 0.004976533568132599
+                  },
+                  {
+                    "token_id": 175,
+                    "byte_hex": "0xAB",
+                    "probability": 0.00495341985353858
+                  },
+                  {
+                    "token_id": 79,
+                    "byte_hex": "0x4B",
+                    "probability": 0.004944621291053024
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "after": {
+          "training": {
+            "correct": 0,
+            "total": 8,
+            "accuracy": 0,
+            "mean_target_nll": 5.302524852918366,
+            "predictions": [
+              {
+                "id": "tr2-add-001",
+                "target": "9",
+                "target_token_id": 61,
+                "target_byte_hex": "0x39",
+                "target_probability": 0.00495965374782272,
+                "target_nll": 5.306419349588766,
+                "target_rank": 20,
+                "predicted_token_id": 212,
+                "predicted_byte_hex": "0xD0",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 212,
+                    "byte_hex": "0xD0",
+                    "probability": 0.23839767359343997
+                  },
+                  {
+                    "token_id": 36,
+                    "byte_hex": "0x20",
+                    "probability": 0.12323008726276767
+                  },
+                  {
+                    "token_id": 213,
+                    "byte_hex": "0xD1",
+                    "probability": 0.12238327455427599
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.044444820144363864
+                  },
+                  {
+                    "token_id": 194,
+                    "byte_hex": "0xBE",
+                    "probability": 0.03359495352432596
+                  }
+                ]
+              },
+              {
+                "id": "tr2-add-002",
+                "target": "8",
+                "target_token_id": 60,
+                "target_byte_hex": "0x38",
+                "target_probability": 0.007200106005240303,
+                "target_nll": 4.933659530118467,
+                "target_rank": 15,
+                "predicted_token_id": 212,
+                "predicted_byte_hex": "0xD0",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 212,
+                    "byte_hex": "0xD0",
+                    "probability": 0.20817656088564052
+                  },
+                  {
+                    "token_id": 213,
+                    "byte_hex": "0xD1",
+                    "probability": 0.11940106529171209
+                  },
+                  {
+                    "token_id": 36,
+                    "byte_hex": "0x20",
+                    "probability": 0.11411238093493514
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.0472872888590157
+                  },
+                  {
+                    "token_id": 194,
+                    "byte_hex": "0xBE",
+                    "probability": 0.03695638816282211
+                  }
+                ]
+              },
+              {
+                "id": "tr2-sub-001",
+                "target": "5",
+                "target_token_id": 57,
+                "target_byte_hex": "0x35",
+                "target_probability": 0.0037715770127456855,
+                "target_nll": 5.580262059219598,
+                "target_rank": 25,
+                "predicted_token_id": 212,
+                "predicted_byte_hex": "0xD0",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 212,
+                    "byte_hex": "0xD0",
+                    "probability": 0.21798864471842727
+                  },
+                  {
+                    "token_id": 213,
+                    "byte_hex": "0xD1",
+                    "probability": 0.12000372838393951
+                  },
+                  {
+                    "token_id": 36,
+                    "byte_hex": "0x20",
+                    "probability": 0.1178043601708053
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.04722265226782562
+                  },
+                  {
+                    "token_id": 194,
+                    "byte_hex": "0xBE",
+                    "probability": 0.03556135151488048
+                  }
+                ]
+              },
+              {
+                "id": "tr2-sub-002",
+                "target": "4",
+                "target_token_id": 56,
+                "target_byte_hex": "0x34",
+                "target_probability": 0.004922036488364783,
+                "target_nll": 5.314032913719991,
+                "target_rank": 21,
+                "predicted_token_id": 212,
+                "predicted_byte_hex": "0xD0",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 212,
+                    "byte_hex": "0xD0",
+                    "probability": 0.2125081272246612
+                  },
+                  {
+                    "token_id": 213,
+                    "byte_hex": "0xD1",
+                    "probability": 0.11907028521894882
+                  },
+                  {
+                    "token_id": 36,
+                    "byte_hex": "0x20",
+                    "probability": 0.11673853407836687
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.04807182670225862
+                  },
+                  {
+                    "token_id": 194,
+                    "byte_hex": "0xBE",
+                    "probability": 0.03592552652018422
+                  }
+                ]
+              },
+              {
+                "id": "tr2-mul-001",
+                "target": "6",
+                "target_token_id": 58,
+                "target_byte_hex": "0x36",
+                "target_probability": 0.004528702256682175,
+                "target_nll": 5.397319858083331,
+                "target_rank": 24,
+                "predicted_token_id": 212,
+                "predicted_byte_hex": "0xD0",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 212,
+                    "byte_hex": "0xD0",
+                    "probability": 0.20611051178841483
+                  },
+                  {
+                    "token_id": 213,
+                    "byte_hex": "0xD1",
+                    "probability": 0.11818584531784396
+                  },
+                  {
+                    "token_id": 36,
+                    "byte_hex": "0x20",
+                    "probability": 0.11473662765618141
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.04896195579318957
+                  },
+                  {
+                    "token_id": 194,
+                    "byte_hex": "0xBE",
+                    "probability": 0.03653726858800869
+                  }
+                ]
+              },
+              {
+                "id": "tr2-mul-002",
+                "target": "5",
+                "target_token_id": 57,
+                "target_byte_hex": "0x35",
+                "target_probability": 0.003863810225405385,
+                "target_nll": 5.556101477345896,
+                "target_rank": 28,
+                "predicted_token_id": 212,
+                "predicted_byte_hex": "0xD0",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 212,
+                    "byte_hex": "0xD0",
+                    "probability": 0.15452020999648006
+                  },
+                  {
+                    "token_id": 213,
+                    "byte_hex": "0xD1",
+                    "probability": 0.10967525659273902
+                  },
+                  {
+                    "token_id": 36,
+                    "byte_hex": "0x20",
+                    "probability": 0.09392135800277587
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.05469537779267416
+                  },
+                  {
+                    "token_id": 194,
+                    "byte_hex": "0xBE",
+                    "probability": 0.04273760293762399
+                  }
+                ]
+              },
+              {
+                "id": "tr2-seq-001",
+                "target": "9",
+                "target_token_id": 61,
+                "target_byte_hex": "0x39",
+                "target_probability": 0.004527733136399259,
+                "target_nll": 5.397533876125652,
+                "target_rank": 20,
+                "predicted_token_id": 212,
+                "predicted_byte_hex": "0xD0",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 212,
+                    "byte_hex": "0xD0",
+                    "probability": 0.27295934026420665
+                  },
+                  {
+                    "token_id": 36,
+                    "byte_hex": "0x20",
+                    "probability": 0.1318555526852563
+                  },
+                  {
+                    "token_id": 213,
+                    "byte_hex": "0xD1",
+                    "probability": 0.12514204934690962
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.03992096557423245
+                  },
+                  {
+                    "token_id": 194,
+                    "byte_hex": "0xBE",
+                    "probability": 0.03037791734713295
+                  }
+                ]
+              },
+              {
+                "id": "tr2-seq-002",
+                "target": "8",
+                "target_token_id": 60,
+                "target_byte_hex": "0x38",
+                "target_probability": 0.007191397498663621,
+                "target_nll": 4.93486975914523,
+                "target_rank": 15,
+                "predicted_token_id": 212,
+                "predicted_byte_hex": "0xD0",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 212,
+                    "byte_hex": "0xD0",
+                    "probability": 0.20833496894648412
+                  },
+                  {
+                    "token_id": 213,
+                    "byte_hex": "0xD1",
+                    "probability": 0.1203068295282287
+                  },
+                  {
+                    "token_id": 36,
+                    "byte_hex": "0x20",
+                    "probability": 0.11287995698146704
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.04727412005270399
+                  },
+                  {
+                    "token_id": 194,
+                    "byte_hex": "0xBE",
+                    "probability": 0.03724984307352588
+                  }
+                ]
+              }
+            ]
+          },
+          "exam": {
+            "correct": 0,
+            "total": 8,
+            "accuracy": 0,
+            "mean_target_nll": 5.086575221500113,
+            "predictions": [
+              {
+                "id": "ex2-add-001",
+                "target": "8",
+                "target_token_id": 60,
+                "target_byte_hex": "0x38",
+                "target_probability": 0.007715105696255803,
+                "target_nll": 4.864575093162893,
+                "target_rank": 15,
+                "predicted_token_id": 212,
+                "predicted_byte_hex": "0xD0",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 212,
+                    "byte_hex": "0xD0",
+                    "probability": 0.19291182329480738
+                  },
+                  {
+                    "token_id": 213,
+                    "byte_hex": "0xD1",
+                    "probability": 0.116111680176999
+                  },
+                  {
+                    "token_id": 36,
+                    "byte_hex": "0x20",
+                    "probability": 0.11082631983905233
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.05079822164705252
+                  },
+                  {
+                    "token_id": 194,
+                    "byte_hex": "0xBE",
+                    "probability": 0.037799053193014215
+                  }
+                ]
+              },
+              {
+                "id": "ex2-add-002",
+                "target": "8",
+                "target_token_id": 60,
+                "target_byte_hex": "0x38",
+                "target_probability": 0.008186014169768838,
+                "target_nll": 4.805328169937509,
+                "target_rank": 15,
+                "predicted_token_id": 212,
+                "predicted_byte_hex": "0xD0",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 212,
+                    "byte_hex": "0xD0",
+                    "probability": 0.1785840168264415
+                  },
+                  {
+                    "token_id": 213,
+                    "byte_hex": "0xD1",
+                    "probability": 0.11341067535349567
+                  },
+                  {
+                    "token_id": 36,
+                    "byte_hex": "0x20",
+                    "probability": 0.10544981236996642
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.05264869143669928
+                  },
+                  {
+                    "token_id": 194,
+                    "byte_hex": "0xBE",
+                    "probability": 0.03918063170128288
+                  }
+                ]
+              },
+              {
+                "id": "ex2-sub-001",
+                "target": "3",
+                "target_token_id": 55,
+                "target_byte_hex": "0x33",
+                "target_probability": 0.00555203563751881,
+                "target_nll": 5.1935906369367775,
+                "target_rank": 23,
+                "predicted_token_id": 212,
+                "predicted_byte_hex": "0xD0",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 212,
+                    "byte_hex": "0xD0",
+                    "probability": 0.16108104615023314
+                  },
+                  {
+                    "token_id": 213,
+                    "byte_hex": "0xD1",
+                    "probability": 0.11051147924516794
+                  },
+                  {
+                    "token_id": 36,
+                    "byte_hex": "0x20",
+                    "probability": 0.09605333399357714
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.05345960189580627
+                  },
+                  {
+                    "token_id": 194,
+                    "byte_hex": "0xBE",
+                    "probability": 0.041704037030015836
+                  }
+                ]
+              },
+              {
+                "id": "ex2-sub-002",
+                "target": "3",
+                "target_token_id": 55,
+                "target_byte_hex": "0x33",
+                "target_probability": 0.004898648025984344,
+                "target_nll": 5.318796025000988,
+                "target_rank": 23,
+                "predicted_token_id": 212,
+                "predicted_byte_hex": "0xD0",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 212,
+                    "byte_hex": "0xD0",
+                    "probability": 0.19470861214016885
+                  },
+                  {
+                    "token_id": 213,
+                    "byte_hex": "0xD1",
+                    "probability": 0.11606578451045595
+                  },
+                  {
+                    "token_id": 36,
+                    "byte_hex": "0x20",
+                    "probability": 0.11005236568803392
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.05033239983962199
+                  },
+                  {
+                    "token_id": 194,
+                    "byte_hex": "0xBE",
+                    "probability": 0.037395452530927
+                  }
+                ]
+              },
+              {
+                "id": "ex2-mul-001",
+                "target": "8",
+                "target_token_id": 60,
+                "target_byte_hex": "0x38",
+                "target_probability": 0.007719977800649092,
+                "target_nll": 4.863943790513176,
+                "target_rank": 15,
+                "predicted_token_id": 212,
+                "predicted_byte_hex": "0xD0",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 212,
+                    "byte_hex": "0xD0",
+                    "probability": 0.19276408933585623
+                  },
+                  {
+                    "token_id": 213,
+                    "byte_hex": "0xD1",
+                    "probability": 0.11608399848738656
+                  },
+                  {
+                    "token_id": 36,
+                    "byte_hex": "0x20",
+                    "probability": 0.1107772590674877
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.05081856873951574
+                  },
+                  {
+                    "token_id": 194,
+                    "byte_hex": "0xBE",
+                    "probability": 0.03781231859505117
+                  }
+                ]
+              },
+              {
+                "id": "ex2-mul-002",
+                "target": "9",
+                "target_token_id": 61,
+                "target_byte_hex": "0x39",
+                "target_probability": 0.006006417095504228,
+                "target_nll": 5.114926865361393,
+                "target_rank": 20,
+                "predicted_token_id": 212,
+                "predicted_byte_hex": "0xD0",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 212,
+                    "byte_hex": "0xD0",
+                    "probability": 0.1605679046395902
+                  },
+                  {
+                    "token_id": 213,
+                    "byte_hex": "0xD1",
+                    "probability": 0.1105686033313466
+                  },
+                  {
+                    "token_id": 36,
+                    "byte_hex": "0x20",
+                    "probability": 0.09712831499524001
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.053777031800670436
+                  },
+                  {
+                    "token_id": 194,
+                    "byte_hex": "0xBE",
+                    "probability": 0.041923839634431886
+                  }
+                ]
+              },
+              {
+                "id": "ex2-seq-001",
+                "target": "4",
+                "target_token_id": 56,
+                "target_byte_hex": "0x34",
+                "target_probability": 0.004354102420821163,
+                "target_nll": 5.436636793060792,
+                "target_rank": 21,
+                "predicted_token_id": 212,
+                "predicted_byte_hex": "0xD0",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 212,
+                    "byte_hex": "0xD0",
+                    "probability": 0.23976264587324406
+                  },
+                  {
+                    "token_id": 36,
+                    "byte_hex": "0x20",
+                    "probability": 0.1244984953887801
+                  },
+                  {
+                    "token_id": 213,
+                    "byte_hex": "0xD1",
+                    "probability": 0.12239575358102063
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.04442572906698234
+                  },
+                  {
+                    "token_id": 194,
+                    "byte_hex": "0xBE",
+                    "probability": 0.03345776666026465
+                  }
+                ]
+              },
+              {
+                "id": "ex2-seq-002",
+                "target": "9",
+                "target_token_id": 61,
+                "target_byte_hex": "0x39",
+                "target_probability": 0.0061285052653378405,
+                "target_nll": 5.094804398027375,
+                "target_rank": 20,
+                "predicted_token_id": 212,
+                "predicted_byte_hex": "0xD0",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 212,
+                    "byte_hex": "0xD0",
+                    "probability": 0.15345465266657285
+                  },
+                  {
+                    "token_id": 213,
+                    "byte_hex": "0xD1",
+                    "probability": 0.10821798144308645
+                  },
+                  {
+                    "token_id": 36,
+                    "byte_hex": "0x20",
+                    "probability": 0.09407401566858112
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.05453449514818475
+                  },
+                  {
+                    "token_id": 194,
+                    "byte_hex": "0xBE",
+                    "probability": 0.04257705784858163
+                  }
+                ]
+              }
+            ]
+          },
+          "transfer": {
+            "correct": 0,
+            "total": 6,
+            "accuracy": 0,
+            "mean_target_nll": 5.226580770505545,
+            "predictions": [
+              {
+                "id": "trf2-add-001",
+                "target": "9",
+                "target_token_id": 61,
+                "target_byte_hex": "0x39",
+                "target_probability": 0.005722330305252828,
+                "target_nll": 5.163379160530437,
+                "target_rank": 19,
+                "predicted_token_id": 212,
+                "predicted_byte_hex": "0xD0",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 212,
+                    "byte_hex": "0xD0",
+                    "probability": 0.18280491692552686
+                  },
+                  {
+                    "token_id": 213,
+                    "byte_hex": "0xD1",
+                    "probability": 0.11371067335589996
+                  },
+                  {
+                    "token_id": 36,
+                    "byte_hex": "0x20",
+                    "probability": 0.1073945131083253
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.052036261279779415
+                  },
+                  {
+                    "token_id": 194,
+                    "byte_hex": "0xBE",
+                    "probability": 0.03861453871509288
+                  }
+                ]
+              },
+              {
+                "id": "trf2-sub-001",
+                "target": "6",
+                "target_token_id": 58,
+                "target_byte_hex": "0x36",
+                "target_probability": 0.004877799271568596,
+                "target_nll": 5.323061129775017,
+                "target_rank": 24,
+                "predicted_token_id": 212,
+                "predicted_byte_hex": "0xD0",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 212,
+                    "byte_hex": "0xD0",
+                    "probability": 0.18269710413549461
+                  },
+                  {
+                    "token_id": 213,
+                    "byte_hex": "0xD1",
+                    "probability": 0.11367821844623051
+                  },
+                  {
+                    "token_id": 36,
+                    "byte_hex": "0x20",
+                    "probability": 0.10735417301769758
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.052047819826445414
+                  },
+                  {
+                    "token_id": 194,
+                    "byte_hex": "0xBE",
+                    "probability": 0.03862050186925757
+                  }
+                ]
+              },
+              {
+                "id": "trf2-mul-001",
+                "target": "4",
+                "target_token_id": 56,
+                "target_byte_hex": "0x34",
+                "target_probability": 0.006767897901307419,
+                "target_nll": 4.995564742296225,
+                "target_rank": 18,
+                "predicted_token_id": 212,
+                "predicted_byte_hex": "0xD0",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 212,
+                    "byte_hex": "0xD0",
+                    "probability": 0.14667416505474082
+                  },
+                  {
+                    "token_id": 213,
+                    "byte_hex": "0xD1",
+                    "probability": 0.10653345081454116
+                  },
+                  {
+                    "token_id": 36,
+                    "byte_hex": "0x20",
+                    "probability": 0.09031210969838112
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.05546974240914571
+                  },
+                  {
+                    "token_id": 194,
+                    "byte_hex": "0xBE",
+                    "probability": 0.04325605073417496
+                  }
+                ]
+              },
+              {
+                "id": "trf2-mul-002",
+                "target": "6",
+                "target_token_id": 58,
+                "target_byte_hex": "0x36",
+                "target_probability": 0.004881292176124928,
+                "target_nll": 5.322345303978282,
+                "target_rank": 24,
+                "predicted_token_id": 212,
+                "predicted_byte_hex": "0xD0",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 212,
+                    "byte_hex": "0xD0",
+                    "probability": 0.18336501144136835
+                  },
+                  {
+                    "token_id": 213,
+                    "byte_hex": "0xD1",
+                    "probability": 0.11465969535672178
+                  },
+                  {
+                    "token_id": 36,
+                    "byte_hex": "0x20",
+                    "probability": 0.10680610364958325
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.05215886123303373
+                  },
+                  {
+                    "token_id": 194,
+                    "byte_hex": "0xBE",
+                    "probability": 0.03879837243890788
+                  }
+                ]
+              },
+              {
+                "id": "trf2-seq-001",
+                "target": "8",
+                "target_token_id": 60,
+                "target_byte_hex": "0x38",
+                "target_probability": 0.005803337497045169,
+                "target_nll": 5.149322096401394,
+                "target_rank": 15,
+                "predicted_token_id": 212,
+                "predicted_byte_hex": "0xD0",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 212,
+                    "byte_hex": "0xD0",
+                    "probability": 0.2597029478136935
+                  },
+                  {
+                    "token_id": 36,
+                    "byte_hex": "0x20",
+                    "probability": 0.12880184183846463
+                  },
+                  {
+                    "token_id": 213,
+                    "byte_hex": "0xD1",
+                    "probability": 0.12468414351836489
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.041853108934367354
+                  },
+                  {
+                    "token_id": 194,
+                    "byte_hex": "0xBE",
+                    "probability": 0.031843907455621774
+                  }
+                ]
+              },
+              {
+                "id": "trf2-seq-002",
+                "target": "6",
+                "target_token_id": 58,
+                "target_byte_hex": "0x36",
+                "target_probability": 0.004490405856762363,
+                "target_nll": 5.405812190051913,
+                "target_rank": 24,
+                "predicted_token_id": 212,
+                "predicted_byte_hex": "0xD0",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 212,
+                    "byte_hex": "0xD0",
+                    "probability": 0.20772851004398746
+                  },
+                  {
+                    "token_id": 213,
+                    "byte_hex": "0xD1",
+                    "probability": 0.11969160816302389
+                  },
+                  {
+                    "token_id": 36,
+                    "byte_hex": "0x20",
+                    "probability": 0.11316459692323788
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.0471573659658602
+                  },
+                  {
+                    "token_id": 194,
+                    "byte_hex": "0xBE",
+                    "probability": 0.03708657487609218
+                  }
+                ]
+              }
+            ]
+          },
+          "regression": {
+            "correct": 0,
+            "total": 4,
+            "accuracy": 0,
+            "mean_target_nll": 5.57658025628781,
+            "predictions": [
+              {
+                "id": "reg2-add-001",
+                "target": "7",
+                "target_token_id": 59,
+                "target_byte_hex": "0x37",
+                "target_probability": 0.0030736609150312593,
+                "target_nll": 5.78488594735692,
+                "target_rank": 30,
+                "predicted_token_id": 212,
+                "predicted_byte_hex": "0xD0",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 212,
+                    "byte_hex": "0xD0",
+                    "probability": 0.208702744761233
+                  },
+                  {
+                    "token_id": 213,
+                    "byte_hex": "0xD1",
+                    "probability": 0.11854057532953464
+                  },
+                  {
+                    "token_id": 36,
+                    "byte_hex": "0x20",
+                    "probability": 0.11539065483421017
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.04847012388635805
+                  },
+                  {
+                    "token_id": 194,
+                    "byte_hex": "0xBE",
+                    "probability": 0.03627417485895144
+                  }
+                ]
+              },
+              {
+                "id": "reg2-sub-001",
+                "target": "7",
+                "target_token_id": 59,
+                "target_byte_hex": "0x37",
+                "target_probability": 0.0029025728613960534,
+                "target_nll": 5.842157741728473,
+                "target_rank": 30,
+                "predicted_token_id": 212,
+                "predicted_byte_hex": "0xD0",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 212,
+                    "byte_hex": "0xD0",
+                    "probability": 0.22603690003035126
+                  },
+                  {
+                    "token_id": 213,
+                    "byte_hex": "0xD1",
+                    "probability": 0.12096206427391454
+                  },
+                  {
+                    "token_id": 36,
+                    "byte_hex": "0x20",
+                    "probability": 0.12083137595954875
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.04622514291404218
+                  },
+                  {
+                    "token_id": 194,
+                    "byte_hex": "0xBE",
+                    "probability": 0.034880111130872866
+                  }
+                ]
+              },
+              {
+                "id": "reg2-mul-001",
+                "target": "9",
+                "target_token_id": 61,
+                "target_byte_hex": "0x39",
+                "target_probability": 0.005681457376557013,
+                "target_nll": 5.170547498780437,
+                "target_rank": 19,
+                "predicted_token_id": 212,
+                "predicted_byte_hex": "0xD0",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 212,
+                    "byte_hex": "0xD0",
+                    "probability": 0.18576632236407478
+                  },
+                  {
+                    "token_id": 213,
+                    "byte_hex": "0xD1",
+                    "probability": 0.1142723653555928
+                  },
+                  {
+                    "token_id": 36,
+                    "byte_hex": "0x20",
+                    "probability": 0.10843002430739929
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.051614485525616524
+                  },
+                  {
+                    "token_id": 194,
+                    "byte_hex": "0xBE",
+                    "probability": 0.0383300227031311
+                  }
+                ]
+              },
+              {
+                "id": "reg2-seq-001",
+                "target": "6",
+                "target_token_id": 58,
+                "target_byte_hex": "0x36",
+                "target_probability": 0.004051249863161362,
+                "target_nll": 5.5087298372854105,
+                "target_rank": 24,
+                "predicted_token_id": 212,
+                "predicted_byte_hex": "0xD0",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 212,
+                    "byte_hex": "0xD0",
+                    "probability": 0.24058087438993417
+                  },
+                  {
+                    "token_id": 36,
+                    "byte_hex": "0x20",
+                    "probability": 0.12452832491390883
+                  },
+                  {
+                    "token_id": 213,
+                    "byte_hex": "0xD1",
+                    "probability": 0.12248938330920967
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.0441941140324995
+                  },
+                  {
+                    "token_id": 194,
+                    "byte_hex": "0xBE",
+                    "probability": 0.03337057657970053
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "checkpoint_saved": false
+      },
+      "target_only_mask": {
+        "training_objective": "target_only_mask",
+        "updates": 160,
+        "epoch_loss": [
+          5.468682781529166,
+          5.145533161857005,
+          4.7302752593220365,
+          4.11000355173872,
+          3.336094688833688,
+          2.722792847622461,
+          2.368885086066202,
+          2.1611454543316295,
+          2.0171806484664723,
+          1.9052648657043827,
+          1.811447399392172,
+          1.7289434159266173,
+          1.6548685659279803,
+          1.5876493652805572,
+          1.525512996449469,
+          1.4661074495063553,
+          1.4065459259248958,
+          1.3434149198915335,
+          1.2727996453239052,
+          1.1911004497817548
+        ],
+        "before": {
+          "training": {
+            "correct": 0,
+            "total": 8,
+            "accuracy": 0,
+            "mean_target_nll": 5.521501863384823,
+            "predictions": [
+              {
+                "id": "tr2-add-001",
+                "target": "9",
+                "target_token_id": 61,
+                "target_byte_hex": "0x39",
+                "target_probability": 0.003927141512837565,
+                "target_nll": 5.539843468171633,
+                "target_rank": 106,
+                "predicted_token_id": 232,
+                "predicted_byte_hex": "0xE4",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 232,
+                    "byte_hex": "0xE4",
+                    "probability": 0.004883572796635173
+                  },
+                  {
+                    "token_id": 194,
+                    "byte_hex": "0xBE",
+                    "probability": 0.004777368192631965
+                  },
+                  {
+                    "token_id": 4,
+                    "byte_hex": "0x00",
+                    "probability": 0.004731833072935448
+                  },
+                  {
+                    "token_id": 213,
+                    "byte_hex": "0xD1",
+                    "probability": 0.004698898191660659
+                  },
+                  {
+                    "token_id": 63,
+                    "byte_hex": "0x3B",
+                    "probability": 0.004667818011938676
+                  }
+                ]
+              },
+              {
+                "id": "tr2-add-002",
+                "target": "8",
+                "target_token_id": 60,
+                "target_byte_hex": "0x38",
+                "target_probability": 0.004553489077285796,
+                "target_nll": 5.391861509710613,
+                "target_rank": 7,
+                "predicted_token_id": 175,
+                "predicted_byte_hex": "0xAB",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 175,
+                    "byte_hex": "0xAB",
+                    "probability": 0.004683065126705138
+                  },
+                  {
+                    "token_id": 81,
+                    "byte_hex": "0x4D",
+                    "probability": 0.00464730631960319
+                  },
+                  {
+                    "token_id": 153,
+                    "byte_hex": "0x95",
+                    "probability": 0.004639743836516868
+                  },
+                  {
+                    "token_id": 143,
+                    "byte_hex": "0x8B",
+                    "probability": 0.0045978964040068624
+                  },
+                  {
+                    "token_id": 67,
+                    "byte_hex": "0x3F",
+                    "probability": 0.004560103861924098
+                  }
+                ]
+              },
+              {
+                "id": "tr2-sub-001",
+                "target": "5",
+                "target_token_id": 57,
+                "target_byte_hex": "0x35",
+                "target_probability": 0.003828122971099115,
+                "target_nll": 5.565380681795821,
+                "target_rank": 133,
+                "predicted_token_id": 38,
+                "predicted_byte_hex": "0x22",
+                "predicted_text": "\"",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 38,
+                    "byte_hex": "0x22",
+                    "probability": 0.005256383015006674
+                  },
+                  {
+                    "token_id": 4,
+                    "byte_hex": "0x00",
+                    "probability": 0.004870694100953611
+                  },
+                  {
+                    "token_id": 259,
+                    "byte_hex": "0xFF",
+                    "probability": 0.0048494695040172285
+                  },
+                  {
+                    "token_id": 63,
+                    "byte_hex": "0x3B",
+                    "probability": 0.004768316074720517
+                  },
+                  {
+                    "token_id": 210,
+                    "byte_hex": "0xCE",
+                    "probability": 0.004710433595605671
+                  }
+                ]
+              },
+              {
+                "id": "tr2-sub-002",
+                "target": "4",
+                "target_token_id": 56,
+                "target_byte_hex": "0x34",
+                "target_probability": 0.00422024770530751,
+                "target_nll": 5.467861454716705,
+                "target_rank": 49,
+                "predicted_token_id": 4,
+                "predicted_byte_hex": "0x00",
+                "predicted_text": "\u0000",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 4,
+                    "byte_hex": "0x00",
+                    "probability": 0.004943818729994763
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.0048191793662656435
+                  },
+                  {
+                    "token_id": 99,
+                    "byte_hex": "0x5F",
+                    "probability": 0.004782650888836285
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.004733559444932695
+                  },
+                  {
+                    "token_id": 63,
+                    "byte_hex": "0x3B",
+                    "probability": 0.004728952657448614
+                  }
+                ]
+              },
+              {
+                "id": "tr2-mul-001",
+                "target": "6",
+                "target_token_id": 58,
+                "target_byte_hex": "0x36",
+                "target_probability": 0.0031836398124969844,
+                "target_nll": 5.749730141614799,
+                "target_rank": 249,
+                "predicted_token_id": 188,
+                "predicted_byte_hex": "0xB8",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.004898875586154742
+                  },
+                  {
+                    "token_id": 4,
+                    "byte_hex": "0x00",
+                    "probability": 0.004858004801284697
+                  },
+                  {
+                    "token_id": 99,
+                    "byte_hex": "0x5F",
+                    "probability": 0.004838194312321592
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.004802498900108003
+                  },
+                  {
+                    "token_id": 63,
+                    "byte_hex": "0x3B",
+                    "probability": 0.0047526889935307235
+                  }
+                ]
+              },
+              {
+                "id": "tr2-mul-002",
+                "target": "5",
+                "target_token_id": 57,
+                "target_byte_hex": "0x35",
+                "target_probability": 0.0036550305952878386,
+                "target_nll": 5.611650815011644,
+                "target_rank": 165,
+                "predicted_token_id": 60,
+                "predicted_byte_hex": "0x38",
+                "predicted_text": "8",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.0051680664123549555
+                  },
+                  {
+                    "token_id": 56,
+                    "byte_hex": "0x34",
+                    "probability": 0.004880437153275382
+                  },
+                  {
+                    "token_id": 232,
+                    "byte_hex": "0xE4",
+                    "probability": 0.004854401492301372
+                  },
+                  {
+                    "token_id": 175,
+                    "byte_hex": "0xAB",
+                    "probability": 0.004818625692594149
+                  },
+                  {
+                    "token_id": 258,
+                    "byte_hex": "0xFE",
+                    "probability": 0.004799984350774425
+                  }
+                ]
+              },
+              {
+                "id": "tr2-seq-001",
+                "target": "9",
+                "target_token_id": 61,
+                "target_byte_hex": "0x39",
+                "target_probability": 0.003704377221006814,
+                "target_nll": 5.598240125859182,
+                "target_rank": 160,
+                "predicted_token_id": 232,
+                "predicted_byte_hex": "0xE4",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 232,
+                    "byte_hex": "0xE4",
+                    "probability": 0.004982471684089736
+                  },
+                  {
+                    "token_id": 38,
+                    "byte_hex": "0x22",
+                    "probability": 0.00486745570058147
+                  },
+                  {
+                    "token_id": 4,
+                    "byte_hex": "0x00",
+                    "probability": 0.0048518480590207325
+                  },
+                  {
+                    "token_id": 92,
+                    "byte_hex": "0x58",
+                    "probability": 0.004761049930343509
+                  },
+                  {
+                    "token_id": 193,
+                    "byte_hex": "0xBD",
+                    "probability": 0.004757097044885508
+                  }
+                ]
+              },
+              {
+                "id": "tr2-seq-002",
+                "target": "8",
+                "target_token_id": 60,
+                "target_byte_hex": "0x38",
+                "target_probability": 0.005260933954006199,
+                "target_nll": 5.247446710198183,
+                "target_rank": 3,
+                "predicted_token_id": 232,
+                "predicted_byte_hex": "0xE4",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 232,
+                    "byte_hex": "0xE4",
+                    "probability": 0.005729027282568679
+                  },
+                  {
+                    "token_id": 176,
+                    "byte_hex": "0xAC",
+                    "probability": 0.005658915685019429
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.005260933954006199
+                  },
+                  {
+                    "token_id": 79,
+                    "byte_hex": "0x4B",
+                    "probability": 0.005189094684922297
+                  },
+                  {
+                    "token_id": 81,
+                    "byte_hex": "0x4D",
+                    "probability": 0.005054942786460747
+                  }
+                ]
+              }
+            ]
+          },
+          "exam": {
+            "correct": 0,
+            "total": 8,
+            "accuracy": 0,
+            "mean_target_nll": 5.512684396217533,
+            "predictions": [
+              {
+                "id": "ex2-add-001",
+                "target": "8",
+                "target_token_id": 60,
+                "target_byte_hex": "0x38",
+                "target_probability": 0.0042965386008080855,
+                "target_nll": 5.449945557006484,
+                "target_rank": 20,
+                "predicted_token_id": 125,
+                "predicted_byte_hex": "0x79",
+                "predicted_text": "y",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 125,
+                    "byte_hex": "0x79",
+                    "probability": 0.004727749038125657
+                  },
+                  {
+                    "token_id": 99,
+                    "byte_hex": "0x5F",
+                    "probability": 0.00466825480719567
+                  },
+                  {
+                    "token_id": 237,
+                    "byte_hex": "0xE9",
+                    "probability": 0.004651607119363508
+                  },
+                  {
+                    "token_id": 63,
+                    "byte_hex": "0x3B",
+                    "probability": 0.004565738261339935
+                  },
+                  {
+                    "token_id": 29,
+                    "byte_hex": "0x19",
+                    "probability": 0.004513977786537039
+                  }
+                ]
+              },
+              {
+                "id": "ex2-add-002",
+                "target": "8",
+                "target_token_id": 60,
+                "target_byte_hex": "0x38",
+                "target_probability": 0.004339645800998221,
+                "target_nll": 5.43996254687354,
+                "target_rank": 32,
+                "predicted_token_id": 259,
+                "predicted_byte_hex": "0xFF",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 259,
+                    "byte_hex": "0xFF",
+                    "probability": 0.005137238163091566
+                  },
+                  {
+                    "token_id": 38,
+                    "byte_hex": "0x22",
+                    "probability": 0.005076259552644674
+                  },
+                  {
+                    "token_id": 4,
+                    "byte_hex": "0x00",
+                    "probability": 0.005065188586688926
+                  },
+                  {
+                    "token_id": 136,
+                    "byte_hex": "0x84",
+                    "probability": 0.0049742914898545315
+                  },
+                  {
+                    "token_id": 237,
+                    "byte_hex": "0xE9",
+                    "probability": 0.00471321475316192
+                  }
+                ]
+              },
+              {
+                "id": "ex2-sub-001",
+                "target": "3",
+                "target_token_id": 55,
+                "target_byte_hex": "0x33",
+                "target_probability": 0.003964870251934852,
+                "target_nll": 5.5302821477763064,
+                "target_rank": 94,
+                "predicted_token_id": 176,
+                "predicted_byte_hex": "0xAC",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 176,
+                    "byte_hex": "0xAC",
+                    "probability": 0.005424617137573946
+                  },
+                  {
+                    "token_id": 216,
+                    "byte_hex": "0xD4",
+                    "probability": 0.005006500741425712
+                  },
+                  {
+                    "token_id": 201,
+                    "byte_hex": "0xC5",
+                    "probability": 0.004865182737900893
+                  },
+                  {
+                    "token_id": 124,
+                    "byte_hex": "0x78",
+                    "probability": 0.004771807886664697
+                  },
+                  {
+                    "token_id": 128,
+                    "byte_hex": "0x7C",
+                    "probability": 0.004736792762659982
+                  }
+                ]
+              },
+              {
+                "id": "ex2-sub-002",
+                "target": "3",
+                "target_token_id": 55,
+                "target_byte_hex": "0x33",
+                "target_probability": 0.004013217190405862,
+                "target_nll": 5.518162067455963,
+                "target_rank": 76,
+                "predicted_token_id": 112,
+                "predicted_byte_hex": "0x6C",
+                "predicted_text": "l",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 112,
+                    "byte_hex": "0x6C",
+                    "probability": 0.0047774359648986645
+                  },
+                  {
+                    "token_id": 30,
+                    "byte_hex": "0x1A",
+                    "probability": 0.0047114328935268365
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.0047006065111642546
+                  },
+                  {
+                    "token_id": 106,
+                    "byte_hex": "0x66",
+                    "probability": 0.004642799669518719
+                  },
+                  {
+                    "token_id": 239,
+                    "byte_hex": "0xEB",
+                    "probability": 0.004583981321393214
+                  }
+                ]
+              },
+              {
+                "id": "ex2-mul-001",
+                "target": "8",
+                "target_token_id": 60,
+                "target_byte_hex": "0x38",
+                "target_probability": 0.004308102883454838,
+                "target_nll": 5.447257638019859,
+                "target_rank": 20,
+                "predicted_token_id": 125,
+                "predicted_byte_hex": "0x79",
+                "predicted_text": "y",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 125,
+                    "byte_hex": "0x79",
+                    "probability": 0.004745330907396691
+                  },
+                  {
+                    "token_id": 99,
+                    "byte_hex": "0x5F",
+                    "probability": 0.004668351661496114
+                  },
+                  {
+                    "token_id": 237,
+                    "byte_hex": "0xE9",
+                    "probability": 0.004650510758147111
+                  },
+                  {
+                    "token_id": 63,
+                    "byte_hex": "0x3B",
+                    "probability": 0.004563464238611065
+                  },
+                  {
+                    "token_id": 29,
+                    "byte_hex": "0x19",
+                    "probability": 0.004521325506709996
+                  }
+                ]
+              },
+              {
+                "id": "ex2-mul-002",
+                "target": "9",
+                "target_token_id": 61,
+                "target_byte_hex": "0x39",
+                "target_probability": 0.0035949573247744714,
+                "target_nll": 5.628223158596004,
+                "target_rank": 175,
+                "predicted_token_id": 153,
+                "predicted_byte_hex": "0x95",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 153,
+                    "byte_hex": "0x95",
+                    "probability": 0.005243436466712499
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.005047888866802629
+                  },
+                  {
+                    "token_id": 175,
+                    "byte_hex": "0xAB",
+                    "probability": 0.004972346800019142
+                  },
+                  {
+                    "token_id": 128,
+                    "byte_hex": "0x7C",
+                    "probability": 0.004959256440749428
+                  },
+                  {
+                    "token_id": 208,
+                    "byte_hex": "0xCC",
+                    "probability": 0.004849550702359836
+                  }
+                ]
+              },
+              {
+                "id": "ex2-seq-001",
+                "target": "4",
+                "target_token_id": 56,
+                "target_byte_hex": "0x34",
+                "target_probability": 0.004191241626705804,
+                "target_nll": 5.474758257989397,
+                "target_rank": 51,
+                "predicted_token_id": 188,
+                "predicted_byte_hex": "0xB8",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.004955451930850182
+                  },
+                  {
+                    "token_id": 4,
+                    "byte_hex": "0x00",
+                    "probability": 0.004868050313764586
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.0047100370736982144
+                  },
+                  {
+                    "token_id": 99,
+                    "byte_hex": "0x5F",
+                    "probability": 0.004692644089730697
+                  },
+                  {
+                    "token_id": 175,
+                    "byte_hex": "0xAB",
+                    "probability": 0.004689816620888528
+                  }
+                ]
+              },
+              {
+                "id": "ex2-seq-002",
+                "target": "9",
+                "target_token_id": 61,
+                "target_byte_hex": "0x39",
+                "target_probability": 0.003650526789093333,
+                "target_nll": 5.612883796022705,
+                "target_rank": 178,
+                "predicted_token_id": 208,
+                "predicted_byte_hex": "0xCC",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 208,
+                    "byte_hex": "0xCC",
+                    "probability": 0.004880214166752452
+                  },
+                  {
+                    "token_id": 176,
+                    "byte_hex": "0xAC",
+                    "probability": 0.004856081014822702
+                  },
+                  {
+                    "token_id": 81,
+                    "byte_hex": "0x4D",
+                    "probability": 0.004806618271104705
+                  },
+                  {
+                    "token_id": 143,
+                    "byte_hex": "0x8B",
+                    "probability": 0.004790522481577301
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.004667021896036059
+                  }
+                ]
+              }
+            ]
+          },
+          "transfer": {
+            "correct": 0,
+            "total": 6,
+            "accuracy": 0,
+            "mean_target_nll": 5.603342268519423,
+            "predictions": [
+              {
+                "id": "trf2-add-001",
+                "target": "9",
+                "target_token_id": 61,
+                "target_byte_hex": "0x39",
+                "target_probability": 0.0034985821522629857,
+                "target_nll": 5.655397491915111,
+                "target_rank": 217,
+                "predicted_token_id": 210,
+                "predicted_byte_hex": "0xCE",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 210,
+                    "byte_hex": "0xCE",
+                    "probability": 0.004856958066165886
+                  },
+                  {
+                    "token_id": 237,
+                    "byte_hex": "0xE9",
+                    "probability": 0.004769845573696549
+                  },
+                  {
+                    "token_id": 99,
+                    "byte_hex": "0x5F",
+                    "probability": 0.0047396484407519176
+                  },
+                  {
+                    "token_id": 4,
+                    "byte_hex": "0x00",
+                    "probability": 0.004733601737136359
+                  },
+                  {
+                    "token_id": 125,
+                    "byte_hex": "0x79",
+                    "probability": 0.004732503003909755
+                  }
+                ]
+              },
+              {
+                "id": "trf2-sub-001",
+                "target": "6",
+                "target_token_id": 58,
+                "target_byte_hex": "0x36",
+                "target_probability": 0.003243376202114855,
+                "target_nll": 5.731140454032534,
+                "target_rank": 252,
+                "predicted_token_id": 125,
+                "predicted_byte_hex": "0x79",
+                "predicted_text": "y",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 125,
+                    "byte_hex": "0x79",
+                    "probability": 0.0048476076065601835
+                  },
+                  {
+                    "token_id": 210,
+                    "byte_hex": "0xCE",
+                    "probability": 0.0047631327749525455
+                  },
+                  {
+                    "token_id": 188,
+                    "byte_hex": "0xB8",
+                    "probability": 0.0047346904163061655
+                  },
+                  {
+                    "token_id": 237,
+                    "byte_hex": "0xE9",
+                    "probability": 0.004713905549316993
+                  },
+                  {
+                    "token_id": 4,
+                    "byte_hex": "0x00",
+                    "probability": 0.0047017433956299615
+                  }
+                ]
+              },
+              {
+                "id": "trf2-mul-001",
+                "target": "4",
+                "target_token_id": 56,
+                "target_byte_hex": "0x34",
+                "target_probability": 0.004790554857252742,
+                "target_nll": 5.341109037680641,
+                "target_rank": 6,
+                "predicted_token_id": 176,
+                "predicted_byte_hex": "0xAC",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 176,
+                    "byte_hex": "0xAC",
+                    "probability": 0.005528828494542728
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.005047950952493099
+                  },
+                  {
+                    "token_id": 175,
+                    "byte_hex": "0xAB",
+                    "probability": 0.004975634121823559
+                  },
+                  {
+                    "token_id": 128,
+                    "byte_hex": "0x7C",
+                    "probability": 0.004847627809301326
+                  },
+                  {
+                    "token_id": 9,
+                    "byte_hex": "0x05",
+                    "probability": 0.004815770542685032
+                  }
+                ]
+              },
+              {
+                "id": "trf2-mul-002",
+                "target": "6",
+                "target_token_id": 58,
+                "target_byte_hex": "0x36",
+                "target_probability": 0.002978672616450683,
+                "target_nll": 5.8162775084198035,
+                "target_rank": 260,
+                "predicted_token_id": 4,
+                "predicted_byte_hex": "0x00",
+                "predicted_text": "\u0000",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 4,
+                    "byte_hex": "0x00",
+                    "probability": 0.004746869362128006
+                  },
+                  {
+                    "token_id": 237,
+                    "byte_hex": "0xE9",
+                    "probability": 0.004664320183587645
+                  },
+                  {
+                    "token_id": 38,
+                    "byte_hex": "0x22",
+                    "probability": 0.004654423165661801
+                  },
+                  {
+                    "token_id": 150,
+                    "byte_hex": "0x92",
+                    "probability": 0.004630369880045036
+                  },
+                  {
+                    "token_id": 40,
+                    "byte_hex": "0x24",
+                    "probability": 0.004608096665411967
+                  }
+                ]
+              },
+              {
+                "id": "trf2-seq-001",
+                "target": "8",
+                "target_token_id": 60,
+                "target_byte_hex": "0x38",
+                "target_probability": 0.004760756738890769,
+                "target_nll": 5.347348644616027,
+                "target_rank": 5,
+                "predicted_token_id": 232,
+                "predicted_byte_hex": "0xE4",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 232,
+                    "byte_hex": "0xE4",
+                    "probability": 0.005158605494071752
+                  },
+                  {
+                    "token_id": 4,
+                    "byte_hex": "0x00",
+                    "probability": 0.004963479158701946
+                  },
+                  {
+                    "token_id": 38,
+                    "byte_hex": "0x22",
+                    "probability": 0.004776797900175775
+                  },
+                  {
+                    "token_id": 228,
+                    "byte_hex": "0xE0",
+                    "probability": 0.004776682115678388
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.004760756738890769
+                  }
+                ]
+              },
+              {
+                "id": "trf2-seq-002",
+                "target": "6",
+                "target_token_id": 58,
+                "target_byte_hex": "0x36",
+                "target_probability": 0.003251039542829516,
+                "target_nll": 5.728780474452423,
+                "target_rank": 228,
+                "predicted_token_id": 176,
+                "predicted_byte_hex": "0xAC",
+                "predicted_text": "�",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 176,
+                    "byte_hex": "0xAC",
+                    "probability": 0.005354319053736055
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.005127150394256135
+                  },
+                  {
+                    "token_id": 232,
+                    "byte_hex": "0xE4",
+                    "probability": 0.004976533568132599
+                  },
+                  {
+                    "token_id": 175,
+                    "byte_hex": "0xAB",
+                    "probability": 0.00495341985353858
+                  },
+                  {
+                    "token_id": 79,
+                    "byte_hex": "0x4B",
+                    "probability": 0.004944621291053024
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "after": {
+          "training": {
+            "correct": 5,
+            "total": 8,
+            "accuracy": 0.625,
+            "mean_target_nll": 0.917397052248425,
+            "predictions": [
+              {
+                "id": "tr2-add-001",
+                "target": "9",
+                "target_token_id": 61,
+                "target_byte_hex": "0x39",
+                "target_probability": 0.6102529162695782,
+                "target_nll": 0.4938817909092149,
+                "target_rank": 1,
+                "predicted_token_id": 61,
+                "predicted_byte_hex": "0x39",
+                "predicted_text": "9",
+                "byte_exact_match": true,
+                "top_k": [
+                  {
+                    "token_id": 61,
+                    "byte_hex": "0x39",
+                    "probability": 0.6102529162695782
+                  },
+                  {
+                    "token_id": 58,
+                    "byte_hex": "0x36",
+                    "probability": 0.12726547858481127
+                  },
+                  {
+                    "token_id": 57,
+                    "byte_hex": "0x35",
+                    "probability": 0.10340214094059634
+                  },
+                  {
+                    "token_id": 56,
+                    "byte_hex": "0x34",
+                    "probability": 0.08644686413956708
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.01579366463006093
+                  }
+                ]
+              },
+              {
+                "id": "tr2-add-002",
+                "target": "8",
+                "target_token_id": 60,
+                "target_byte_hex": "0x38",
+                "target_probability": 0.6646220874593181,
+                "target_nll": 0.4085366893988437,
+                "target_rank": 1,
+                "predicted_token_id": 60,
+                "predicted_byte_hex": "0x38",
+                "predicted_text": "8",
+                "byte_exact_match": true,
+                "top_k": [
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.6646220874593181
+                  },
+                  {
+                    "token_id": 57,
+                    "byte_hex": "0x35",
+                    "probability": 0.20160606578470347
+                  },
+                  {
+                    "token_id": 56,
+                    "byte_hex": "0x34",
+                    "probability": 0.039728794376256996
+                  },
+                  {
+                    "token_id": 58,
+                    "byte_hex": "0x36",
+                    "probability": 0.02911065137193036
+                  },
+                  {
+                    "token_id": 61,
+                    "byte_hex": "0x39",
+                    "probability": 0.015180789022301267
+                  }
+                ]
+              },
+              {
+                "id": "tr2-sub-001",
+                "target": "5",
+                "target_token_id": 57,
+                "target_byte_hex": "0x35",
+                "target_probability": 0.29549626610907215,
+                "target_nll": 1.2190990780565205,
+                "target_rank": 1,
+                "predicted_token_id": 57,
+                "predicted_byte_hex": "0x35",
+                "predicted_text": "5",
+                "byte_exact_match": true,
+                "top_k": [
+                  {
+                    "token_id": 57,
+                    "byte_hex": "0x35",
+                    "probability": 0.29549626610907215
+                  },
+                  {
+                    "token_id": 61,
+                    "byte_hex": "0x39",
+                    "probability": 0.23405608727833194
+                  },
+                  {
+                    "token_id": 58,
+                    "byte_hex": "0x36",
+                    "probability": 0.13411745757304347
+                  },
+                  {
+                    "token_id": 56,
+                    "byte_hex": "0x34",
+                    "probability": 0.12615801568376997
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.10190236217519341
+                  }
+                ]
+              },
+              {
+                "id": "tr2-sub-002",
+                "target": "4",
+                "target_token_id": 56,
+                "target_byte_hex": "0x34",
+                "target_probability": 0.1592178879587155,
+                "target_nll": 1.83748165033422,
+                "target_rank": 4,
+                "predicted_token_id": 61,
+                "predicted_byte_hex": "0x39",
+                "predicted_text": "9",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 61,
+                    "byte_hex": "0x39",
+                    "probability": 0.3337481224416938
+                  },
+                  {
+                    "token_id": 58,
+                    "byte_hex": "0x36",
+                    "probability": 0.2208432071864419
+                  },
+                  {
+                    "token_id": 57,
+                    "byte_hex": "0x35",
+                    "probability": 0.16383285530109806
+                  },
+                  {
+                    "token_id": 56,
+                    "byte_hex": "0x34",
+                    "probability": 0.1592178879587155
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.04426192986539033
+                  }
+                ]
+              },
+              {
+                "id": "tr2-mul-001",
+                "target": "6",
+                "target_token_id": 58,
+                "target_byte_hex": "0x36",
+                "target_probability": 0.23985274747246105,
+                "target_nll": 1.4277300961383999,
+                "target_rank": 2,
+                "predicted_token_id": 61,
+                "predicted_byte_hex": "0x39",
+                "predicted_text": "9",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 61,
+                    "byte_hex": "0x39",
+                    "probability": 0.29528655883197136
+                  },
+                  {
+                    "token_id": 58,
+                    "byte_hex": "0x36",
+                    "probability": 0.23985274747246105
+                  },
+                  {
+                    "token_id": 56,
+                    "byte_hex": "0x34",
+                    "probability": 0.16649568415904456
+                  },
+                  {
+                    "token_id": 57,
+                    "byte_hex": "0x35",
+                    "probability": 0.16374375800053542
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.04276063438107032
+                  }
+                ]
+              },
+              {
+                "id": "tr2-mul-002",
+                "target": "5",
+                "target_token_id": 57,
+                "target_byte_hex": "0x35",
+                "target_probability": 0.3103858105427688,
+                "target_nll": 1.16993920517554,
+                "target_rank": 2,
+                "predicted_token_id": 60,
+                "predicted_byte_hex": "0x38",
+                "predicted_text": "8",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.4083770456104042
+                  },
+                  {
+                    "token_id": 57,
+                    "byte_hex": "0x35",
+                    "probability": 0.3103858105427688
+                  },
+                  {
+                    "token_id": 56,
+                    "byte_hex": "0x34",
+                    "probability": 0.083370763034053
+                  },
+                  {
+                    "token_id": 58,
+                    "byte_hex": "0x36",
+                    "probability": 0.06889887206499036
+                  },
+                  {
+                    "token_id": 61,
+                    "byte_hex": "0x39",
+                    "probability": 0.04938130481117156
+                  }
+                ]
+              },
+              {
+                "id": "tr2-seq-001",
+                "target": "9",
+                "target_token_id": 61,
+                "target_byte_hex": "0x39",
+                "target_probability": 0.6415536641314692,
+                "target_nll": 0.4438624442842309,
+                "target_rank": 1,
+                "predicted_token_id": 61,
+                "predicted_byte_hex": "0x39",
+                "predicted_text": "9",
+                "byte_exact_match": true,
+                "top_k": [
+                  {
+                    "token_id": 61,
+                    "byte_hex": "0x39",
+                    "probability": 0.6415536641314692
+                  },
+                  {
+                    "token_id": 57,
+                    "byte_hex": "0x35",
+                    "probability": 0.10827075472184611
+                  },
+                  {
+                    "token_id": 58,
+                    "byte_hex": "0x36",
+                    "probability": 0.10003616604796464
+                  },
+                  {
+                    "token_id": 56,
+                    "byte_hex": "0x34",
+                    "probability": 0.07271129596790943
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.01865049155567055
+                  }
+                ]
+              },
+              {
+                "id": "tr2-seq-002",
+                "target": "8",
+                "target_token_id": 60,
+                "target_byte_hex": "0x38",
+                "target_probability": 0.7127350947707125,
+                "target_nll": 0.3386454636904302,
+                "target_rank": 1,
+                "predicted_token_id": 60,
+                "predicted_byte_hex": "0x38",
+                "predicted_text": "8",
+                "byte_exact_match": true,
+                "top_k": [
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.7127350947707125
+                  },
+                  {
+                    "token_id": 57,
+                    "byte_hex": "0x35",
+                    "probability": 0.18118115289595926
+                  },
+                  {
+                    "token_id": 56,
+                    "byte_hex": "0x34",
+                    "probability": 0.03455638184555683
+                  },
+                  {
+                    "token_id": 58,
+                    "byte_hex": "0x36",
+                    "probability": 0.023032019791302177
+                  },
+                  {
+                    "token_id": 61,
+                    "byte_hex": "0x39",
+                    "probability": 0.01270569909422795
+                  }
+                ]
+              }
+            ]
+          },
+          "exam": {
+            "correct": 0,
+            "total": 8,
+            "accuracy": 0,
+            "mean_target_nll": 4.426685646266814,
+            "predictions": [
+              {
+                "id": "ex2-add-001",
+                "target": "8",
+                "target_token_id": 60,
+                "target_byte_hex": "0x38",
+                "target_probability": 0.03810927903007471,
+                "target_nll": 3.2672974824050818,
+                "target_rank": 5,
+                "predicted_token_id": 61,
+                "predicted_byte_hex": "0x39",
+                "predicted_text": "9",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 61,
+                    "byte_hex": "0x39",
+                    "probability": 0.3857799457807723
+                  },
+                  {
+                    "token_id": 57,
+                    "byte_hex": "0x35",
+                    "probability": 0.18598396356679234
+                  },
+                  {
+                    "token_id": 58,
+                    "byte_hex": "0x36",
+                    "probability": 0.14471630645202724
+                  },
+                  {
+                    "token_id": 56,
+                    "byte_hex": "0x34",
+                    "probability": 0.10815310626744354
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.03810927903007471
+                  }
+                ]
+              },
+              {
+                "id": "ex2-add-002",
+                "target": "8",
+                "target_token_id": 60,
+                "target_byte_hex": "0x38",
+                "target_probability": 0.02356858166000908,
+                "target_nll": 3.7478407394913478,
+                "target_rank": 5,
+                "predicted_token_id": 61,
+                "predicted_byte_hex": "0x39",
+                "predicted_text": "9",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 61,
+                    "byte_hex": "0x39",
+                    "probability": 0.45355234693332025
+                  },
+                  {
+                    "token_id": 58,
+                    "byte_hex": "0x36",
+                    "probability": 0.16686423007557324
+                  },
+                  {
+                    "token_id": 57,
+                    "byte_hex": "0x35",
+                    "probability": 0.14752369161122594
+                  },
+                  {
+                    "token_id": 56,
+                    "byte_hex": "0x34",
+                    "probability": 0.12255980342897872
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.02356858166000908
+                  }
+                ]
+              },
+              {
+                "id": "ex2-sub-001",
+                "target": "3",
+                "target_token_id": 55,
+                "target_byte_hex": "0x33",
+                "target_probability": 0.0005697269090979033,
+                "target_nll": 7.470353418789818,
+                "target_rank": 85,
+                "predicted_token_id": 60,
+                "predicted_byte_hex": "0x38",
+                "predicted_text": "8",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.4820867282707391
+                  },
+                  {
+                    "token_id": 57,
+                    "byte_hex": "0x35",
+                    "probability": 0.26915292913893085
+                  },
+                  {
+                    "token_id": 56,
+                    "byte_hex": "0x34",
+                    "probability": 0.050007063441636364
+                  },
+                  {
+                    "token_id": 58,
+                    "byte_hex": "0x36",
+                    "probability": 0.03738548069946452
+                  },
+                  {
+                    "token_id": 61,
+                    "byte_hex": "0x39",
+                    "probability": 0.03143380018833156
+                  }
+                ]
+              },
+              {
+                "id": "ex2-sub-002",
+                "target": "3",
+                "target_token_id": 55,
+                "target_byte_hex": "0x33",
+                "target_probability": 0.0004100975194809012,
+                "target_nll": 7.799115574155874,
+                "target_rank": 217,
+                "predicted_token_id": 61,
+                "predicted_byte_hex": "0x39",
+                "predicted_text": "9",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 61,
+                    "byte_hex": "0x39",
+                    "probability": 0.46077478527815036
+                  },
+                  {
+                    "token_id": 57,
+                    "byte_hex": "0x35",
+                    "probability": 0.14980228207912027
+                  },
+                  {
+                    "token_id": 58,
+                    "byte_hex": "0x36",
+                    "probability": 0.12568977546369053
+                  },
+                  {
+                    "token_id": 56,
+                    "byte_hex": "0x34",
+                    "probability": 0.09232423763984964
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.0229386919256591
+                  }
+                ]
+              },
+              {
+                "id": "ex2-mul-001",
+                "target": "8",
+                "target_token_id": 60,
+                "target_byte_hex": "0x38",
+                "target_probability": 0.03941542746557415,
+                "target_nll": 3.233597979277923,
+                "target_rank": 5,
+                "predicted_token_id": 61,
+                "predicted_byte_hex": "0x39",
+                "predicted_text": "9",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 61,
+                    "byte_hex": "0x39",
+                    "probability": 0.3830107563474961
+                  },
+                  {
+                    "token_id": 57,
+                    "byte_hex": "0x35",
+                    "probability": 0.18876269810031124
+                  },
+                  {
+                    "token_id": 58,
+                    "byte_hex": "0x36",
+                    "probability": 0.14236764399867757
+                  },
+                  {
+                    "token_id": 56,
+                    "byte_hex": "0x34",
+                    "probability": 0.10689778634096156
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.03941542746557415
+                  }
+                ]
+              },
+              {
+                "id": "ex2-mul-002",
+                "target": "9",
+                "target_token_id": 61,
+                "target_byte_hex": "0x39",
+                "target_probability": 0.019701959801375717,
+                "target_nll": 3.9270371658828944,
+                "target_rank": 5,
+                "predicted_token_id": 60,
+                "predicted_byte_hex": "0x38",
+                "predicted_text": "8",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.5756961542256506
+                  },
+                  {
+                    "token_id": 57,
+                    "byte_hex": "0x35",
+                    "probability": 0.23760863411671904
+                  },
+                  {
+                    "token_id": 56,
+                    "byte_hex": "0x34",
+                    "probability": 0.04629859017081619
+                  },
+                  {
+                    "token_id": 58,
+                    "byte_hex": "0x36",
+                    "probability": 0.03511249462705596
+                  },
+                  {
+                    "token_id": 61,
+                    "byte_hex": "0x39",
+                    "probability": 0.019701959801375717
+                  }
+                ]
+              },
+              {
+                "id": "ex2-seq-001",
+                "target": "4",
+                "target_token_id": 56,
+                "target_byte_hex": "0x34",
+                "target_probability": 0.1504391382845991,
+                "target_nll": 1.8941966733637083,
+                "target_rank": 4,
+                "predicted_token_id": 61,
+                "predicted_byte_hex": "0x39",
+                "predicted_text": "9",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 61,
+                    "byte_hex": "0x39",
+                    "probability": 0.32989144538149007
+                  },
+                  {
+                    "token_id": 58,
+                    "byte_hex": "0x36",
+                    "probability": 0.2032528423754776
+                  },
+                  {
+                    "token_id": 57,
+                    "byte_hex": "0x35",
+                    "probability": 0.17891044701937087
+                  },
+                  {
+                    "token_id": 56,
+                    "byte_hex": "0x34",
+                    "probability": 0.1504391382845991
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.05236728276325547
+                  }
+                ]
+              },
+              {
+                "id": "ex2-seq-002",
+                "target": "9",
+                "target_token_id": 61,
+                "target_byte_hex": "0x39",
+                "target_probability": 0.017008430658466734,
+                "target_nll": 4.074046136767865,
+                "target_rank": 5,
+                "predicted_token_id": 60,
+                "predicted_byte_hex": "0x38",
+                "predicted_text": "8",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.6230847927572739
+                  },
+                  {
+                    "token_id": 57,
+                    "byte_hex": "0x35",
+                    "probability": 0.2229484900486472
+                  },
+                  {
+                    "token_id": 56,
+                    "byte_hex": "0x34",
+                    "probability": 0.03767171162079602
+                  },
+                  {
+                    "token_id": 58,
+                    "byte_hex": "0x36",
+                    "probability": 0.026538842930219797
+                  },
+                  {
+                    "token_id": 61,
+                    "byte_hex": "0x39",
+                    "probability": 0.017008430658466734
+                  }
+                ]
+              }
+            ]
+          },
+          "transfer": {
+            "correct": 1,
+            "total": 6,
+            "accuracy": 0.16666666666666666,
+            "mean_target_nll": 2.22574787061736,
+            "predictions": [
+              {
+                "id": "trf2-add-001",
+                "target": "9",
+                "target_token_id": 61,
+                "target_byte_hex": "0x39",
+                "target_probability": 0.43123660529285385,
+                "target_nll": 0.8410983713094291,
+                "target_rank": 1,
+                "predicted_token_id": 61,
+                "predicted_byte_hex": "0x39",
+                "predicted_text": "9",
+                "byte_exact_match": true,
+                "top_k": [
+                  {
+                    "token_id": 61,
+                    "byte_hex": "0x39",
+                    "probability": 0.43123660529285385
+                  },
+                  {
+                    "token_id": 57,
+                    "byte_hex": "0x35",
+                    "probability": 0.16092959115207825
+                  },
+                  {
+                    "token_id": 58,
+                    "byte_hex": "0x36",
+                    "probability": 0.15452289325610072
+                  },
+                  {
+                    "token_id": 56,
+                    "byte_hex": "0x34",
+                    "probability": 0.11276273811301028
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.02834481711541968
+                  }
+                ]
+              },
+              {
+                "id": "trf2-sub-001",
+                "target": "6",
+                "target_token_id": 58,
+                "target_byte_hex": "0x36",
+                "target_probability": 0.13706827264539392,
+                "target_nll": 1.9872761368070622,
+                "target_rank": 3,
+                "predicted_token_id": 61,
+                "predicted_byte_hex": "0x39",
+                "predicted_text": "9",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 61,
+                    "byte_hex": "0x39",
+                    "probability": 0.3865057591716106
+                  },
+                  {
+                    "token_id": 57,
+                    "byte_hex": "0x35",
+                    "probability": 0.19865576043746044
+                  },
+                  {
+                    "token_id": 58,
+                    "byte_hex": "0x36",
+                    "probability": 0.13706827264539392
+                  },
+                  {
+                    "token_id": 56,
+                    "byte_hex": "0x34",
+                    "probability": 0.10732407914873784
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.04612610372731415
+                  }
+                ]
+              },
+              {
+                "id": "trf2-mul-001",
+                "target": "4",
+                "target_token_id": 56,
+                "target_byte_hex": "0x34",
+                "target_probability": 0.04876030147028982,
+                "target_nll": 3.020838791650488,
+                "target_rank": 3,
+                "predicted_token_id": 60,
+                "predicted_byte_hex": "0x38",
+                "predicted_text": "8",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.5774333035317847
+                  },
+                  {
+                    "token_id": 57,
+                    "byte_hex": "0x35",
+                    "probability": 0.2367820685441298
+                  },
+                  {
+                    "token_id": 56,
+                    "byte_hex": "0x34",
+                    "probability": 0.04876030147028982
+                  },
+                  {
+                    "token_id": 58,
+                    "byte_hex": "0x36",
+                    "probability": 0.03513884331975691
+                  },
+                  {
+                    "token_id": 61,
+                    "byte_hex": "0x39",
+                    "probability": 0.02165096040176243
+                  }
+                ]
+              },
+              {
+                "id": "trf2-mul-002",
+                "target": "6",
+                "target_token_id": 58,
+                "target_byte_hex": "0x36",
+                "target_probability": 0.16307450619841868,
+                "target_nll": 1.813548089368835,
+                "target_rank": 3,
+                "predicted_token_id": 61,
+                "predicted_byte_hex": "0x39",
+                "predicted_text": "9",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 61,
+                    "byte_hex": "0x39",
+                    "probability": 0.3411236008095948
+                  },
+                  {
+                    "token_id": 57,
+                    "byte_hex": "0x35",
+                    "probability": 0.19883381433897745
+                  },
+                  {
+                    "token_id": 58,
+                    "byte_hex": "0x36",
+                    "probability": 0.16307450619841868
+                  },
+                  {
+                    "token_id": 56,
+                    "byte_hex": "0x34",
+                    "probability": 0.12928103623239645
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.04516588186350347
+                  }
+                ]
+              },
+              {
+                "id": "trf2-seq-001",
+                "target": "8",
+                "target_token_id": 60,
+                "target_byte_hex": "0x38",
+                "target_probability": 0.1164165387380857,
+                "target_nll": 2.1505806683992277,
+                "target_rank": 5,
+                "predicted_token_id": 61,
+                "predicted_byte_hex": "0x39",
+                "predicted_text": "9",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 61,
+                    "byte_hex": "0x39",
+                    "probability": 0.2782476117132777
+                  },
+                  {
+                    "token_id": 57,
+                    "byte_hex": "0x35",
+                    "probability": 0.2211330582436664
+                  },
+                  {
+                    "token_id": 58,
+                    "byte_hex": "0x36",
+                    "probability": 0.16505779107974566
+                  },
+                  {
+                    "token_id": 56,
+                    "byte_hex": "0x34",
+                    "probability": 0.14084216138707772
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.1164165387380857
+                  }
+                ]
+              },
+              {
+                "id": "trf2-seq-002",
+                "target": "6",
+                "target_token_id": 58,
+                "target_byte_hex": "0x36",
+                "target_probability": 0.02898012101842822,
+                "target_nll": 3.54114516616912,
+                "target_rank": 4,
+                "predicted_token_id": 60,
+                "predicted_byte_hex": "0x38",
+                "predicted_text": "8",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.653326340251483
+                  },
+                  {
+                    "token_id": 57,
+                    "byte_hex": "0x35",
+                    "probability": 0.20828503891691
+                  },
+                  {
+                    "token_id": 56,
+                    "byte_hex": "0x34",
+                    "probability": 0.04190211702488177
+                  },
+                  {
+                    "token_id": 58,
+                    "byte_hex": "0x36",
+                    "probability": 0.02898012101842822
+                  },
+                  {
+                    "token_id": 61,
+                    "byte_hex": "0x39",
+                    "probability": 0.018799847397550386
+                  }
+                ]
+              }
+            ]
+          },
+          "regression": {
+            "correct": 1,
+            "total": 4,
+            "accuracy": 0.25,
+            "mean_target_nll": 4.499821639266715,
+            "predictions": [
+              {
+                "id": "reg2-add-001",
+                "target": "7",
+                "target_token_id": 59,
+                "target_byte_hex": "0x37",
+                "target_probability": 0.0003941464502167754,
+                "target_nll": 7.838788016672259,
+                "target_rank": 69,
+                "predicted_token_id": 61,
+                "predicted_byte_hex": "0x39",
+                "predicted_text": "9",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 61,
+                    "byte_hex": "0x39",
+                    "probability": 0.3982654155361127
+                  },
+                  {
+                    "token_id": 58,
+                    "byte_hex": "0x36",
+                    "probability": 0.18494582263857356
+                  },
+                  {
+                    "token_id": 57,
+                    "byte_hex": "0x35",
+                    "probability": 0.15436696626446406
+                  },
+                  {
+                    "token_id": 56,
+                    "byte_hex": "0x34",
+                    "probability": 0.13772074733511452
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.0416253718072389
+                  }
+                ]
+              },
+              {
+                "id": "reg2-sub-001",
+                "target": "7",
+                "target_token_id": 59,
+                "target_byte_hex": "0x37",
+                "target_probability": 0.0005591009237692408,
+                "target_nll": 7.489180557689719,
+                "target_rank": 57,
+                "predicted_token_id": 61,
+                "predicted_byte_hex": "0x39",
+                "predicted_text": "9",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 61,
+                    "byte_hex": "0x39",
+                    "probability": 0.2679474897932709
+                  },
+                  {
+                    "token_id": 57,
+                    "byte_hex": "0x35",
+                    "probability": 0.24476035229577173
+                  },
+                  {
+                    "token_id": 58,
+                    "byte_hex": "0x36",
+                    "probability": 0.14910773417109066
+                  },
+                  {
+                    "token_id": 56,
+                    "byte_hex": "0x34",
+                    "probability": 0.12812772925686905
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.09866158025354968
+                  }
+                ]
+              },
+              {
+                "id": "reg2-mul-001",
+                "target": "9",
+                "target_token_id": 61,
+                "target_byte_hex": "0x39",
+                "target_probability": 0.43871095325719894,
+                "target_nll": 0.8239145035875769,
+                "target_rank": 1,
+                "predicted_token_id": 61,
+                "predicted_byte_hex": "0x39",
+                "predicted_text": "9",
+                "byte_exact_match": true,
+                "top_k": [
+                  {
+                    "token_id": 61,
+                    "byte_hex": "0x39",
+                    "probability": 0.43871095325719894
+                  },
+                  {
+                    "token_id": 58,
+                    "byte_hex": "0x36",
+                    "probability": 0.1574823527197458
+                  },
+                  {
+                    "token_id": 57,
+                    "byte_hex": "0x35",
+                    "probability": 0.15657768168695102
+                  },
+                  {
+                    "token_id": 56,
+                    "byte_hex": "0x34",
+                    "probability": 0.11448740923824227
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.02651543652348448
+                  }
+                ]
+              },
+              {
+                "id": "reg2-seq-001",
+                "target": "6",
+                "target_token_id": 58,
+                "target_byte_hex": "0x36",
+                "target_probability": 0.15764596639880085,
+                "target_nll": 1.8474034791173055,
+                "target_rank": 3,
+                "predicted_token_id": 61,
+                "predicted_byte_hex": "0x39",
+                "predicted_text": "9",
+                "byte_exact_match": false,
+                "top_k": [
+                  {
+                    "token_id": 61,
+                    "byte_hex": "0x39",
+                    "probability": 0.4026846853741591
+                  },
+                  {
+                    "token_id": 57,
+                    "byte_hex": "0x35",
+                    "probability": 0.17663604812309472
+                  },
+                  {
+                    "token_id": 58,
+                    "byte_hex": "0x36",
+                    "probability": 0.15764596639880085
+                  },
+                  {
+                    "token_id": 56,
+                    "byte_hex": "0x34",
+                    "probability": 0.12495966364643006
+                  },
+                  {
+                    "token_id": 60,
+                    "byte_hex": "0x38",
+                    "probability": 0.05606466730073952
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "checkpoint_saved": false
+      }
+    },
+    "interpretation": "Target-only masking materially improved fitting of target bytes: training byte accuracy 0/8 -> 5/8; mean target NLL 5.3025 -> 0.9174. Transfer improved from 0/6 to 1/6 and mean target NLL 5.2266 -> 2.2257. Held-out exam remained 0/8, although mean target NLL improved 5.0866 -> 4.4267. Therefore prompt-loss dilution is supported as one cause of weak target learning, but target-only masking also overfits the tiny synthetic training set and does not establish generalization. Regression baseline was 0/4 for both, after target-only 1/4; comparison is limited because baseline had no correct answers. Do not replace the production training objective on this evidence alone.",
+    "semantic_understanding": "not_evaluated",
+    "checkpoint_saved": false,
+    "trained_parameters_persisted": false
+  },
+  "rollback": {
+    "baseline_commit": "e91ffdfcd8a64880194eba6aa87cf85e4ee47abc",
+    "experiment_commit": "17ba059524861b59cee7599b4ee14e40036e6e0a",
+    "checkpoint_saved": false,
+    "trained_parameters_persisted": false,
+    "note": "Обе ветви обучались только в RAM GitHub Actions runner; параметры уничтожены после завершения процесса."
+  }
+}
