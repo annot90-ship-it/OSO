@@ -6,8 +6,8 @@
 ## Текущее состояние
 | Поле | Значение |
 |---|---|
-| Версия проекта | 0.24.0 |
-| Статус | EXP-024-001: CI success; evenly spread replay retention 1/4, но exam 8,33% и transfer 0%; в production не принят |
+| Версия проекта | 0.25.0 |
+| Статус | EXP-025-001: CI success; replay не предотвращает раннее забывание, retention на 320 updates 0,67/4; production objective не менялся |
 | Версия модели | Нет |
 | Базовые веса | Не выбраны |
 | Адаптеры | Нет |
@@ -94,3 +94,7 @@
 | 0.24.0 | 2026-12-31 | 15a2cd8f046b8794762f130f8fcc3d2d26475266 | EXP-024-001: равномерное распределение 40 replay updates по 320; retention 1/4 на каждом seed, но exam 8,33%, transfer 0%; production objective не менялся | Исследовательская версия; spread replay не принят |
 
 **Точка возврата до 0.24.0:** `4d08f0e3c2028369578e0eef1221eb3239955d80`. **Экспериментальный CI:** `53042786581` (success). **Registry:** `Experiments/Registry/EXP-024-001.json`.
+
+| 0.25.0 | 2027-01-01 | FINAL_COMMIT_PENDING | EXP-025-001: forgetting trajectory, 120/120 unit-тестов, CI 53044660431; replay 12,5% не предотвращает раннюю потерю; production objective не менялся | Исследовательская версия; replay не принят |
+
+**Точка возврата до 0.25.0:** `eb78452721ef88f6cb1a2424946a5b241f7ac889`. **Экспериментальный CI:** `53044660431` (success). **Registry:** `Experiments/Registry/EXP-025-001.json`.
