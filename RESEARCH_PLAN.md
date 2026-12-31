@@ -188,3 +188,23 @@ CI run `53035419774`, 113/113 unit-тестов. Target-only exact-match: traini
 
 ### Результат EXP-022-001
 CI run `53038743382`: success, 116/116 unit-тестов. На каждом seed baseline был 4/4. При равном бюджете 320 main updates no-replay сохранил 0/4 в среднем (все seed 0/4), replay 25% сохранил в среднем 2/4 (медиана 3/4, диапазон 0–3/4). Средний training exact-match: 29,17% без replay против 14,58% с replay; exam 16,67% против 11,11%; transfer 4,17% в обоих вариантах. Replay уменьшил забывание, но не сохранил все mapping на каждом seed и снизил качество на training/exam. Решение: не переносить replay в production; изучить компромисс отдельно. Семантическое понимание не оценивалось. Параметры/checkpoint не сохранялись. Registry: `Experiments/Registry/EXP-022-001.json`.
+
+
+## Этап 5B — replay ratio 12,5% (0.23.0)
+- [x] Проверить replay ratio 12,5% при том же бюджете 320 updates и seed 3/7/19.
+- [x] Сохранить baseline и per-seed retention; подтвердить 4/4 baseline на каждом seed.
+- [x] Сравнить training/exam/transfer и retention с no-replay и предыдущим replay 25%.
+- [x] Зафиксировать EXP-023-001 в Registry и сохранить SHA-256 неизменных датасетов.
+- [x] Не менять production objective и не сохранять параметры/checkpoint.
+
+### Результат EXP-023-001
+CI run `53040907839`: success, 116/116 unit-тестов. При replay 12,5% (280 curriculum + 40 replay updates) retention составил seed 3 — 1/4, seed 7 — 0/4, seed 19 — 1/4; среднее 0,67/4 против 0/4 без replay. Training exact-match 16,67% против 29,17%; exam 19,44% против 16,67%; transfer 4,17% в обоих вариантах. В сравнении с replay 25% exam выше (19,44% против 11,11%), но retention ниже (0,67/4 против 2/4). Решение: не принимать replay в production; компромисс не решён. Семантическое понимание не оценивалось. Registry: `Experiments/Registry/EXP-023-001.json`.
+
+## Этап 5C — проверка стратегии распределения replay (следующий исследовательский шаг)
+- [ ] Сравнить текущий случайно перемешанный schedule с вариантом, где replay updates равномерно распределены по всему ходу обучения, а не только случайно перемешаны.
+- [ ] Сохранить равный бюджет 320 main updates, 12,5% replay (40 updates), seed 3/7/19, одинаковый warm-up и paired initialization.
+- [ ] Использовать те же v3 learning, transfer и retention datasets; не менять состав и ключи.
+- [ ] Измерять training/exam/transfer exact-match и NLL, retention 4/4 baseline на каждом seed.
+- [ ] Сначала проверить schedule unit-тестами; запускать эксперимент opt-in через CI.
+- [ ] Не менять OzoCore/production objective и не сохранять параметры/checkpoint.
+- [ ] Не считать улучшение exact-match доказательством семантического понимания.
