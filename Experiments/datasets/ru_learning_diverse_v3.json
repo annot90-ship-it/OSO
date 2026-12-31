@@ -184,9 +184,9 @@
     {
       "id": "ex3-mul-002",
       "skill": "arithmetic_multiplication",
-      "prompt": "Пять повторить два раза — сколько всего?",
+      "prompt": "Пять повторить один раз — сколько получится?",
       "accepted_answers": [
-        "0"
+        "5"
       ],
       "source": "synthetic-heldout"
     },
