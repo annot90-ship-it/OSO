@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "experiment_id": "EXP-021-001",
   "project_version": "0.21.0",
-  "status": "completed_with_negative_retention_result",
+  "status": "failed",
   "purpose": "Проверить multi-seed обобщение на расширенном синтетическом корпусе и измерить забывание ранее освоенных точных prompt-answer соответствий при ненулевом baseline.",
   "created_utc": "2026-12-31T20:49:21.030768+00:00",
   "git_commit": "c5e5d6fc51c5b4b80b0d35fd02456c1f7dbd4f94",
