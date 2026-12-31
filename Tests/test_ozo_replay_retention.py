@@ -12,6 +12,14 @@ class OzoReplayRetentionTests(unittest.TestCase):
         self.assertEqual(sum(kind == "replay" for kind, _ in schedule), 5)
         self.assertEqual(sum(kind == "curriculum" for kind, _ in schedule), 15)
 
+    def test_lower_replay_ratio_keeps_expected_update_budget(self):
+        training = [{"id": f"t{i}"} for i in range(4)]
+        replay = [{"id": f"r{i}"} for i in range(2)]
+        schedule = make_schedule(training, replay, 320, 0.125, 3)
+        self.assertEqual(len(schedule), 320)
+        self.assertEqual(sum(kind == "replay" for kind, _ in schedule), 40)
+        self.assertEqual(sum(kind == "curriculum" for kind, _ in schedule), 280)
+
     def test_replay_schedule_is_deterministic_for_seed(self):
         training = [{"id": "t1"}, {"id": "t2"}]
         replay = [{"id": "r1"}]
