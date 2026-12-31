@@ -101,3 +101,14 @@
 - Arm B target-only mask: training/exam/transfer = 5/8, 0/8, 1/6; target NLL = 0.9174 / 4.4267 / 2.2257. Regression = 1/4 против 0/4 у A, но исходный baseline также 0/4, поэтому сохранение навыков не доказано.
 - Вывод: prompt-loss dilution — подтверждённый фактор слабого обучения target byte; однако target-only objective пока переобучается на малом наборе и не проходит exam exact-match. Не менять основной training API по одному seed. Следующий шаг — повторить A/B на нескольких seed и расширенном разнообразном корпусе либо сначала диагностировать недостаток обобщения/представления задач.
 - Отчёт: `Experiments/Registry/EXP-019-001.json`. Веса и checkpoint не сохранялись.
+
+
+## Этап 0.20.0 — multi-seed проверка objective (обязателен к учёту)
+- EXP-020-001: парный A/B на seed 3, 7, 19; 20 эпох; 160 updates на arm/seed; hidden_size=16; learning_rate=0.08; одинаковая инициализация внутри пары, одинаковые данные/порядок/архитектура.
+- Full-sequence mean дал 0/8 training, 0/8 exam, 0/6 transfer на всех seed.
+- Target-only mask дал training 5/8, 5/8, 4/8; exam 0/8 на всех seed; transfer 1/6 на всех seed. Средний exam target NLL 5.1947→4.2907, но exact-match exam не улучшился.
+- Regression после обучения: target-only 1/4, full objective 0/4; baseline до обучения был 0/4, поэтому это не доказательство retention.
+- Вывод: преимущество target-only на этом узком synthetic one-byte наборе воспроизводится, но обобщение не подтверждено. Не переносить его в `OzoCore.train_sequence()` или `OzoTrainingSession`.
+- Во время первого запуска seed 3 обнаружилось, что старый diagnostic helper не обрабатывает special-token prediction IDs; runner получил локальный безопасный вывод PAD/BOS/EOS/UNK как специальных токенов, не байтов. Production diagnostics и ядро не менялись.
+- CI run `53033626724`: 112/112 unit-тестов и multi-seed experiment успешны. Отчёт `Experiments/Registry/EXP-020-001.json`. Веса/checkpoint не сохранялись.
+- Следующий этап: расширить синтетический корпус формулировок и целевых значений, а также подготовить retention задачи с ненулевым baseline. Только после этого повторно оценивать production objective.
