@@ -98,3 +98,7 @@
 | 0.25.0 | 2027-01-01 | fe453d48f8e00d4536bf456532e8fee383b65dac | EXP-025-001: forgetting trajectory, 120/120 unit-тестов, CI 53044660431; replay 12,5% не предотвращает раннюю потерю; production objective не менялся | Исследовательская версия; replay не принят |
 
 **Точка возврата до 0.25.0:** `eb78452721ef88f6cb1a2424946a5b241f7ac889`. **Экспериментальный CI:** `53044660431` (success). **Registry:** `Experiments/Registry/EXP-025-001.json`.
+
+| 0.26.0 | 2027-01-01 | 8aa3a1c40790fcce2f247ed547617c669c46981c | EXP-026-001: 17 checkpoints (0–80, шаг 5); no-replay: 10/12 mappings потеряны на шаге 5; replay 12,5%: 7/12 на шаге 5; CI 53047464945 success; Registry добавлен и включён в CI | Исследовательская версия; replay не предотвращает раннее забывание |
+
+**Точка возврата до 0.26.0:** `3689549b57e3fd224aa14507cfcb611ebd883efb`. **Экспериментальный CI:** `53047464945` (success). **Registry:** `Experiments/Registry/EXP-026-001.json`. **Следующий baseline:** `bb55238c17a8d79d0227f856dbf5e8442741dbe9` (fine-grained runner before 0.27.0).
