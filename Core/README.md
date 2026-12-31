@@ -33,3 +33,12 @@ This directory contains a small recurrent neural-core experiment and its provena
 - No persistent training run or trained-weight artifact is produced by the tests.
 
 Run: `python -m unittest discover -s Tests -v`.
+
+
+## Transfer and retention evaluator (0.12.0)
+- `Core/ozo_evaluation.py` keeps transfer tasks separate from the regression split.
+- Exact-answer tasks are scored only by normalized exact match.
+- Explanation tasks are sent to manual review; their rubric and answer keys are hidden from the student view.
+- `compare_regression()` compares correct regression items before and after an experiment and reports lost exact-match items.
+- The evaluator always marks semantic understanding as `not_evaluated`; it does not train OzoCore or modify weights.
+- Dataset: `Experiments/datasets/ru_transfer_retention_v1.json`; synthetic and authored for tests.
