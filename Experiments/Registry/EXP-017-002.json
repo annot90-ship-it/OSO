@@ -1,0 +1,301 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "EXP-017-002",
+  "project_version": "0.18.0",
+  "status": "failed",
+  "purpose": "Диагностировать расхождение между teacher-forced loss и greedy next-byte генерацией: проверить raw token ID/HEX, target rank/probability и способность ядра выучить один ASCII byte на контролируемом примере.",
+  "created_utc": "2026-12-31T20:16:23.045182+00:00",
+  "git_commit": "d4cef2d257d1771bae00c7169ce30eae3d69778a",
+  "baseline": {
+    "model": "OzoCore random initialization",
+    "seed": 7,
+    "hidden_size": 16,
+    "learning_rate": 0.08,
+    "validation_loss": 5.512684396217533,
+    "byte_exact_accuracy": {
+      "training": "0/8",
+      "exam": "0/8",
+      "transfer": "0/6"
+    },
+    "sample": {
+      "prompt": "2+2=",
+      "target": "4",
+      "target_token_id": 56,
+      "target_byte_hex": "0x34",
+      "predicted_token_id": 237,
+      "predicted_byte_hex": "0xE9",
+      "target_rank": 213,
+      "target_probability": 0.0033913262138023934
+    }
+  },
+  "configuration": {
+    "runner": "GitHub Actions ubuntu-latest",
+    "python_version": "3.11.18",
+    "seed": 7,
+    "epochs": 20,
+    "toy_updates": 300,
+    "hidden_size": 16,
+    "learning_rate": 0.08,
+    "top_k": 5,
+    "checkpoint_saved": false,
+    "duration_seconds": 7.506248876
+  },
+  "metrics": {
+    "unit_tests": "103/103 passed",
+    "training_loss_epoch_1": 5.511610099585274,
+    "training_loss_epoch_20": 3.228405800866746,
+    "baseline_validation_loss": 5.512684396217533,
+    "after_validation_loss": 5.086575221500113,
+    "validation_loss_delta": -0.4261091747174195,
+    "after_training_byte_exact_accuracy": {
+      "training": "0/8",
+      "exam": "0/8",
+      "transfer": "0/6"
+    },
+    "after_training_predictions": {
+      "training": [
+        {
+          "id": "tr2-add-001",
+          "target_id": 61,
+          "predicted_id": 212,
+          "hex": "0xD0",
+          "target_rank": 20,
+          "target_probability": 0.00495965374782272
+        },
+        {
+          "id": "tr2-add-002",
+          "target_id": 60,
+          "predicted_id": 212,
+          "hex": "0xD0",
+          "target_rank": 15,
+          "target_probability": 0.007200106005240303
+        },
+        {
+          "id": "tr2-sub-001",
+          "target_id": 57,
+          "predicted_id": 212,
+          "hex": "0xD0",
+          "target_rank": 25,
+          "target_probability": 0.0037715770127456855
+        },
+        {
+          "id": "tr2-sub-002",
+          "target_id": 56,
+          "predicted_id": 212,
+          "hex": "0xD0",
+          "target_rank": 21,
+          "target_probability": 0.004922036488364783
+        },
+        {
+          "id": "tr2-mul-001",
+          "target_id": 58,
+          "predicted_id": 212,
+          "hex": "0xD0",
+          "target_rank": 24,
+          "target_probability": 0.004528702256682175
+        },
+        {
+          "id": "tr2-mul-002",
+          "target_id": 57,
+          "predicted_id": 212,
+          "hex": "0xD0",
+          "target_rank": 28,
+          "target_probability": 0.003863810225405385
+        },
+        {
+          "id": "tr2-seq-001",
+          "target_id": 61,
+          "predicted_id": 212,
+          "hex": "0xD0",
+          "target_rank": 20,
+          "target_probability": 0.004527733136399259
+        },
+        {
+          "id": "tr2-seq-002",
+          "target_id": 60,
+          "predicted_id": 212,
+          "hex": "0xD0",
+          "target_rank": 15,
+          "target_probability": 0.007191397498663621
+        }
+      ],
+      "exam": [
+        {
+          "id": "ex2-add-001",
+          "target_id": 60,
+          "predicted_id": 212,
+          "hex": "0xD0",
+          "target_rank": 15,
+          "target_probability": 0.007715105696255803
+        },
+        {
+          "id": "ex2-add-002",
+          "target_id": 60,
+          "predicted_id": 212,
+          "hex": "0xD0",
+          "target_rank": 15,
+          "target_probability": 0.008186014169768838
+        },
+        {
+          "id": "ex2-sub-001",
+          "target_id": 55,
+          "predicted_id": 212,
+          "hex": "0xD0",
+          "target_rank": 23,
+          "target_probability": 0.00555203563751881
+        },
+        {
+          "id": "ex2-sub-002",
+          "target_id": 55,
+          "predicted_id": 212,
+          "hex": "0xD0",
+          "target_rank": 23,
+          "target_probability": 0.004898648025984344
+        },
+        {
+          "id": "ex2-mul-001",
+          "target_id": 60,
+          "predicted_id": 212,
+          "hex": "0xD0",
+          "target_rank": 15,
+          "target_probability": 0.007719977800649092
+        },
+        {
+          "id": "ex2-mul-002",
+          "target_id": 61,
+          "predicted_id": 212,
+          "hex": "0xD0",
+          "target_rank": 20,
+          "target_probability": 0.006006417095504228
+        },
+        {
+          "id": "ex2-seq-001",
+          "target_id": 56,
+          "predicted_id": 212,
+          "hex": "0xD0",
+          "target_rank": 21,
+          "target_probability": 0.004354102420821163
+        },
+        {
+          "id": "ex2-seq-002",
+          "target_id": 61,
+          "predicted_id": 212,
+          "hex": "0xD0",
+          "target_rank": 20,
+          "target_probability": 0.0061285052653378405
+        }
+      ],
+      "transfer": [
+        {
+          "id": "trf2-add-001",
+          "target_id": 61,
+          "predicted_id": 212,
+          "hex": "0xD0",
+          "target_rank": 19,
+          "target_probability": 0.005722330305252828
+        },
+        {
+          "id": "trf2-sub-001",
+          "target_id": 58,
+          "predicted_id": 212,
+          "hex": "0xD0",
+          "target_rank": 24,
+          "target_probability": 0.004877799271568596
+        },
+        {
+          "id": "trf2-mul-001",
+          "target_id": 56,
+          "predicted_id": 212,
+          "hex": "0xD0",
+          "target_rank": 18,
+          "target_probability": 0.006767897901307419
+        },
+        {
+          "id": "trf2-mul-002",
+          "target_id": 58,
+          "predicted_id": 212,
+          "hex": "0xD0",
+          "target_rank": 24,
+          "target_probability": 0.004881292176124928
+        },
+        {
+          "id": "trf2-seq-001",
+          "target_id": 60,
+          "predicted_id": 212,
+          "hex": "0xD0",
+          "target_rank": 15,
+          "target_probability": 0.005803337497045169
+        },
+        {
+          "id": "trf2-seq-002",
+          "target_id": 58,
+          "predicted_id": 212,
+          "hex": "0xD0",
+          "target_rank": 24,
+          "target_probability": 0.004490405856762363
+        }
+      ]
+    },
+    "controlled_ascii_probe": {
+      "prompt": "2+2=",
+      "target": "4",
+      "target_token_id": 56,
+      "target_byte_hex": "0x34",
+      "updates": 300,
+      "first_training_loss": 5.549577526511244,
+      "last_training_loss": 0.019729547721610115,
+      "before": {
+        "predicted_token_id": 237,
+        "predicted_byte_hex": "0xE9",
+        "target_rank": 213,
+        "target_probability": 0.0033913262138023934
+      },
+      "after": {
+        "predicted_token_id": 56,
+        "predicted_byte_hex": "0x34",
+        "target_rank": 1,
+        "target_probability": 0.9854461972774191,
+        "target_nll": 0.014660748220205815
+      }
+    },
+    "ascii_mapping_verified": {
+      "character": "9",
+      "token_id": 61,
+      "byte_hex": "0x39"
+    },
+    "semantic_understanding": "not_evaluated"
+  },
+  "artifacts": [
+    {
+      "type": "github-actions-run",
+      "run_id": 53031798292,
+      "url": "https://github.com/annot90-ship-it/OSO/actions/runs/53031798292"
+    },
+    {
+      "type": "dataset",
+      "path": "Experiments/datasets/ru_learning_curriculum_v2.json",
+      "sha256": "0f23e63814fe23239e37258021df4751e91171d0365d42de0c1f3d0a4e80f9fc"
+    },
+    {
+      "type": "dataset",
+      "path": "Experiments/datasets/ru_transfer_retention_v2.json",
+      "sha256": "2b55092d75a4f880de161ec914828f32ab1fc88bac85b7f8c5a791e31ce2f5ed"
+    }
+  ],
+  "result": {
+    "training_gate_accepted": true,
+    "generation_quality": "failed_byte_exact_match",
+    "tokenizer_mapping": "verified",
+    "generator_argmax_and_byte_decode": "verified_on_controlled_ascii_probe",
+    "diagnosis": "На полном корпусе после обучения все 22 training/exam/transfer prompt дают greedy byte 0xD0; целевые ASCII bytes находятся на rank 15–28 (по фактическим данным заданиям). На одном контролируемом prompt ядро выучило целевой byte после 300 updates: probability 0.00339 -> 0.98545, rank 213 -> 1. Это согласуется с гипотезой, что усреднение loss по всем байтам prompt+target разбавляет градиент целевого ответа. Причина требует отдельного сравнительного теста с loss mask только на target; архитектура пока не менялась.",
+    "checkpoint_saved": false,
+    "trained_parameters_persisted": false
+  },
+  "rollback": {
+    "baseline_commit": "ca74557a03ae082be945636f03b1fe625d03985b",
+    "experiment_commit": "d4cef2d257d1771bae00c7169ce30eae3d69778a",
+    "checkpoint_saved": false,
+    "trained_parameters_persisted": false,
+    "note": "Экспериментальные параметры существовали только в RAM GitHub Actions runner и после завершения процесса уничтожены."
+  }
+}
