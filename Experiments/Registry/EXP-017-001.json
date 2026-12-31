@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "EXP-017-001",
+  "project_version": "0.17.0",
+  "status": "failed",
+  "purpose": "Проверить реальное обучение базовых параметров Ozo на 8 синтетических русских заданиях и перенос на независимые exam/transfer выборки.",
+  "created_utc": "2026-12-31T20:11:36.634139+00:00",
+  "git_commit": "e83c36b2faf28a6309fbf7f76263a3a49104f0f5",
+  "baseline": {
+    "model": "OzoCore random initialization",
+    "seed": 7,
+    "hidden_size": 16,
+    "learning_rate": 0.08,
+    "baseline_validation_loss": 5.512684396217533,
+    "regression_before": {
+      "reg2-add-001": "\\u0000",
+      "reg2-sub-001": "\"",
+      "reg2-mul-001": "�",
+      "reg2-seq-001": "\\u0000"
+    }
+  },
+  "configuration": {
+    "runner": "GitHub Actions ubuntu-latest",
+    "python_version": "3.11.18",
+    "seed": 7,
+    "epochs": 20,
+    "hidden_size": 16,
+    "learning_rate": 0.08,
+    "max_new_tokens": 1,
+    "generated_answer_protocol": "one UTF-8 byte",
+    "duration_seconds": 4.965976073,
+    "checkpoint_saved": false
+  },
+  "metrics": {
+    "training_loss_by_epoch": [
+      5.511610099585274,
+      5.392090244894213,
+      5.236079253273506,
+      4.994213499470578,
+      4.645979465243375,
+      4.292411219544343,
+      4.045966867732874,
+      3.8913084179430104,
+      3.7858371390290353,
+      3.709689867660765,
+      3.6475770139757326,
+      3.591749653724883,
+      3.539497774356385,
+      3.489704662761314,
+      3.4416743723055276,
+      3.3950847954203622,
+      3.3500860030730637,
+      3.3071243802092702,
+      3.2665533051152496,
+      3.228405800866746
+    ],
+    "training_exact_match": {
+      "correct": 0,
+      "total": 8,
+      "score": 0
+    },
+    "exam_exact_match": {
+      "correct": 0,
+      "total": 8,
+      "score": 0
+    },
+    "transfer_exact_match": {
+      "correct": 0,
+      "total": 6,
+      "score": 0
+    },
+    "generalization_gap": 0,
+    "baseline_validation_loss": 5.512684396217533,
+    "after_validation_loss": 5.086575221500113,
+    "validation_loss_delta": -0.4261091747174195,
+    "validation_loss_relative_improvement": 0.0773,
+    "regression": {
+      "baseline_correct": 0,
+      "after_correct": 0,
+      "regression_count": 0,
+      "exact_match_delta": 0,
+      "interpretation": "not_informative_baseline_had_no_correct_answers"
+    },
+    "semantic_understanding": "not_evaluated"
+  },
+  "artifacts": [
+    {
+      "type": "github-actions-run",
+      "run_id": 53031099963,
+      "url": "https://github.com/annot90-ship-it/OSO/actions/runs/53031099963"
+    },
+    {
+      "type": "dataset",
+      "path": "Experiments/datasets/ru_learning_curriculum_v2.json",
+      "sha256": "0f23e63814fe23239e37258021df4751e91171d0365d42de0c1f3d0a4e80f9fc"
+    },
+    {
+      "type": "dataset",
+      "path": "Experiments/datasets/ru_transfer_retention_v2.json",
+      "sha256": "2b55092d75a4f880de161ec914828f32ab1fc88bac85b7f8c5a791e31ce2f5ed"
+    }
+  ],
+  "result": {
+    "training_accepted_by_heldout_loss_gate": true,
+    "generation_quality": "failed_exact_match",
+    "generated_predictions": {
+      "training": {
+        "tr2-add-001": "�",
+        "tr2-add-002": "�",
+        "tr2-sub-001": "�",
+        "tr2-sub-002": "�",
+        "tr2-mul-001": "�",
+        "tr2-mul-002": "�",
+        "tr2-seq-001": "�",
+        "tr2-seq-002": "�"
+      },
+      "exam": {
+        "ex2-add-001": "�",
+        "ex2-add-002": "�",
+        "ex2-sub-001": "�",
+        "ex2-sub-002": "�",
+        "ex2-mul-001": "�",
+        "ex2-mul-002": "�",
+        "ex2-seq-001": "�",
+        "ex2-seq-002": "�"
+      },
+      "transfer": {
+        "trf2-add-001": "�",
+        "trf2-sub-001": "�",
+        "trf2-mul-001": "�",
+        "trf2-mul-002": "�",
+        "trf2-seq-001": "�",
+        "trf2-seq-002": "�"
+      },
+      "regression_after": {
+        "reg2-add-001": "�",
+        "reg2-sub-001": "�",
+        "reg2-mul-001": "�",
+        "reg2-seq-001": "�"
+      }
+    },
+    "analysis": "Учебная и held-out byte-level loss уменьшились, но модель генерировала некорректный однобайтовый UTF-8 вместо цифр во всех training/exam/transfer примерах. Нулевая exact-match точность показывает, что снижение teacher-forced loss не привело к пригодной генерации. Нулевой regression baseline делает отсутствие регрессий неинформативным."
+  },
+  "rollback": {
+    "baseline_commit": "17491cad548a25dd40265e33ba24779a65ccec52",
+    "experiment_commit": "e83c36b2faf28a6309fbf7f76263a3a49104f0f5",
+    "checkpoint_saved": false,
+    "trained_parameters_persisted": false,
+    "note": "Изменённые параметры существовали только в процессе GitHub Actions и после завершения runner были уничтожены."
+  }
+}
