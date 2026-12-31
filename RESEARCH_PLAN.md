@@ -276,3 +276,14 @@ CI run `53048486779`: success; 11 checkpoints (0–10), шаг 1; 6 paired runs 
 Цель EXP-028-001 — устранить методологическое несоответствие EXP-027 (10% фактически против 12,5% заявленных) и проверить, сохраняется ли наблюдение о раннем забывании при точной доле replay. Opt-in marker: `[run-ozo-forgetting-exact-ratio]`. Baseline/rollback: `dc0c44d83ab57c927fe02508c2b57f23f9c66d16`.
 
 <!-- EXP-028-001 opt-in execution trigger [run-ozo-forgetting-exact-ratio] -->
+
+
+## Этап 5G — результат EXP-028-001 (0.28.0)
+- [x] Повторить ранний профиль на 16 main updates с checkpoint после каждого update.
+- [x] Подтвердить точный replay schedule: 2/16 (12,5%) и 14 curriculum updates.
+- [x] Seeds 3/7/19; warm-up 300 epochs; hidden 16; lr 0.08; прежние v3 datasets.
+- [x] Зафиксировать first-loss/recovery для каждого mapping и seed.
+- [x] Добавить Registry validation в обычный CI.
+
+### Результат
+CI run `53049312903`: success. No-replay — все 12 mapping/seed случаев впервые потеряны к update 3; финальное сохранение 5/12. Replay 12,5% — финальное сохранение 4/12; ранние потери остаются, отдельные восстановления не дают устойчивого эффекта. Различия между seed велики. Решение: replay не принимать в production; не менять OzoCore/production objective. Ограничения синтетического набора сохраняются. Registry: `Experiments/Registry/EXP-028-001.json`.
