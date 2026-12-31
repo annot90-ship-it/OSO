@@ -132,3 +132,13 @@ Ozo самостоятельно поддерживает русский гол�
 
 ### Результат EXP-017-002
 CI run `53031798292`, 103/103 unit-теста. ASCII probe после 300 updates достиг target probability 98.54% (rank 1). Полный корпус после 20 эпох: training 0/8, exam 0/8, transfer 0/6; все предсказания byte `0xD0`. Следующий A/B тест должен сравнить текущий sequence-mean objective с target-only loss mask без изменения архитектуры, seed, набора данных и числа updates. Checkpoint не сохранялся.
+
+
+## Этап 4D — A/B сравнение функции потерь (0.19.0)
+- [x] Подготовить изолированный target-only masked-loss update без изменения OzoCore и основного training session.
+- [x] Сохранить BPTT через все токены контекста при исключении prompt positions из loss.
+- [x] Добавить тест эквивалентности full-mask и текущего `train_sequence`.
+- [x] Подготовить парный A/B runner с одинаковыми seed, данными, порядком, архитектурой и количеством обновлений.
+- [ ] Выполнить EXP-019-001 и сохранить сырые метрики/предсказания в Registry.
+- [ ] По результатам решить, нужен ли отдельный target-only objective в основном training API; до этого основной цикл не менять.
+- Ограничения: один seed, синтетические задачи с одно-byte target, без checkpoint и без Android benchmark.
