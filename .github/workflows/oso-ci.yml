@@ -33,3 +33,9 @@ jobs:
         run: |
           python Tools/run_ozo_experiment.py --epochs 20 --seed 7 --output /tmp/ozo-0.17.0-experiment.json
           cat /tmp/ozo-0.17.0-experiment.json
+
+      - name: Run raw byte diagnostic and controlled ASCII probe
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[run-ozo-byte-diagnostic]')
+        run: |
+          python Tools/run_ozo_byte_diagnostic.py --epochs 20 --toy-updates 300 --seed 7 --output /tmp/ozo-0.18.0-byte-diagnostic.json
+          cat /tmp/ozo-0.18.0-byte-diagnostic.json
