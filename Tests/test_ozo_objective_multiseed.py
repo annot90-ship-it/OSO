@@ -1,9 +1,23 @@
 import unittest
 
-from Tools.run_ozo_objective_multiseed import aggregate, summarize
+from Core.ozo_tokenizer import OzoTokenizer
+from Tools.run_ozo_objective_multiseed import aggregate, describe_token, summarize
 
 
 class OzoObjectiveMultiSeedTests(unittest.TestCase):
+    def test_special_tokens_are_not_misreported_as_bytes(self):
+        tokenizer = OzoTokenizer()
+        result = describe_token(tokenizer.EOS_ID, tokenizer)
+        self.assertEqual(result["token_type"], "special")
+        self.assertEqual(result["token_label"], "EOS")
+        self.assertIsNone(result["byte_hex"])
+
+    def test_byte_tokens_keep_hex_representation(self):
+        tokenizer = OzoTokenizer()
+        result = describe_token(tokenizer.BYTE_OFFSET + 0x34, tokenizer)
+        self.assertEqual(result["token_type"], "byte")
+        self.assertEqual(result["byte_hex"], "0x34")
+
     def test_aggregate_reports_mean_median_and_range(self):
         result = aggregate([0.0, 0.5, 1.0])
         self.assertEqual(result["count"], 3)
