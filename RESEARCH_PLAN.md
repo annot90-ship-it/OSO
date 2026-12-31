@@ -208,3 +208,6 @@ CI run `53040907839`: success, 116/116 unit-тестов. При replay 12,5% (2
 - [ ] Сначала проверить schedule unit-тестами; запускать эксперимент opt-in через CI.
 - [ ] Не менять OzoCore/production objective и не сохранять параметры/checkpoint.
 - [ ] Не считать улучшение exact-match доказательством семантического понимания.
+
+
+<!-- EXP-024-001 opt-in execution trigger -->
