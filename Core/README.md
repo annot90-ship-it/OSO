@@ -42,3 +42,12 @@ Run: `python -m unittest discover -s Tests -v`.
 - `compare_regression()` compares correct regression items before and after an experiment and reports lost exact-match items.
 - The evaluator always marks semantic understanding as `not_evaluated`; it does not train OzoCore or modify weights.
 - Dataset: `Experiments/datasets/ru_transfer_retention_v1.json`; synthetic and authored for tests.
+
+
+## Approved lesson intake (0.13.0)
+- `Core/ozo_lesson.py` accepts a structured lesson containing a skill, explanation, source, worked examples and practice tasks.
+- `propose()` stores the lesson as an unconfirmed working-memory record. It cannot be used for practice yet.
+- `approve()` validates the stored lesson, requires an explicit caller action, confirms the memory record and consolidates it into long-term memory.
+- `practice_view()` exposes prompts without answer keys; `grade_practice()` performs normalized exact-match grading.
+- The lesson survives the existing memory serialization/checkpoint path.
+- This is approved structured experience stored in memory, not semantic extraction from arbitrary dialogue and not neural-weight training. Semantic understanding remains unevaluated.
