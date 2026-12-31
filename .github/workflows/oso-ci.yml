@@ -1,6 +1,8 @@
 name: OSO lightweight validation
 
 on:
+  push:
+    branches: [docs/project-charter-v0.1.0]
   pull_request:
     branches: [main]
   workflow_dispatch:
