@@ -753,3 +753,25 @@ Qwen3.5-0.8B — первый кандидат для проверки на сл
 - Три фиксированных seed не доказывают широкую обобщаемость; GitHub runner не является целевым Android-устройством.
 - OzoCore и production objective не менялись; checkpoint/параметры не сохранялись.
 - Полный отчёт: `Experiments/Registry/EXP-025-001.json`. Rollback: `eb78452721ef88f6cb1a2424946a5b241f7ac889`.
+
+## 2027-01-01 — версия 0.26.0 — fine-grained forgetting profile
+
+**Тип:** исследовательский эксперимент; не релиз модели.  
+**Ветка:** docs/project-charter-v0.1.0.  
+**CI run:** 53047464945 — success.  
+**Baseline / rollback:** `3689549b57e3fd224aa14507cfcb611ebd883efb`.
+
+### Что сделано
+- Добавлен opt-in запуск первых 80 updates с checkpoint interval 5 через существующий runner.
+- Добавлен тест для 17 checkpoint positions; обычный CI прошёл отдельно.
+- Registry EXP-026-001 содержит конфигурацию, dataset hashes и per-seed first-loss checkpoints.
+
+### Результат
+- No-replay: 10/12 mappings впервые потеряны на checkpoint 5; остальные — на 15 и 20.
+- Replay 12,5%: 7/12 впервые потеряны на checkpoint 5; остальные — на 10, 15 (два), 30 и 65.
+- Временные восстановления наблюдались; траектория не монотонна.
+- Replay не предотвращает раннее забывание. Core, архитектура и production objective не менялись; параметры/checkpoint не сохранялись.
+- Ограничения: четыре синтетических one-byte ASCII mappings, три фиксированных seed, checkpoint interval 5 не показывает точный update внутри интервала, Android не тестировался.
+
+### Следующий этап
+EXP-027-001: проверить первые 10 updates с checkpoint interval 1, чтобы точно локализовать первое забывание. Opt-in marker `[run-ozo-forgetting-first-updates]`. Registry: `Experiments/Registry/EXP-026-001.json`.
