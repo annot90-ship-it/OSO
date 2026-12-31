@@ -12,6 +12,8 @@ import random
 from pathlib import Path
 from typing import Iterable
 
+from Core.ozo_memory import OzoMemory
+
 
 class OzoCore:
     CHECKPOINT_VERSION = "0.1"
@@ -39,6 +41,7 @@ class OzoCore:
         self.b_o = [0.0] * vocab_size
         self.fast_bias = [0.0] * vocab_size
         self.state = [0.0] * hidden_size
+        self.memory = OzoMemory()
 
     def reset_state(self) -> None:
         self.state = [0.0] * self.hidden_size
@@ -178,6 +181,7 @@ class OzoCore:
             "w_x": self.w_x, "w_h": self.w_h, "b_h": self.b_h,
             "w_o": self.w_o, "b_o": self.b_o,
             "fast_bias": self.fast_bias, "state": self.state,
+            "memory": self.memory.to_dict(),
         }
         Path(path).write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
 
@@ -191,4 +195,6 @@ class OzoCore:
             setattr(core, name, payload[name])
         if len(core.fast_bias) != core.vocab_size or len(core.state) != core.hidden_size:
             raise ValueError("checkpoint state dimensions do not match configuration")
+        if "memory" in payload:
+            core.memory = OzoMemory.from_dict(payload["memory"])
         return core
