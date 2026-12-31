@@ -6,8 +6,8 @@
 ## Текущее состояние
 | Поле | Значение |
 |---|---|
-| Версия проекта | 0.17.0 |
-| Статус | Добавлены учебный корпус v2 и отчёт генерации training/exam/transfer/regression; CI ожидает проверки; сохранённые обученные веса отсутствуют |
+| Версия проекта | 0.18.0 |
+| Статус | Добавлены сырые byte-token diagnostics и opt-in ASCII probe; EXP-017-002 ожидает запуска; сохранённые обученные веса отсутствуют |
 | Версия модели | Нет |
 | Базовые веса | Не выбраны |
 | Адаптеры | Нет |
@@ -70,3 +70,5 @@
 | 0.16.0 | 2026-12-31 | bebaa28f2ac304adfb52e5cf8880dcdc95d01392 | Core/ozo_training.py: supervised next-byte BPTT по training split, held-out exam loss до/после, независимый reset prompt для каждого answer variant, rollback базовых параметров при ухудшении; fast_bias/state восстановлены; 6 новых unit-тестов; checkpoint не сохранялся; CI run 53029819022: 94/94 теста и проверка шаблона успешны | Экспериментальный учебный цикл, не релиз модели |
 
 | 0.17.0 | 2026-12-31 | c2481ac471dd3bff725574fd4f57f3c8c292fe28 | `Core/ozo_experiment.py`, 8 train/8 exam, 6 transfer/4 regression; 4 новых unit-теста; EXP-017-001: held-out loss улучшился на 7.73%, но training/exam/transfer exact-match = 0%; выводы записаны в Registry; checkpoint не сохранялся | Экспериментальная оценка переноса, не релиз модели |
+
+| 0.18.0 | 2026-12-31 | ca47f1f7e7888310a1b39f4c35a064f9393699e0 | `Core/ozo_diagnostics.py`, 5 unit-тестов, opt-in `Tools/run_ozo_byte_diagnostic.py` и GitHub Actions; экспериментальные результаты ожидают запуска; веса не сохраняются | Диагностическая исследовательская версия, не релиз модели |
