@@ -1,0 +1,244 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "EXP-027-001",
+  "project_version": "0.27.0",
+  "status": "passed",
+  "purpose": "Определить первый update потери каждого из четырёх baseline prompt-answer mappings в первые 10 updates; сравнить no-replay и seeded random replay.",
+  "created_utc": "2026-12-31T22:32:28Z",
+  "git_commit": "dc0c44d83ab57c927fe02508c2b57f23f9c66d16",
+  "baseline": {
+    "baseline_commit": "bb55238c17a8d79d0227f856dbf5e8442741dbe9",
+    "seeds": [
+      3,
+      7,
+      19
+    ],
+    "warmup_epochs": 300,
+    "warmup_updates": 1200,
+    "hidden_size": 16,
+    "learning_rate": 0.08,
+    "learning_file_sha256": "052bc3299c0bffa53f5cd78d85a54ff17b34570cd33097b60d97c6862a4e6224",
+    "evaluation_file_sha256": "4359a098aa021db367ac9c2da81587455404c65659849a064efe15ea3533d982",
+    "warmup_file_sha256": "7dca7ef262ee32b740e31ad78da012394e2aa09cf9bd2e2e3f2f3aeeba52a91a"
+  },
+  "configuration": {
+    "seeds": [
+      3,
+      7,
+      19
+    ],
+    "warmup_epochs": 300,
+    "warmup_updates": 1200,
+    "total_main_updates_per_arm": 10,
+    "checkpoint_interval": 1,
+    "checkpoint_positions": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "requested_replay_ratio": 0.125,
+    "actual_replay_updates": 1,
+    "actual_replay_ratio": 0.1,
+    "actual_curriculum_updates": 9,
+    "hidden_size": 16,
+    "learning_rate": 0.08,
+    "same_seed_initialization": true,
+    "same_warmup": true,
+    "same_total_main_updates": true,
+    "same_architecture": true,
+    "production_objective_changed": false,
+    "checkpoint_saved": false,
+    "trained_parameters_persisted": false
+  },
+  "metrics": {
+    "first_forgetting_update": {
+      "no_replay": {
+        "seed_3": {
+          "reg3-add-001": 2,
+          "reg3-add-002": 2,
+          "reg3-sub-001": 1,
+          "reg3-sub-002": 1
+        },
+        "seed_7": {
+          "reg3-add-001": 2,
+          "reg3-add-002": 2,
+          "reg3-sub-001": 2,
+          "reg3-sub-002": 3
+        },
+        "seed_19": {
+          "reg3-add-001": 2,
+          "reg3-add-002": 3,
+          "reg3-sub-001": 2,
+          "reg3-sub-002": 2
+        }
+      },
+      "replay_random": {
+        "seed_3": {
+          "reg3-add-001": null,
+          "reg3-add-002": null,
+          "reg3-sub-001": 1,
+          "reg3-sub-002": 1
+        },
+        "seed_7": {
+          "reg3-add-001": null,
+          "reg3-add-002": null,
+          "reg3-sub-001": 1,
+          "reg3-sub-002": 1
+        },
+        "seed_19": {
+          "reg3-add-001": 6,
+          "reg3-add-002": 3,
+          "reg3-sub-001": 3,
+          "reg3-sub-002": 5
+        }
+      }
+    },
+    "recovery_updates": {
+      "no_replay": {
+        "seed_3": {
+          "reg3-add-001": [
+            9
+          ],
+          "reg3-add-002": [
+            3,
+            9,
+            10
+          ],
+          "reg3-sub-001": [
+            2,
+            9,
+            10
+          ],
+          "reg3-sub-002": []
+        },
+        "seed_7": {
+          "reg3-add-001": [
+            3
+          ],
+          "reg3-add-002": [],
+          "reg3-sub-001": [],
+          "reg3-sub-002": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "seed_19": {
+          "reg3-add-001": [
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10
+          ],
+          "reg3-add-002": [],
+          "reg3-sub-001": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "reg3-sub-002": []
+        }
+      },
+      "replay_random": {
+        "seed_3": {
+          "reg3-add-001": [],
+          "reg3-add-002": [],
+          "reg3-sub-001": [],
+          "reg3-sub-002": []
+        },
+        "seed_7": {
+          "reg3-add-001": [],
+          "reg3-add-002": [],
+          "reg3-sub-001": [],
+          "reg3-sub-002": [
+            8,
+            9,
+            10
+          ]
+        },
+        "seed_19": {
+          "reg3-add-001": [
+            9,
+            10
+          ],
+          "reg3-add-002": [
+            4
+          ],
+          "reg3-sub-001": [],
+          "reg3-sub-002": [
+            6,
+            8
+          ]
+        }
+      }
+    },
+    "final_retention": {
+      "no_replay": {
+        "seed_3": "2/4",
+        "seed_7": "1/4",
+        "seed_19": "2/4",
+        "total": "5/12"
+      },
+      "replay_random": {
+        "seed_3": "2/4",
+        "seed_7": "3/4",
+        "seed_19": "1/4",
+        "total": "6/12"
+      }
+    },
+    "final_metrics": {
+      "no_replay": {
+        "training_exact_accuracy_mean": 0.041666666666666664,
+        "exam_exact_accuracy_mean": 0.1111111111111111,
+        "transfer_exact_accuracy_mean": 0.041666666666666664
+      },
+      "replay_random": {
+        "training_exact_accuracy_mean": 0.020833333333333332,
+        "exam_exact_accuracy_mean": 0.1111111111111111,
+        "transfer_exact_accuracy_mean": 0.125
+      }
+    }
+  },
+  "artifacts": [],
+  "result": {
+    "decision": "not_promoted",
+    "summary": "No-replay: все 12 mapping/seed-пар впервые потеряны к update 3; первые потери распределены между update 1, 2 и 3. Replay arm: потерялись 8/12, четыре соответствия на seed 3/7 не терялись за 10 updates; на seed 19 потери произошли на updates 3, 3, 5 и 6. В обоих arm наблюдались восстановления. На финальном update сохранено 5/12 без replay и 6/12 с replay. Однако фактический replay составил 1 из 10 updates (10%), а не запрошенные 12,5%, поскольку runner округлил 10×0,125 до 1. Поэтому результат не является точной проверкой replay 12,5%; этот процентный mismatch будет исправлен в следующем протоколе.",
+    "semantic_understanding": "not_evaluated",
+    "limitations": [
+      "только четыре синтетических one-byte ASCII mappings",
+      "три фиксированных seed не доказывают широкую статистическую обобщаемость",
+      "фактическая доля replay 10%, запрошено 12,5%; нельзя называть arm точным тестом 12,5%",
+      "результаты измеряют exact mappings, а не понимание русского языка",
+      "GitHub-hosted runner не является целевым Android устройством",
+      "checkpoint и обученные параметры не сохранялись"
+    ]
+  },
+  "rollback": {
+    "baseline_commit": "bb55238c17a8d79d0227f856dbf5e8442741dbe9",
+    "production_objective_changed": false,
+    "checkpoint_saved": false,
+    "trained_parameters_persisted": false,
+    "ci_run": 53048486779,
+    "job_id": 164264827136
+  }
+}
