@@ -102,3 +102,7 @@
 | 0.26.0 | 2027-01-01 | 8aa3a1c40790fcce2f247ed547617c669c46981c | EXP-026-001: 17 checkpoints (0–80, шаг 5); no-replay: 10/12 mappings потеряны на шаге 5; replay 12,5%: 7/12 на шаге 5; CI 53047464945 success; Registry добавлен и включён в CI | Исследовательская версия; replay не предотвращает раннее забывание |
 
 **Точка возврата до 0.26.0:** `3689549b57e3fd224aa14507cfcb611ebd883efb`. **Экспериментальный CI:** `53047464945` (success). **Registry:** `Experiments/Registry/EXP-026-001.json`. **Следующий baseline:** `bb55238c17a8d79d0227f856dbf5e8442741dbe9` (fine-grained runner before 0.27.0).
+
+| 0.27.0 | 2027-01-01 | f416c6f8096befd64ec4b0f4014c4e56752628e3 | EXP-027-001: 10-update profile, checkpoint interval 1; no-replay потерял все 12 mapping/seed к update 3; replay потерял 8/12; CI 53048486779 success; выявлено фактическое replay 10% вместо заявленных 12,5%; Registry и CI validation добавлены | Исследовательская версия; replay ratio mismatch, не переносить в production |
+
+**Точка возврата до 0.27.0:** `bb55238c17a8d79d0227f856dbf5e8442741dbe9`. **Экспериментальный CI:** `53048486779` (success). **Registry:** `Experiments/Registry/EXP-027-001.json`. **Следующий baseline:** `dc0c44d83ab57c927fe02508c2b57f23f9c66d16`.
