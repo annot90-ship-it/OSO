@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "EXP-022-001",
+  "project_version": "0.22.0",
+  "status": "passed",
+  "purpose": "Проверить, уменьшает ли replay ранее выученных prompt-answer mappings забывание при одинаковом общем бюджете обновлений, и измерить цену replay для обучения нового корпуса.",
+  "created_utc": "2026-12-31T21:13:03Z",
+  "git_commit": "d4e7c64ae4ea57251e99c4da7fe17846eee001dc",
+  "baseline": {
+    "description": "Перед основным обучением каждый arm/seed достиг 4/4 точных regression mapping; no-replay и replay используют одинаковый warm-up и одинаковое общее число основных updates.",
+    "seeds": [
+      3,
+      7,
+      19
+    ],
+    "regression_baseline": "4/4 на каждом seed",
+    "no_replay_after_training": "0/4 на каждом seed",
+    "replay_after_training": "среднее 2/4; медиана 3/4; диапазон 0–3/4"
+  },
+  "configuration": {
+    "seeds": [
+      3,
+      7,
+      19
+    ],
+    "warmup_epochs": 300,
+    "total_main_updates_per_arm": 320,
+    "no_replay_curriculum_updates": 320,
+    "replay_curriculum_updates": 240,
+    "replay_updates": 80,
+    "replay_ratio": 0.25,
+    "hidden_size": 16,
+    "learning_rate": 0.08,
+    "paired_initialization_per_seed": true,
+    "same_warmup_for_both_arms": true,
+    "same_architecture": true,
+    "checkpoint_saved": false,
+    "trained_parameters_persisted": false
+  },
+  "metrics": {
+    "no_replay": {
+      "training": {
+        "byte_exact_accuracy_mean": 0.2916666667,
+        "mean_target_nll": 1.4672238773
+      },
+      "exam": {
+        "byte_exact_accuracy_mean": 0.1666666667,
+        "mean_target_nll": 2.9572190972
+      },
+      "transfer": {
+        "byte_exact_accuracy_mean": 0.0416666667,
+        "mean_target_nll": 4.2533440991
+      },
+      "regression": {
+        "byte_exact_accuracy_mean": 0,
+        "mean_target_nll": 6.9291980638
+      },
+      "retained_baseline_count": {
+        "mean": 0,
+        "median": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "forgotten_count": {
+        "mean": 4,
+        "median": 4,
+        "minimum": 4,
+        "maximum": 4
+      }
+    },
+    "replay": {
+      "training": {
+        "byte_exact_accuracy_mean": 0.1458333333,
+        "mean_target_nll": 2.1557982861
+      },
+      "exam": {
+        "byte_exact_accuracy_mean": 0.1111111111,
+        "mean_target_nll": 3.0192067352
+      },
+      "transfer": {
+        "byte_exact_accuracy_mean": 0.0416666667,
+        "mean_target_nll": 2.9679259022
+      },
+      "regression": {
+        "byte_exact_accuracy_mean": 0.5,
+        "mean_target_nll": 1.2895921134
+      },
+      "retained_baseline_count": {
+        "mean": 2,
+        "median": 3,
+        "minimum": 0,
+        "maximum": 3
+      },
+      "forgotten_count": {
+        "mean": 2,
+        "median": 1,
+        "minimum": 1,
+        "maximum": 4
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "path": "Experiments/datasets/ru_learning_diverse_v3.json",
+      "sha256": "052bc3299c0bffa53f5cd78d85a54ff17b34570cd33097b60d97c6862a4e6224"
+    },
+    {
+      "path": "Experiments/datasets/ru_transfer_retention_v3.json",
+      "sha256": "4359a098aa021db367ac9c2da81587455404c65659849a064efe15ea3533d982"
+    },
+    {
+      "path": "Experiments/datasets/ru_retention_prerequisite_v1.json",
+      "sha256": "7dca7ef262ee32b740e31ad78da012394e2aa09cf9bd2e2e3f2f3aeeba52a91a"
+    }
+  ],
+  "result": {
+    "decision": "partial_positive_retention_tradeoff",
+    "summary": "Replay уменьшил среднее число забытых baseline mappings с 4/4 до 2/4 на seed, но не сохранил все знания на каждом seed. Training exact accuracy снизилась с 29.17% до 14.58%, exam с 16.67% до 11.11%; transfer остался 4.17%. Replay пока не принимается в production.",
+    "semantic_understanding": "not_evaluated",
+    "limitations": [
+      "только синтетические арифметические и sequence задачи",
+      "одно-байтовые ASCII targets; свободное понимание языка не проверялось",
+      "retention измеряет точные prompt-answer mappings, а не широкие навыки",
+      "три фиксированных seed не доказывают статистическую обобщаемость",
+      "GitHub runner не является целевым Android устройством",
+      "checkpoint и обученные параметры не сохранялись"
+    ]
+  },
+  "rollback": {
+    "baseline_commit": "5ae5a2aa4c47b92caf93e7b6a238e875638f5b55",
+    "production_objective_changed": false,
+    "checkpoint_saved": false,
+    "trained_parameters_persisted": false
+  }
+}
