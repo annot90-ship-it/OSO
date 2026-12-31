@@ -28,6 +28,31 @@ class OzoCoreTests(unittest.TestCase):
         self.assertEqual(core.w_o, original)
         self.assertTrue(all(-0.3 <= value <= 0.3 for value in core.fast_bias))
 
+    def test_unconfirmed_memory_cannot_drive_adaptation(self):
+        core = OzoCore(vocab_size=3, hidden_size=6)
+        record_id = core.memory.observe("correction", "skill", "dialogue")
+        with self.assertRaises(ValueError):
+            core.adapt_from_confirmed_memory(record_id, [0], target_token=2)
+        self.assertEqual(core.fast_bias, [0.0] * 3)
+
+    def test_confirmed_memory_updates_only_fast_state(self):
+        core = OzoCore(vocab_size=3, hidden_size=6)
+        record_id = core.memory.observe("confirmed correction", "skill",
+                                        "explicit-user-confirmation")
+        core.memory.confirm(record_id)
+        base = ( [row[:] for row in core.w_x],
+                 [row[:] for row in core.w_h],
+                 [row[:] for row in core.w_o],
+                 core.b_h[:], core.b_o[:] )
+        core.adapt_from_confirmed_memory(record_id, [0, 1], target_token=2,
+                                         rate=0.2, max_abs=0.3)
+        self.assertEqual(core.w_x, base[0])
+        self.assertEqual(core.w_h, base[1])
+        self.assertEqual(core.w_o, base[2])
+        self.assertEqual(core.b_h, base[3])
+        self.assertEqual(core.b_o, base[4])
+        self.assertNotEqual(core.fast_bias, [0.0] * 3)
+
     def test_fast_state_decay_and_reset(self):
         core = OzoCore(vocab_size=3, hidden_size=6)
         core.adapt_verified([0], target_token=1)
